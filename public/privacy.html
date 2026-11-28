@@ -52,11 +52,16 @@
     <main id="main">
       <div class="wrap">
         <article class="article">
-          <p class="meta">Last updated: 1 November 2026</p>
+          <p class="meta">Last updated: 28 November 2026</p>
           <h1>Plain A11y privacy policy</h1>
 
           <h2>In short</h2>
           <p>Plain A11y collects nothing and sends nothing. All work happens in your browser.</p>
+          <p>
+            This policy covers both versions: Plain A11y for Chrome (Chrome Web Store) and Plain A11y for Firefox
+            (addons.mozilla.org). They are built from the same code, ask for the same three permissions and handle
+            data in the same way.
+          </p>
 
           <h2>What happens to data</h2>
           <ul>
@@ -69,7 +74,7 @@
               <strong>Last result of a tab.</strong> After a check, the extension keeps the result for that
               tab: the list of problems with the selectors of the elements, the page address and the time of
               the check. This lets you open the window again on the same page and see the result again. It
-              is kept in the memory of the browser (<code>chrome.storage.session</code>) and is never sent
+              is kept in the memory of the browser (<code>storage.session</code>) and is never sent
               anywhere. It is removed when the tab loads another page, when the tab is closed and when the
               browser is closed.
             </li>
@@ -87,7 +92,7 @@
             <li>
               <strong>Settings.</strong> Only two choices are saved: the selected role filter (“All”,
               “Design”, “Content” or “Code”) and whether the “AAA recommendations” block is shown or
-              hidden. They are stored locally in the browser (<code>chrome.storage.local</code>) and never
+              hidden. They are stored locally in the browser (<code>storage.local</code>) and never
               leave your device.
             </li>
           </ul>
@@ -100,6 +105,10 @@
             <li>No remotely loaded code. All code is inside the extension package.</li>
             <li>Data is not sold, not shared with third parties and not used for advertising.</li>
           </ul>
+          <p>
+            In Firefox, the manifest of the extension also declares that it collects no data
+            (<code>data_collection_permissions</code> is <code>none</code>).
+          </p>
 
           <h2>Permissions</h2>
           <ul>
