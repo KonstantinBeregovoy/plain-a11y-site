@@ -11,7 +11,7 @@ Only the `public/` folder is published. Everything else (tests, README, config) 
 | File | What it is |
 | --- | --- |
 | `public/index.html` | The landing page |
-| `public/privacy.html` | The privacy policy (the public address the Chrome Web Store asks for) |
+| `public/privacy.html` | The privacy policy (the public address the Chrome Web Store and addons.mozilla.org ask for) |
 | `public/license.html` | The MIT License text, the third-party notices and the font license |
 | `public/404.html` | The page for unknown addresses |
 | `public/style.css` | All styles. The colors and sizes are tokens at the top, in `:root` |
