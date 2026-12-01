@@ -52,7 +52,7 @@
     <main id="main">
       <div class="wrap">
         <article class="article">
-          <p class="meta">Last updated: 28 November 2026</p>
+          <p class="meta">Last updated: 1 December 2026</p>
           <h1>Plain A11y privacy policy</h1>
 
           <h2>In short</h2>
@@ -68,7 +68,7 @@
             <li>
               <strong>Page content.</strong> When you press “Check page”, the check runs on the current tab
               right in the browser. The page content and the result of the check are not sent anywhere. The
-              result is kept only in the memory of the browser, as described in the next two points.
+              result is kept only in the memory of the browser, as described in the next three points.
             </li>
             <li>
               <strong>Last result of a tab.</strong> After a check, the extension keeps the result for that
@@ -77,6 +77,14 @@
               is kept in the memory of the browser (<code>storage.session</code>) and is never sent
               anywhere. It is removed when the tab loads another page, when the tab is closed and when the
               browser is closed.
+            </li>
+            <li>
+              <strong>Previous check of a tab.</strong> To show what changed when you check the same page
+              again, the extension also keeps the last check of each tab: the same lists, the page address and
+              the time. Unlike the last result, it stays when the page is reloaded or the tab loads another
+              page, and the next check replaces it. It is kept in the memory of the browser
+              (<code>storage.session</code>) and is never sent anywhere. It is removed when the tab is closed
+              and when the browser is closed.
             </li>
             <li>
               <strong>Number on the icon.</strong> After a check, the extension shows on its icon for that
@@ -116,7 +124,8 @@
             <li><code>scripting</code>: running the check on that tab.</li>
             <li>
               <code>storage</code>: saving the selected role filter and the choice to show or hide the AAA block, and
-              keeping the last result of a tab in the memory of the browser until the tab loads another page.
+              keeping the last result of a tab in the memory of the browser until the tab loads another page, and
+              keeping the last check of a tab there until the tab is closed, to compare the next check with it.
             </li>
           </ul>
           <p>The extension does not request access to all sites.</p>
