@@ -146,7 +146,7 @@ describe('license and privacy pages', () => {
     const text = load('privacy.html').body.textContent.replace(/\s+/g, ' ');
     expect(text).toContain('Number on the icon. After a check, the extension shows on its icon for that tab the number of elements with issues');
     expect(text).toContain('The extension does not save it and does not send it anywhere.');
-    expect(text).toContain('Last updated: 28 November 2026');
+    expect(text).toContain('Last updated: 1 December 2026');
   });
 
   it('tells what is kept: the last result of a tab in memory, and the number or mark on the icon', () => {
@@ -155,6 +155,8 @@ describe('license and privacy pages', () => {
     expect(text).toContain('storage.session');
     expect(text).not.toContain('chrome.storage');
     expect(text).toMatch(/removed when the tab loads another page, when the tab is closed and when the browser is closed/);
+    expect(text).toContain('Previous check of a tab.');
+    expect(text).toMatch(/It is removed when the tab is closed and when the browser is closed/);
     expect(text).toContain('Number on the icon.');
     expect(text).toMatch(/yellow mark/);
     expect(text).not.toMatch(/are not sent anywhere and\s+are not stored/);
@@ -164,6 +166,7 @@ describe('license and privacy pages', () => {
     const text = load('index.html').querySelector('#privacy')?.textContent?.replace(/\s+/g, ' ') ?? '';
     expect(text).toContain('the last result of a tab is kept in memory only, until the page changes or the tab is closed');
     expect(text).toContain('keeps the last result of a tab in memory until the page changes');
+    expect(text).toContain('and the last check until the tab is closed');
   });
 
   it('covers both stores in the privacy policy', () => {
