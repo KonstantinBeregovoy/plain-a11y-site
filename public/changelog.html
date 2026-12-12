@@ -61,12 +61,17 @@
           </p>
 
           <h2 id="v0-2-3">Version 0.2.3</h2>
-          <p class="meta">Under review</p>
+          <p class="meta"><time datetime="2026-12-10">10 December 2026</time></p>
           <h3>Added</h3>
           <ul>
             <li>
               A check for buttons and links whose only name is the title inside their icon. Some screen readers do
               not read that title, so such a button or link gets an item under “Needs manual review”, never an issue.
+            </li>
+            <li>
+              Checks for form fields: a field labelled only by the hint text inside it, a format like DD/MM/YYYY
+              written only inside the field, and password and sign-in fields that password managers cannot fill.
+              They only ask for a manual review.
             </li>
             <li>
               Compare two checks. Check the same page again, also after a reload, and see what was fixed, what is
