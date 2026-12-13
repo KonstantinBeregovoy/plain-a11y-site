@@ -23,27 +23,28 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The Plain A11y popup next to a coffee shop web page, listing six accessibility problems grouped by severity and by role." />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="ds/css/fonts.css" />
+    <link rel="stylesheet" href="ds/css/tokens.css" />
+    <link rel="stylesheet" href="ds/css/base.css" />
+    <link rel="stylesheet" href="ds/css/components.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="page">
     <a class="skip" href="#main">Skip to the main content</a>
 
-    <header class="site">
+    <header class="site-header">
       <div class="wrap">
         <a class="brand" href="./" aria-label="Plain A11y, home">
           <img src="assets/icon.svg" alt="" width="36" height="36" />
           Plain A11y
         </a>
-        <nav aria-label="Main">
+        <nav class="site-nav" aria-label="Main">
           <ul>
-            <li><a href="index.html#features">Features</a></li>
-            <li><a href="index.html#how-it-works">How it works</a></li>
-            <li><a href="index.html#screenshots">Screenshots</a></li>
-            <li><a href="index.html#limits">Limits</a></li>
-            <li><a href="index.html#install">Install</a></li>
-            <li><a href="privacy.html">Privacy</a></li>
-            <li><a href="license.html">License</a></li>
-            <li><a href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="index.html#features">Features</a></li>
+            <li><a class="nav-link" href="index.html#how-it-works">How it works</a></li>
+            <li><a class="nav-link" href="laws.html">Laws</a></li>
+            <li><a class="nav-link" href="index.html#install">Install</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
           </ul>
         </nav>
       </div>
@@ -51,10 +52,10 @@
 
     <main id="main">
       <div class="wrap">
-        <article class="article">
+        <article class="prose">
           <p class="meta">Checked on <time datetime="2026-12-13">13 December 2026</time></p>
           <h1>Accessibility of this website</h1>
-          <p class="lead">
+          <p class="lede">
             A site about an accessibility tool should show its own results, with the unclear parts left unclear. This
             page covers the website a11y-ext.bereg.dev. The extension itself is described
             <a href="index.html#a11y">on the home page</a>.
@@ -70,7 +71,7 @@
           <h2 id="results">What Plain A11y finds here</h2>
           <p>
             Each page was checked with Plain A11y 0.2.4 in Chromium, at a desktop width (1280 px) and a phone width
-            (375 px). Both widths give the same result.
+            (375 px). The only difference is on the home page, where fewer cards stand side by side on a phone.
           </p>
           <div class="table" role="region" aria-labelledby="results-caption" tabindex="0">
             <table>
@@ -79,24 +80,29 @@
                 <tr><th scope="col">Page</th><th scope="col">Issues</th><th scope="col">Needs manual review</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row"><a href="index.html">Home</a></th><td>0</td><td>Text contrast: 172 elements</td></tr>
-                <tr><th scope="row"><a href="privacy.html">Privacy</a></th><td>0</td><td>Text contrast: 64 elements</td></tr>
-                <tr><th scope="row"><a href="license.html">License</a></th><td>0</td><td>Text contrast: 39 elements</td></tr>
-                <tr><th scope="row"><a href="changelog.html">Changelog</a></th><td>0</td><td>Text contrast: 88 elements</td></tr>
-                <tr><th scope="row"><a href="laws.html">Laws</a></th><td>0</td><td>Text contrast: 126 elements</td></tr>
-                <tr><th scope="row"><a href="accessibility.html">Accessibility</a></th><td>0</td><td>Text contrast: 95 elements</td></tr>
-                <tr><th scope="row"><a href="404.html">Page not found</a></th><td>0</td><td>Text contrast: 25 elements</td></tr>
+                <tr><th scope="row"><a href="index.html">Home</a></th><td>0</td><td>Text contrast: 50 elements (45 on a phone)</td></tr>
+                <tr><th scope="row"><a href="privacy.html">Privacy</a></th><td>0</td><td>None</td></tr>
+                <tr><th scope="row"><a href="license.html">License</a></th><td>0</td><td>None</td></tr>
+                <tr><th scope="row"><a href="changelog.html">Changelog</a></th><td>0</td><td>None</td></tr>
+                <tr><th scope="row"><a href="laws.html">Laws</a></th><td>0</td><td>None</td></tr>
+                <tr><th scope="row"><a href="accessibility.html">Accessibility</a></th><td>0</td><td>None</td></tr>
+                <tr><th scope="row"><a href="404.html">Page not found</a></th><td>0</td><td>None</td></tr>
               </tbody>
             </table>
           </div>
 
-          <h2 id="review">Why the text goes to manual review</h2>
+          <h2 id="review">Why some text on the home page goes to manual review</h2>
           <p>
-            The thin grid lines behind the page are drawn with CSS on top of the background. axe-core cannot tell which
-            color is behind a text over such a layer, so it asks a person instead of guessing. That is the right
-            answer, and it is the only item in the review on every page.
+            On every other page the check measures every text color and finds nothing. On the home page it asks a
+            person about the text in the cards and the headings of the sections. Their corner ticks and the thin line
+            under each heading are drawn with CSS on top of the background, and axe-core cannot tell which color is
+            behind a text next to such a layer. It asks instead of guessing. That is the right answer.
           </p>
-          <p>The colors were measured by hand instead. Every text color against both backgrounds of the site:</p>
+          <p>
+            The drawing grid of the design is kept in the side margins, where no text is, so it does not get in the
+            way. The colors behind the cards were measured by hand instead. Every text color against both backgrounds
+            of the site:
+          </p>
           <div class="table" role="region" aria-labelledby="contrast-caption" tabindex="0">
             <table>
               <caption id="contrast-caption">Contrast of the text colors of the site</caption>
@@ -105,13 +111,13 @@
               </thead>
               <tbody>
                 <tr><th scope="row">Main text #dbe6f5</th><td>14.86:1</td><td>14.11:1</td></tr>
-                <tr><th scope="row">Secondary text #8ea3bf</th><td>7.27:1</td><td>6.90:1</td></tr>
+                <tr><th scope="row">Secondary text #91a6c2</th><td>7.53:1</td><td>7.15:1</td></tr>
                 <tr><th scope="row">Links #78c2ff</th><td>9.78:1</td><td>9.29:1</td></tr>
                 <tr><th scope="row">Labels #f2b45e</th><td>10.23:1</td><td>9.72:1</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Button text #06101d on #78c2ff: 9.97:1. WCAG AA asks for 4.5:1 for text.</p>
+          <p>Button text #06101d on #78c2ff: 9.97:1, and on #f2b45e when the pointer is over it: 10.43:1. WCAG AA asks for 4.5:1 for text.</p>
 
           <h2 id="done">What has been done</h2>
           <ul>
@@ -122,7 +128,9 @@
             <li>Links that open another site say so, also to screen readers.</li>
             <li>Animations and smooth scrolling stop when the system asks for reduced motion.</li>
             <li>In Windows high contrast mode the decoration layers are not drawn.</li>
-            <li>The pages fit a 375 px phone screen and can be zoomed in the browser.</li>
+            <li>Font sizes and spacing are set in rem, so they grow with the default font size in the browser settings, and with zoom.</li>
+            <li>The pages fit a 375 px phone screen without sideways scrolling.</li>
+            <li>The design system of the site (Bereg DS) checks the contrast of its colors in its own tests.</li>
             <li>Automated tests check the headings, the skip link, the image descriptions and the links of every page on each change.</li>
           </ul>
 
@@ -130,7 +138,6 @@
           <ul>
             <li>A full manual audit against every WCAG 2.2 criterion.</li>
             <li>A complete pass with a screen reader by a person.</li>
-            <li>Font sizes are set in pixels: they grow with browser zoom, but not with a larger default font size in the browser settings.</li>
             <li>The site has a dark theme only.</li>
           </ul>
 
@@ -145,7 +152,7 @@
       </div>
     </main>
 
-    <footer class="site">
+    <footer class="site-footer">
       <div class="wrap">
         <p>© 2026 Konstantin Beregovoy · MIT</p>
         <p>
@@ -153,7 +160,7 @@
           <a href="https://github.com/KonstantinBeregovoy" rel="me noopener" target="_blank">GitHub</a> ·
           <a href="https://bereg.dev" rel="noopener" target="_blank">bereg.dev</a>
         </p>
-        <ul>
+        <ul class="footer-links">
           <li><a href="#main">Back to top</a></li>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a href="license.html">License</a></li>
@@ -164,5 +171,7 @@
         <p class="site-note">Plain A11y is a working title. This site has no cookies. It counts visits with Cloudflare Web Analytics.</p>
       </div>
     </footer>
+    <div class="margin-grid margin-grid-left" aria-hidden="true"></div>
+    <div class="margin-grid margin-grid-right" aria-hidden="true"></div>
   </body>
 </html>

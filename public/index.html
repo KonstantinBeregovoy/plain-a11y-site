@@ -23,6 +23,10 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The Plain A11y popup next to a coffee shop web page, listing six accessibility problems grouped by severity and by role." />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="ds/css/fonts.css" />
+    <link rel="stylesheet" href="ds/css/tokens.css" />
+    <link rel="stylesheet" href="ds/css/base.css" />
+    <link rel="stylesheet" href="ds/css/components.css" />
     <link rel="stylesheet" href="style.css" />
     <script type="application/ld+json">
     {
@@ -102,44 +106,41 @@
     }
     </script>
   </head>
-  <body>
+  <body class="page">
     <a class="skip" href="#main">Skip to the main content</a>
 
-    <header class="site">
+    <header class="site-header">
       <div class="wrap">
         <a class="brand" href="./" aria-label="Plain A11y, home">
           <img src="assets/icon.svg" alt="" width="36" height="36" />
           Plain A11y
         </a>
-        <nav aria-label="Main">
+        <nav class="site-nav" aria-label="Main">
           <ul>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#how-it-works">How it works</a></li>
-            <li><a href="#screenshots">Screenshots</a></li>
-            <li><a href="#limits">Limits</a></li>
-            <li><a href="#install">Install</a></li>
-            <li><a href="privacy.html">Privacy</a></li>
-            <li><a href="license.html">License</a></li>
-            <li><a href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="#features">Features</a></li>
+            <li><a class="nav-link" href="#how-it-works">How it works</a></li>
+            <li><a class="nav-link" href="laws.html">Laws</a></li>
+            <li><a class="nav-link" href="#install">Install</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <div class="wrap">
-        <section class="block hero" aria-labelledby="hero-title">
+      <div class="wrap sections">
+        <section class="section hero" aria-labelledby="hero-title">
           <div>
             <p class="meta">Chrome and Firefox extension · free · open source</p>
             <h1 id="hero-title">Accessibility problems, explained in plain language</h1>
-            <p class="lede">
+            <p class="text-lede-hero">
               Plain A11y checks the page you have open and tells you what is wrong, who it affects, how to
               fix it and whether the task is for design, content or code. No WCAG jargon, no selectors, and
               nothing leaves your browser.
             </p>
             <div class="actions">
-              <a class="btn primary" href="https://chromewebstore.google.com/detail/plain-a11y/cnldihaficjignkhpgodanceilllbjfb" rel="noopener" target="_blank">Add to Chrome</a>
-              <a class="btn primary" href="https://addons.mozilla.org/en-US/firefox/addon/plain-a11y/" rel="noopener" target="_blank">Add to Firefox</a>
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/plain-a11y/cnldihaficjignkhpgodanceilllbjfb" rel="noopener" target="_blank">Add to Chrome</a>
+              <a class="btn btn-primary" href="https://addons.mozilla.org/en-US/firefox/addon/plain-a11y/" rel="noopener" target="_blank">Add to Firefox</a>
               <span class="meta">Free · <a href="#build-from-source">or build it from source</a></span>
             </div>
           </div>
@@ -160,9 +161,9 @@
           <li><strong>0</strong><span>servers, accounts or trackers</span></li>
         </ul>
 
-        <section class="block" id="audience" aria-labelledby="audience-title">
-          <div class="block-head"><h2 id="audience-title">Made for the people who are not developers</h2></div>
-          <p class="lead">
+        <section class="section" id="audience" aria-labelledby="audience-title">
+          <div class="section-head"><h2 id="audience-title">Made for the people who are not developers</h2></div>
+          <p class="lede">
             Tools such as axe DevTools, WAVE and Lighthouse are excellent, but their reports speak to
             developers: rule numbers, selectors and technical names. A designer who sees “color-contrast”
             does not know what to do, or whose task it is. Plain A11y keeps the same trusted engine and
@@ -171,86 +172,117 @@
           <ul class="grid">
             <li class="card">
               <span class="tag">Designers</span>
-              <h3>Contrast, size and focus</h3>
-              <p>Which color or size to change, so that text is readable and targets are easy to hit.</p>
+              <h3 class="card-title">Contrast, size and focus</h3>
+              <p class="card-text">Which color or size to change, so that text is readable and targets are easy to hit.</p>
             </li>
             <li class="card">
               <span class="tag">Content editors</span>
-              <h3>Alt text, headings and links</h3>
-              <p>Which text to write: image descriptions, heading levels, link wording, captions.</p>
+              <h3 class="card-title">Alt text, headings and links</h3>
+              <p class="card-text">Which text to write: image descriptions, heading levels, link wording, captions.</p>
             </li>
             <li class="card">
               <span class="tag">PMs and QA</span>
-              <h3>A list you can hand out</h3>
-              <p>Problems by severity and by owner, as a checklist that goes straight into a ticket.</p>
+              <h3 class="card-title">A list you can hand out</h3>
+              <p class="card-text">Problems by severity and by owner, as a checklist that goes straight into a ticket.</p>
             </li>
           </ul>
         </section>
 
-        <section class="block" id="features" aria-labelledby="features-title">
-          <div class="block-head"><h2 id="features-title">What you get</h2></div>
+        <section class="section" id="before-after" aria-labelledby="before-after-title">
+          <div class="section-head"><h2 id="before-after-title">The same problem, two reports</h2></div>
+          <p class="lede">
+            One low-contrast line of text, as a developer tool reports it and as Plain A11y explains it. The check is the
+            same; only what you read changes.
+          </p>
+          <div class="compare">
+            <figure>
+              <figcaption>A developer report</figcaption>
+              <div class="report report-raw">
+                <p>color-contrast</p>
+                <p>serious · wcag2aa · wcag143</p>
+                <p>Elements must meet minimum color contrast ratio thresholds</p>
+                <p>Fix any of the following: Element has insufficient color contrast of 2.85 (foreground color: #999999, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1</p>
+                <p>.hero &gt; p.subtitle</p>
+              </div>
+            </figure>
+            <figure>
+              <figcaption>Plain A11y</figcaption>
+              <div class="report report-plain">
+                <p class="meta">Serious · Design</p>
+                <h3>Text is hard to read against its background</h3>
+                <dl>
+                  <div><dt>Who is affected</dt><dd>People with low vision, and anyone reading a screen in bright light.</dd></div>
+                  <div><dt>How to fix</dt><dd>Make the text darker or the background lighter until the text is easy to read, and keep the same hue so the color stays recognizable. Check the color pair with any contrast checker.</dd></div>
+                </dl>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="features" aria-labelledby="features-title">
+          <div class="section-head"><h2 id="features-title">What you get</h2></div>
           <ul class="grid">
             <li class="card">
-              <h3>Plain language</h3>
-              <p>Every one of the 102 rules it checks has a short explanation: what is wrong, who is affected and how to fix it. No WCAG or ARIA terms.</p>
+              <h3 class="card-title">Plain language</h3>
+              <p class="card-text">Every one of the 102 rules it checks has a short explanation: what is wrong, who is affected and how to fix it. No WCAG or ARIA terms.</p>
             </li>
             <li class="card">
-              <h3>Sorted by severity</h3>
-              <p>Critical, Serious and Minor, so the biggest problems come first.</p>
+              <h3 class="card-title">Sorted by severity</h3>
+              <p class="card-text">Critical, Serious and Minor, so the biggest problems come first.</p>
             </li>
             <li class="card">
-              <h3>Handed to the right role</h3>
-              <p>Each problem says whether it is a job for Design, Content or Code. Filter by role to see only your own tasks. The filter is remembered.</p>
+              <h3 class="card-title">Handed to the right role</h3>
+              <p class="card-text">Each problem says whether it is a job for Design, Content or Code. Filter by role to see only your own tasks. The filter is remembered.</p>
             </li>
             <li class="card">
-              <h3>Show it on the page</h3>
-              <p>“Show on page” outlines the element and scrolls to it, also inside open shadow DOM. When you remove the highlight the page is exactly as it was.</p>
+              <h3 class="card-title">Show it on the page</h3>
+              <p class="card-text">“Show on page” outlines the element and scrolls to it, also inside open shadow DOM. When you remove the highlight the page is exactly as it was.</p>
             </li>
             <li class="card">
-              <h3>A report for your ticket</h3>
-              <p>One click copies a Markdown checklist grouped by role, ready to paste into any tracker.</p>
+              <h3 class="card-title">A report for your ticket</h3>
+              <p class="card-text">One click copies a Markdown checklist grouped by role, ready to paste into any tracker.</p>
             </li>
             <li class="card">
-              <h3>See what changed</h3>
-              <p>Check the same page again, also after a reload, and see what was fixed, what is new and what is still there. The copied report shows the same.</p>
+              <h3 class="card-title">See what changed</h3>
+              <p class="card-text">Check the same page again, also after a reload, and see what was fixed, what is new and what is still there. The copied report shows the same.</p>
             </li>
             <li class="card">
-              <h3>Unclear cases are not hidden</h3>
-              <p>When the automated check cannot decide, the case goes into “Needs manual review” instead of a false “all clear”. It is not counted as an issue.</p>
+              <h3 class="card-title">Unclear cases are not hidden</h3>
+              <p class="card-text">When the automated check cannot decide, the case goes into “Needs manual review” instead of a false “all clear”. It is not counted as an issue.</p>
             </li>
             <li class="card">
-              <h3>Optional AAA recommendations</h3>
-              <p>A few stricter, AAA-level rules appear in a separate block at the bottom. You can hide the block, and the choice is remembered.</p>
+              <h3 class="card-title">Optional AAA recommendations</h3>
+              <p class="card-text">A few stricter, AAA-level rules appear in a separate block at the bottom. You can hide the block, and the choice is remembered.</p>
             </li>
             <li class="card">
-              <h3>Private by design</h3>
-              <p>The check runs locally in your browser. No servers, no accounts, no analytics, no network requests. Only three permissions.</p>
+              <h3 class="card-title">Private by design</h3>
+              <p class="card-text">The check runs locally in your browser. No servers, no accounts, no analytics, no network requests. Only three permissions.</p>
             </li>
             <li class="card">
-              <h3>Accessible itself</h3>
-              <p>Full keyboard control, visible focus, enough contrast, large enough targets, a light and a dark theme, and text that scales.</p>
+              <h3 class="card-title">Accessible itself</h3>
+              <p class="card-text">Full keyboard control, visible focus, enough contrast, large enough targets, a light and a dark theme, and text that scales.</p>
             </li>
           </ul>
         </section>
 
-        <section class="block" id="how-it-works" aria-labelledby="how-it-works-title">
-          <div class="block-head"><h2 id="how-it-works-title">How it works: your first check in four steps</h2></div>
+        <section class="section" id="how-it-works" aria-labelledby="how-it-works-title">
+          <div class="section-head"><h2 id="how-it-works-title">How it works: your first check in four steps</h2></div>
           <ol class="steps">
             <li class="card">
-              <h3>Install it</h3>
-              <p>Add Plain A11y to Chrome or Firefox. It is free and needs no account.</p>
+              <h3 class="card-title">Install it</h3>
+              <p class="card-text">Add Plain A11y to Chrome or Firefox. It is free and needs no account.</p>
             </li>
             <li class="card">
-              <h3>Click “Check page”</h3>
-              <p>Open the page, click the Plain A11y icon and press “Check page”. It gets access only to the tab you are looking at.</p>
+              <h3 class="card-title">Click “Check page”</h3>
+              <p class="card-text">Open the page, click the Plain A11y icon and press “Check page”. It gets access only to the tab you are looking at.</p>
             </li>
             <li class="card">
-              <h3>Read and share</h3>
-              <p>Each problem says what is wrong, who it affects, how to fix it and whose task it is. Show it on the page, or copy the list into a ticket.</p>
+              <h3 class="card-title">Read and share</h3>
+              <p class="card-text">Each problem says what is wrong, who it affects, how to fix it and whose task it is. Show it on the page, or copy the list into a ticket.</p>
             </li>
             <li class="card">
-              <h3>Fix it and check again</h3>
-              <p>After the fix, check the same page again: Plain A11y shows what was fixed, what is new and what is still there.</p>
+              <h3 class="card-title">Fix it and check again</h3>
+              <p class="card-text">After the fix, check the same page again: Plain A11y shows what was fixed, what is new and what is still there.</p>
             </li>
           </ol>
           <p class="meta">
@@ -261,9 +293,9 @@
           </p>
         </section>
 
-        <section class="block" id="screenshots" aria-labelledby="screenshots-title">
-          <div class="block-head"><h2 id="screenshots-title">See it in action</h2></div>
-          <p class="lead">
+        <section class="section" id="screenshots" aria-labelledby="screenshots-title">
+          <div class="section-head"><h2 id="screenshots-title">See it in action</h2></div>
+          <p class="lede">
             The screenshots show a fictional coffee shop page with deliberate problems. They are real
             screenshots of the extension, not mock-ups.
           </p>
@@ -343,9 +375,9 @@
           </div>
         </section>
 
-        <section class="block" id="limits" aria-labelledby="limits-title">
-          <div class="block-head"><h2 id="limits-title">What it covers, and what it does not</h2></div>
-          <p class="lead">
+        <section class="section" id="limits" aria-labelledby="limits-title">
+          <div class="section-head"><h2 id="limits-title">What it covers, and what it does not</h2></div>
+          <p class="lede">
             Automated checking finds only part of the accessibility problems. An empty report does not mean
             that a page is accessible.
           </p>
@@ -374,11 +406,148 @@
             For that you still need a person with a keyboard and a screen reader. Plain A11y gives you a clear,
             shareable starting point, not a certificate.
           </p>
-        </section>
 
-        <section class="block" id="laws" aria-labelledby="laws-title">
-          <div class="block-head"><h2 id="laws-title">Laws and standards</h2></div>
-          <p class="lead">
+          <h3 id="coverage">WCAG 2.2, criterion by criterion</h3>
+          <p>
+            WCAG 2.2 has 55 success criteria at levels A and AA. For 22 of them at least one automated check of Plain A11y
+            finds part of the problems. The other 33 need a person: no rule can judge them. Even for the 22, a person
+            still decides about the rest.
+          </p>
+          <ul class="coverage-key">
+            <li class="auto">An automated check helps: 22</li>
+            <li>A person only: 33</li>
+          </ul>
+          <ul class="coverage" aria-hidden="true">
+            <li class="auto"></li>
+            <li></li>
+            <li class="auto"></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li class="auto"></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li class="auto"></li>
+            <li class="auto"></li>
+            <li class="auto"></li>
+            <li class="auto"></li>
+            <li class="auto"></li>
+            <li></li>
+            <li></li>
+            <li class="auto"></li>
+            <li class="auto"></li>
+            <li></li>
+            <li class="auto"></li>
+            <li></li>
+            <li></li>
+            <li class="auto"></li>
+            <li class="auto"></li>
+            <li></li>
+            <li class="auto"></li>
+            <li class="auto"></li>
+            <li></li>
+            <li class="auto"></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li class="auto"></li>
+            <li></li>
+            <li></li>
+            <li class="auto"></li>
+            <li class="auto"></li>
+            <li class="auto"></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li class="auto"></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li class="auto"></li>
+            <li></li>
+          </ul>
+          <details>
+            <summary>Which criteria</summary>
+            <div class="columns">
+              <div>
+                <h4>An automated check helps (22)</h4>
+                <ul>
+                <li>1.1.1 Non-text Content</li>
+                <li>1.2.2 Captions (Prerecorded)</li>
+                <li>1.3.1 Info and Relationships</li>
+                <li>1.3.5 Identify Input Purpose</li>
+                <li>1.4.1 Use of Color</li>
+                <li>1.4.2 Audio Control</li>
+                <li>1.4.3 Contrast (Minimum)</li>
+                <li>1.4.4 Resize Text</li>
+                <li>1.4.11 Non-text Contrast</li>
+                <li>1.4.12 Text Spacing</li>
+                <li>2.1.1 Keyboard</li>
+                <li>2.2.1 Timing Adjustable</li>
+                <li>2.2.2 Pause, Stop, Hide</li>
+                <li>2.4.1 Bypass Blocks</li>
+                <li>2.4.2 Page Titled</li>
+                <li>2.4.4 Link Purpose (In Context)</li>
+                <li>2.5.3 Label in Name</li>
+                <li>2.5.8 Target Size (Minimum)</li>
+                <li>3.1.1 Language of Page</li>
+                <li>3.1.2 Language of Parts</li>
+                <li>3.3.2 Labels or Instructions</li>
+                <li>4.1.2 Name, Role, Value</li>
+                </ul>
+              </div>
+              <div>
+                <h4>A person only (33)</h4>
+                <ul>
+                <li>1.2.1 Audio-only and Video-only (Prerecorded)</li>
+                <li>1.2.3 Audio Description or Media Alternative (Prerecorded)</li>
+                <li>1.2.4 Captions (Live)</li>
+                <li>1.2.5 Audio Description (Prerecorded)</li>
+                <li>1.3.2 Meaningful Sequence</li>
+                <li>1.3.3 Sensory Characteristics</li>
+                <li>1.3.4 Orientation</li>
+                <li>1.4.5 Images of Text</li>
+                <li>1.4.10 Reflow</li>
+                <li>1.4.13 Content on Hover or Focus</li>
+                <li>2.1.2 No Keyboard Trap</li>
+                <li>2.1.4 Character Key Shortcuts</li>
+                <li>2.3.1 Three Flashes or Below Threshold</li>
+                <li>2.4.3 Focus Order</li>
+                <li>2.4.5 Multiple Ways</li>
+                <li>2.4.6 Headings and Labels</li>
+                <li>2.4.7 Focus Visible</li>
+                <li>2.4.11 Focus Not Obscured (Minimum)</li>
+                <li>2.5.1 Pointer Gestures</li>
+                <li>2.5.2 Pointer Cancellation</li>
+                <li>2.5.4 Motion Actuation</li>
+                <li>2.5.7 Dragging Movements</li>
+                <li>3.2.1 On Focus</li>
+                <li>3.2.2 On Input</li>
+                <li>3.2.3 Consistent Navigation</li>
+                <li>3.2.4 Consistent Identification</li>
+                <li>3.2.6 Consistent Help</li>
+                <li>3.3.1 Error Identification</li>
+                <li>3.3.3 Error Suggestion</li>
+                <li>3.3.4 Error Prevention (Legal, Financial, Data)</li>
+                <li>3.3.7 Redundant Entry</li>
+                <li>3.3.8 Accessible Authentication (Minimum)</li>
+                <li>4.1.3 Status Messages</li>
+                </ul>
+              </div>
+            </div>
+          </details>        </section>
+
+        <section class="section" id="laws" aria-labelledby="laws-title">
+          <div class="section-head"><h2 id="laws-title">Laws and standards</h2></div>
+          <p class="lede">
             The European Accessibility Act applies since 28 June 2025. In the US, state and local governments must meet
             WCAG 2.1 AA by April 2027 or 2028. Canada, the UK and Israel have their own laws. Almost all of them point to
             the same rulebook: WCAG, level AA.
@@ -390,9 +559,9 @@
           </p>
         </section>
 
-        <section class="block" id="privacy" aria-labelledby="privacy-title">
-          <div class="block-head"><h2 id="privacy-title">Privacy and permissions</h2></div>
-          <p class="lead">
+        <section class="section" id="privacy" aria-labelledby="privacy-title">
+          <div class="section-head"><h2 id="privacy-title">Privacy and permissions</h2></div>
+          <p class="lede">
             Plain A11y collects nothing and sends nothing. The page content and the result stay in your browser:
             the last result of a tab is kept in memory only, until the page changes or the tab is closed, and the
             last check of a tab, to compare the next check with, until the tab is closed. The
@@ -417,9 +586,9 @@
           </p>
         </section>
 
-        <section class="block" id="a11y" aria-labelledby="a11y-title">
-          <div class="block-head"><h2 id="a11y-title">An accessibility tool has to be accessible</h2></div>
-          <p class="lead">
+        <section class="section" id="a11y" aria-labelledby="a11y-title">
+          <div class="section-head"><h2 id="a11y-title">An accessibility tool has to be accessible</h2></div>
+          <p class="lede">
             Any mistake here would cost more trust than in an ordinary extension, so the interface is checked
             automatically in every state, in both light and dark themes: empty, loading, results, no issues,
             error, manual review and the AAA block.
@@ -437,9 +606,9 @@
           </p>
         </section>
 
-        <section class="block" id="install" aria-labelledby="install-title">
-          <div class="block-head"><h2 id="install-title">Install</h2></div>
-          <p class="lead">
+        <section class="section" id="install" aria-labelledby="install-title">
+          <div class="section-head"><h2 id="install-title">Install</h2></div>
+          <p class="lede">
             Install Plain A11y from the <a href="https://chromewebstore.google.com/detail/plain-a11y/cnldihaficjignkhpgodanceilllbjfb" rel="noopener" target="_blank">Chrome Web Store</a> or from <a href="https://addons.mozilla.org/en-US/firefox/addon/plain-a11y/" rel="noopener" target="_blank">Firefox Add-ons</a>. It is free and needs no account.
           </p>
           <ol class="bullets">
@@ -453,8 +622,9 @@
             If you prefer to read the code and build the extension yourself, it takes a couple of minutes. You need
             Node.js and npm.
           </p>
-          <div class="code" role="region" aria-label="Commands to build the extension" tabindex="0">
-            <pre><code>git clone https://github.com/KonstantinBeregovoy/plain-a11y.git
+          <div class="code-block">
+            <div class="code-block-head"><span class="code-block-label">Terminal</span></div>
+            <pre role="region" aria-label="Commands to build the extension" tabindex="0"><code>git clone https://github.com/KonstantinBeregovoy/plain-a11y.git
 cd plain-a11y
 npm install
 npm run build</code></pre>
@@ -471,9 +641,9 @@ npm run build</code></pre>
           </p>
         </section>
 
-        <section class="block" id="open-source" aria-labelledby="open-source-title">
-          <div class="block-head"><h2 id="open-source-title">Open source</h2></div>
-          <p class="lead">
+        <section class="section" id="open-source" aria-labelledby="open-source-title">
+          <div class="section-head"><h2 id="open-source-title">Open source</h2></div>
+          <p class="lede">
             Plain A11y is free and open source under the MIT License, copyright © 2026 Konstantin Beregovoy.
             Read the <a href="license.html">LICENSE</a>.
           </p>
@@ -491,9 +661,9 @@ npm run build</code></pre>
           </p>
         </section>
 
-        <section class="block" id="roadmap" aria-labelledby="roadmap-title">
-          <div class="block-head"><h2 id="roadmap-title">What is next</h2></div>
-          <p class="lead">Planned, without dates:</p>
+        <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+          <div class="section-head"><h2 id="roadmap-title">What is next</h2></div>
+          <p class="lede">Planned, without dates:</p>
           <ul class="bullets">
             <li>Check only a selected block of the page.</li>
             <li>A manual checklist for what automation cannot check.</li>
@@ -503,8 +673,8 @@ npm run build</code></pre>
           </ul>
         </section>
 
-        <section class="block" id="faq" aria-labelledby="faq-title">
-          <div class="block-head"><h2 id="faq-title">Questions</h2></div>
+        <section class="section" id="faq" aria-labelledby="faq-title">
+          <div class="section-head"><h2 id="faq-title">Questions</h2></div>
           <details>
             <summary>Is it free?</summary>
             <p>Yes. There is no paid version and no account.</p>
@@ -525,7 +695,7 @@ npm run build</code></pre>
       </div>
     </main>
 
-    <footer class="site">
+    <footer class="site-footer">
       <div class="wrap">
         <p>© 2026 Konstantin Beregovoy · MIT</p>
         <p>
@@ -533,7 +703,7 @@ npm run build</code></pre>
           <a href="https://github.com/KonstantinBeregovoy" rel="me noopener" target="_blank">GitHub</a> ·
           <a href="https://bereg.dev" rel="noopener" target="_blank">bereg.dev</a>
         </p>
-        <ul>
+        <ul class="footer-links">
           <li><a href="#main">Back to top</a></li>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a href="license.html">License</a></li>
@@ -544,5 +714,7 @@ npm run build</code></pre>
         <p class="site-note">Plain A11y is a working title. This site has no cookies. It counts visits with Cloudflare Web Analytics.</p>
       </div>
     </footer>
+    <div class="margin-grid margin-grid-left" aria-hidden="true"></div>
+    <div class="margin-grid margin-grid-right" aria-hidden="true"></div>
   </body>
 </html>

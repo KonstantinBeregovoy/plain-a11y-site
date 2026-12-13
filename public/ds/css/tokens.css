@@ -1,0 +1,116 @@
+/**
+ * Bereg DS tokens. Generated from tokens/*.json (DTCG) by Style Dictionary. Do not edit by hand.
+ * Source of truth: Figma "Bereg DS" variables -> tokens/*.json -> this file.
+ */
+
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --border-thin: 1px;
+  --border-medium: 2px;
+  --border-thick: 3px;
+  --wrap: 1040px; /** Max width of the page container. */
+  --tick: 11px; /** Corner tick of cards (blueprint detail). */
+  --tick-hover: 22px;
+  --grid-size: 24px; /** Blueprint grid, minor step. */
+  --grid-major-size: 120px; /** Blueprint grid, major step. */
+  --focus-offset: 3px;
+  --bp-sm: 640px;
+  --bp-md: 760px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 700ms;
+  --duration-draw: 900ms;
+  --font: 'IBM Plex Sans Variable', 'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif; /** 'IBM Plex Sans Variable' is the family name of the variable font in fonts.css (same as Fontsource); 'IBM Plex Sans' covers projects that load Plex another way. */
+  --mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --font-size-2xs: 0.75rem;
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-base: 1.0625rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.875rem;
+  --font-size-3xl: 2.375rem;
+  --font-size-4xl: 3rem;
+  --font-size-display: 5rem;
+  --leading-tight: 1.1;
+  --leading-snug: 1.5;
+  --leading-body: 1.65;
+  --tracking-display: -0.04em;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-none: 0em;
+  --tracking-note: 0.02em;
+  --tracking-label: 0.04em;
+  --tracking-caps: 0.06em;
+  --prim-navy-500: #4d6a8f;
+  --prim-navy-700: #1f3350;
+  --prim-navy-850: #0d1829;
+  --prim-navy-900: #0a1220;
+  --prim-navy-950: #06101d;
+  --prim-slate-100: #dbe6f5;
+  --prim-slate-400: #91a6c2;
+  --prim-blue-300: #78c2ff;
+  --prim-amber-300: #f2b45e;
+  --prim-green-300: #5fd39a;
+  --prim-red-300: #ff9e9e;
+  --prim-white: #ffffff;
+  --prim-alpha-blue-300-3: rgba(120, 194, 255, 0.035);
+  --prim-alpha-blue-300-10: rgba(120, 194, 255, 0.1);
+  --prim-alpha-blue-300-15: rgba(120, 194, 255, 0.15);
+  --prim-alpha-blue-300-24: rgba(120, 194, 255, 0.24);
+  --prim-alpha-blue-300-28: rgba(120, 194, 255, 0.28);
+  --prim-alpha-blue-300-50: rgba(120, 194, 255, 0.5);
+  --prim-alpha-blue-300-10-5: rgba(120, 194, 255, 0.106);
+  --prim-alpha-grid-10: rgba(120, 170, 255, 0.1);
+  --prim-alpha-grid-5-5: rgba(120, 170, 255, 0.055);
+  --prim-alpha-black-45: rgba(0, 0, 0, 0.45);
+  --prim-alpha-navy-900-88: rgba(10, 18, 32, 0.88);
+  --prim-mix-amber-line-45: #7e6d56;
+  --bg: var(--prim-navy-900);
+  --surface: var(--prim-navy-850);
+  --text: var(--prim-slate-100);
+  --muted: var(--prim-slate-400);
+  --line: var(--prim-navy-700); /** Decorative lines only (1.47:1 on bg, 1.4:1 on surface). */
+  --line-strong: var(--prim-navy-500); /** Borders of interactive elements, >=3:1 on bg and surface (WCAG 1.4.11). */
+  --line-hover: var(--prim-mix-amber-line-45); /** Card border on hover. Amber on purpose: hover is amber in the system (primary button, current filter), focus is blue. Dark #7e6d56: 3.8:1 on bg, 3.6:1 on surface. Light #a37a45: 3.6:1 on bg, 3.9:1 on surface. */
+  --accent: var(--prim-blue-300); /** Links, primary actions, focus. */
+  --accent-ink: var(--prim-navy-950);
+  --accent-subtle: var(--prim-alpha-blue-300-10);
+  --highlight: var(--prim-amber-300); /** Hover of primary actions, section numbers, current filter. */
+  --danger: var(--prim-red-300); /** Errors: error text and the border of an invalid field. >=7:1 on bg and surface. */
+  --success: var(--prim-green-300); /** Success, done, correct: text, icons, borders, dots, fills. Pair of --danger. Dark #5fd39a: 10.1:1 on bg, 9.6:1 on surface. Light #135f35: 7.3:1 on bg, 7.7:1 on surface. */
+  --success-ink: var(--prim-navy-950); /** Text and icons on a --success fill (a number in a done step). Dark navy on #5fd39a: 10.3:1. Light white on #135f35: 7.7:1. */
+  --focus: var(--prim-blue-300);
+  --selection: var(--prim-alpha-blue-300-28);
+  --selection-text: var(--prim-white);
+  --header-bg: var(--prim-alpha-navy-900-88);
+  --grid: var(--prim-alpha-grid-5-5);
+  --grid-major: var(--prim-alpha-grid-10);
+  --grid-dot: var(--prim-alpha-blue-300-50);
+  --lamp-grid: var(--prim-alpha-blue-300-15);
+  --lamp-grid-major: var(--prim-alpha-blue-300-24);
+  --lamp-glow: var(--prim-alpha-blue-300-3);
+  --shadow-color: var(--prim-alpha-black-45);
+  --glow-color: var(--prim-alpha-blue-300-10-5);
+  --shadow-cover: 0px 8px 24px 0px var(--shadow-color);
+  --shadow-glow: 0px 0px 28px 0px var(--glow-color); /** Use as filter: drop-shadow on cut-out images. */
+}

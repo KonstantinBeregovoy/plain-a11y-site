@@ -35,7 +35,7 @@ describe.each(PAGES)('%s', (page) => {
   });
 
   it('has the footer of bereg.dev: copyright, LinkedIn and GitHub of the author, and a link to the main site', () => {
-    const footer = doc.querySelector('footer.site');
+    const footer = doc.querySelector('footer.site-footer');
     expect(footer?.textContent).toContain('© 2026 Konstantin Beregovoy');
     const links = Object.fromEntries([...footer.querySelectorAll('a')].map((a) => [a.textContent.trim(), a]));
     expect(links['LinkedIn']?.getAttribute('href')).toBe('https://www.linkedin.com/in/konstantin-beregovoy/');
@@ -196,26 +196,45 @@ describe('site files', () => {
     expect(readdirSync(join(ROOT, 'assets')).filter((name) => name.endsWith('.webp')).length).toBeGreaterThanOrEqual(12);
   });
 
-  it('keeps the design of bereg.dev: dark Engineering Blueprint tokens and IBM Plex in :root', () => {
-    const css = readFileSync(join(ROOT, 'style.css'), 'utf8');
-    for (const token of ['--bg: #0a1220', '--surface: #0d1829', '--text: #dbe6f5', '--muted: #8ea3bf', '--line: #1f3350', '--accent: #78c2ff', '--amber: #f2b45e']) {
-      expect(css, token).toContain(token);
+  it('uses Bereg DS: the pinned version, copied from the package, and linked before the site styles on every page', () => {
+    const pinned = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8')).devDependencies['bereg-ds'];
+    expect(pinned).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(readFileSync(join(ROOT, 'ds', 'VERSION'), 'utf8').trim()).toBe(pinned);
+    const files = ['fonts', 'tokens', 'base', 'components'];
+    for (const file of files) {
+      const copy = readFileSync(join(ROOT, 'ds', 'css', `${file}.css`), 'utf8');
+      const original = join(REPO, 'node_modules', 'bereg-ds', 'dist', 'css', `${file}.css`);
+      if (existsSync(original)) expect(copy, `${file}.css is not the copy of the package; run npm run ds`).toBe(readFileSync(original, 'utf8'));
     }
-    expect(css).toContain('color-scheme: dark');
-    expect(css).toContain("'IBM Plex Sans'");
-    expect(css).toContain("'IBM Plex Mono'");
-    expect(css).toContain('prefers-reduced-motion');
+    for (const page of PAGES) {
+      const prefix = page === '404.html' ? '/' : '';
+      const sheets = [...load(page).querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href'));
+      expect(sheets, page).toEqual([...files.map((file) => `${prefix}ds/css/${file}.css`), `${prefix}style.css`]);
+      expect(load(page).body.classList.contains('page'), page).toBe(true);
+    }
+  });
+
+  it('keeps every color and size of the site styles in DS tokens, and keeps focus, reduced motion and forced colors', () => {
+    const css = readFileSync(join(ROOT, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css.match(/#[0-9a-f]{3,8}\b/gi) ?? [], 'hex colors').toEqual(['#000', '#000']);
+    expect(css).not.toMatch(/--prim-/);
+    expect(css).not.toMatch(/font-size:\s*\d+px/);
+    const tokens = readFileSync(join(ROOT, 'ds', 'css', 'tokens.css'), 'utf8');
+    for (const token of ['--bg:', '--surface:', '--text:', '--muted:', '--line-strong:', '--accent:', '--focus:']) expect(tokens, token).toContain(token);
+    const base = readFileSync(join(ROOT, 'ds', 'css', 'base.css'), 'utf8');
+    expect(base).toContain(':focus-visible');
+    expect(base).toContain('prefers-reduced-motion');
     expect(css).toContain('forced-colors');
-    expect(css).toContain(':focus-visible');
   });
 
   it('serves the fonts from the site itself, with the license next to them', () => {
-    const css = readFileSync(join(ROOT, 'style.css'), 'utf8');
+    const css = readFileSync(join(ROOT, 'ds', 'css', 'fonts.css'), 'utf8');
     for (const url of css.matchAll(/url\('([^']+)'\)/g)) {
       expect(url[1].startsWith('http'), url[1]).toBe(false);
-      expect(existsSync(join(ROOT, url[1])), url[1]).toBe(true);
+      expect(existsSync(join(ROOT, 'ds', 'css', url[1])), url[1]).toBe(true);
     }
-    expect(readFileSync(join(ROOT, 'fonts', 'OFL.txt'), 'utf8')).toContain('SIL OPEN FONT LICENSE');
+    expect(readFileSync(join(ROOT, 'ds', 'fonts', 'OFL.txt'), 'utf8')).toContain('SIL OPEN FONT LICENSE');
+    expect(readFileSync(join(ROOT, 'ds', 'LICENSE'), 'utf8')).toContain('MIT License');
   });
 
   it('publishes only the public folder on Cloudflare', () => {
@@ -319,8 +338,8 @@ describe('install section', () => {
 
   it('sends people to the Chrome Web Store first: the main button and the Install section', () => {
     const hrefs = [...doc.querySelectorAll('a')].map((a) => a.getAttribute('href'));
-    expect(doc.querySelector('a.btn.primary')?.getAttribute('href')).toBe(STORE);
-    expect(doc.querySelector('a.btn.primary')?.textContent.trim()).toBe('Add to Chrome');
+    expect(doc.querySelector('a.btn.btn-primary')?.getAttribute('href')).toBe(STORE);
+    expect(doc.querySelector('a.btn.btn-primary')?.textContent.trim()).toBe('Add to Chrome');
     expect([...doc.querySelectorAll('#install a')].map((a) => a.getAttribute('href'))).toContain(STORE);
     expect(hrefs.filter((href) => href === STORE).length).toBeGreaterThanOrEqual(3);
     expect(doc.querySelector('#build-from-source')?.tagName).toBe('H3');
@@ -328,7 +347,7 @@ describe('install section', () => {
   });
 
   it('offers Firefox next to Chrome: a second main button, a link in the Install section, the store address for search engines and AI assistants', () => {
-    const buttons = [...doc.querySelectorAll('a.btn.primary')].map((a) => [a.getAttribute('href'), a.textContent.trim()]);
+    const buttons = [...doc.querySelectorAll('a.btn.btn-primary')].map((a) => [a.getAttribute('href'), a.textContent.trim()]);
     expect(buttons).toEqual([[STORE, 'Add to Chrome'], [FIREFOX_STORE, 'Add to Firefox']]);
     expect([...doc.querySelectorAll('#install a')].map((a) => a.getAttribute('href'))).toContain(FIREFOX_STORE);
     expect(readFileSync(join(ROOT, 'llms.txt'), 'utf8')).toContain(FIREFOX_STORE);
@@ -538,5 +557,47 @@ describe('links to the new pages', () => {
     const text = load('index.html').body.textContent.replace(/\s+/g, ' ');
     expect(text).not.toContain('does not invent its own rules');
     expect(load('index.html').querySelector('#roadmap')?.textContent).not.toContain('Compare two checks');
+  });
+});
+
+describe('design of the pages', () => {
+  it('keeps five links in the main navigation, and marks the current page', () => {
+    for (const page of PAGES) {
+      const links = [...load(page).querySelectorAll('nav.site-nav a.nav-link')].map((a) => a.textContent.trim());
+      expect(links, page).toEqual(['Features', 'How it works', 'Laws', 'Install', 'Changelog']);
+    }
+    expect(load('laws.html').querySelector('nav a[aria-current="page"]')?.textContent.trim()).toBe('Laws');
+  });
+
+  it('draws the grid with two empty elements hidden from screen readers, never with a pseudo-element on the page', () => {
+    for (const page of PAGES) {
+      const grids = [...load(page).querySelectorAll('.margin-grid')];
+      expect(grids, page).toHaveLength(2);
+      for (const grid of grids) {
+        expect(grid.getAttribute('aria-hidden'), page).toBe('true');
+        expect(grid.childNodes, page).toHaveLength(0);
+      }
+      expect(load(page).body.classList.contains('blueprint'), page).toBe(false);
+    }
+    expect(readFileSync(join(ROOT, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/body[^{]*::(before|after)/);
+  });
+
+  it('shows the same problem in a developer report and in Plain A11y, as text', () => {
+    const figures = [...load('index.html').querySelectorAll('#before-after figure')];
+    expect(figures.map((f) => f.querySelector('figcaption')?.textContent.trim())).toEqual(['A developer report', 'Plain A11y']);
+    expect(figures.every((f) => f.querySelector('img') === null)).toBe(true);
+  });
+
+  it('counts the WCAG coverage the same way in the squares, the key and the lists', () => {
+    const doc = load('index.html');
+    const squares = [...doc.querySelectorAll('ul.coverage > li')];
+    const filled = squares.filter((li) => li.classList.contains('auto')).length;
+    expect(squares).toHaveLength(55);
+    expect(doc.querySelector('ul.coverage')?.getAttribute('aria-hidden')).toBe('true');
+    const [auto, person] = [...doc.querySelectorAll('#coverage ~ details .columns ul')].map((ul) => ul.children.length);
+    expect([auto, person]).toEqual([filled, 55 - filled]);
+    const key = doc.querySelector('.coverage-key')?.textContent.replace(/\s+/g, ' ');
+    expect(key).toContain(`An automated check helps: ${filled}`);
+    expect(key).toContain(`A person only: ${55 - filled}`);
   });
 });

@@ -2,7 +2,7 @@
 
 The static website of Plain A11y, an extension for Chrome and Firefox that checks a page for accessibility problems and explains them in plain language. The extension itself lives in its own repository.
 
-The site has the same look as [bereg.dev](https://bereg.dev) (dark "Engineering Blueprint", IBM Plex), but it is plain HTML and CSS: no framework, no build step, no scripts of its own, no cookies and no external resources. The one exception is Cloudflare Web Analytics, which Cloudflare adds to the pages to count visits (visits from the EU are not measured). The Content Security Policy allows exactly that and nothing else.
+The site is built with [Bereg DS](https://github.com/KonstantinBeregovoy/bereg-ds), the design system of [bereg.dev](https://bereg.dev) (dark "Engineering Blueprint", IBM Plex), but it is plain HTML and CSS: no framework, no build step, no scripts of its own, no cookies and no external resources. The one exception is Cloudflare Web Analytics, which Cloudflare adds to the pages to count visits (visits from the EU are not measured). The Content Security Policy allows exactly that and nothing else.
 
 ## Files
 
@@ -17,8 +17,8 @@ Only the `public/` folder is published. Everything else (tests, README, config) 
 | `public/laws.html` | The main web accessibility laws in the EU, the US, Canada, the UK and Israel, with their sources. Dated: check the sources again when you change it |
 | `public/accessibility.html` | The accessibility statement of this site, with the results of Plain A11y for every page. Dated: run the check again when a page changes |
 | `public/404.html` | The page for unknown addresses |
-| `public/style.css` | All styles. The colors and sizes are tokens at the top, in `:root` |
-| `public/fonts/` | IBM Plex Sans and Mono (the same files as on bereg.dev) and their license `OFL.txt` |
+| `public/style.css` | The styles of this site on top of Bereg DS, every value a DS token |
+| `public/ds/` | Bereg DS styles, fonts and license, copied from the `bereg-ds` package by `npm run ds`. Do not edit by hand |
 | `public/assets/` | Screenshots (WebP in two sizes) and the logo |
 | `public/_headers` | Security headers (a strict Content Security Policy) |
 | `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt` | Lets search engines in, lists the indexable pages, and gives AI assistants a short summary with links |
@@ -32,9 +32,24 @@ All links are relative, so the `public/` folder also works inside a subfolder of
 
 ## Design
 
-The design follows `src/styles/global.css` of the bereg.dev repository: the same tokens (`--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--amber`), the same fonts, the same header, footer, numbered section heads, cards with corner ticks and mono labels. The theme is dark only, like bereg.dev. If the design of bereg.dev changes, change the tokens at the top of `public/style.css`; a test pins the current values, so update it together with them.
+The design system is [Bereg DS](https://github.com/KonstantinBeregovoy/bereg-ds), the `bereg-ds` package, with its version pinned in `package.json`. The site has no build step and its Content Security Policy allows only its own files, so `npm run ds` (`scripts/copy-ds.mjs`) copies the styles and fonts of the package into `public/ds/`, and the copy is committed. Every page links `ds/css/fonts.css`, `tokens.css`, `base.css` and `components.css`, then `style.css`. A test checks that the copy matches the pinned package.
 
-The pointer "lamp" effect of bereg.dev is not used here, because this site has no JavaScript.
+To update the design system:
+
+```sh
+npm install --save-dev --save-exact bereg-ds@<version>
+npm run ds
+npm test
+```
+
+`public/style.css` has only what the system does not have (steps, screenshots, permissions, tables, the before-and-after block, the WCAG coverage squares), every value from a DS token. Exceptions to the system are marked "Exception" there:
+
+- The blueprint grid is drawn in the side margins only, by two empty `.margin-grid` elements, not under the content as `.blueprint` does. Nothing is drawn behind text, so a contrast check such as axe-core can measure every text color. A pseudo-element would not do: axe-core sends all text to manual review when an ancestor has a large `::before` or `::after`.
+- The heading of the hero is smaller than the DS `h1`, which is too large for half of the hero.
+
+Cards and section heads of the system still draw their corner ticks and dimension lines with pseudo-elements, so on the home page the text in them goes to manual review in a contrast check. The accessibility statement (`public/accessibility.html`) says so.
+
+The theme is dark only, like bereg.dev. The carousel of the system is not used: it needs JavaScript, and the screenshots are better seen all at once.
 
 ## Preview locally
 
@@ -51,7 +66,7 @@ npm install
 npm test
 ```
 
-The tests check that every local link and image exists, every in-page anchor has a target, every image has an alternative text and a size, each page has one `h1` and no skipped heading levels, there are no scripts and no inline styles (the Content Security Policy forbids them), the license page contains the same text as `LICENSE`, the design tokens of bereg.dev are in place, every law on the laws page has its own section with a source, the accessibility statement has a result for every page, the fonts come from the site itself with their license, and the project language stays English.
+The tests check that every local link and image exists, every in-page anchor has a target, every image has an alternative text and a size, each page has one `h1` and no skipped heading levels, there are no scripts and no inline styles (the Content Security Policy forbids them), the license page contains the same text as `LICENSE`, the Bereg DS copy matches the pinned package and every page links it, the site styles use only DS tokens, the main navigation has five links, the grid is drawn outside the content, the WCAG coverage squares match their lists, every law on the laws page has its own section with a source, the accessibility statement has a result for every page, the fonts come from the site itself with their license, and the project language stays English.
 
 ## Deploy to Cloudflare (Workers with static assets, the same way as bereg.dev)
 
@@ -72,4 +87,4 @@ The names of the buttons in the dashboard change from time to time; the idea sta
 
 ## License
 
-MIT, see `LICENSE`. The fonts keep their own license, see `public/fonts/OFL.txt`.
+MIT, see `LICENSE`. Bereg DS is MIT too (`public/ds/LICENSE`). The fonts keep their own license, see `public/ds/fonts/OFL.txt`.

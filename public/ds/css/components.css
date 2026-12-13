@@ -1,0 +1,380 @@
+/* Bereg DS components. Needs tokens.css (and base.css for page defaults).
+   Every value comes from a token. Spacing, gaps and radii follow the scale of 4.
+   Names match the Figma components: Button, Link, Nav Link, Tag, Card, Quote, Filter Tab, Section Head,
+   Facts, Timeline Item, Post Item, Book Promo, Site Header, Site Footer.
+   1.4.0 adds: Field, Text Input, Range, Color Field, Dropzone, Code Block, small and pressed buttons,
+   interactive tags and the sticky site header. */
+
+@property --tick { syntax: '<length>'; inherits: false; initial-value: 11px; }
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border: var(--border-thin) solid var(--accent); border-radius: var(--radius-sm);
+  font-family: var(--mono); font-size: var(--font-size-xs); font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-caps); text-transform: uppercase; line-height: var(--leading-body);
+  text-decoration: none; cursor: pointer; background: transparent; color: var(--accent);
+  transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--highlight); border-color: var(--highlight); color: var(--accent-ink); text-decoration: none; }
+.btn-secondary { color: var(--accent); }
+.btn-secondary:hover { background: var(--accent-subtle); color: var(--accent); text-decoration: none; }
+.btn:disabled, .btn[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+/* Small button: toolbars and panels (Copy, Add). */
+.btn-sm { padding: var(--space-1) var(--space-3); }
+/* Toggle button: aria-pressed="true" is the pressed state (segmented switch). Use with .btn-secondary,
+   so pressed (filled) and not pressed (outlined) differ by more than color. Navigation uses .filter-tab and aria-current. */
+.btn[aria-pressed='true'], .btn[aria-pressed='true']:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); text-decoration: none; }
+
+/* ---------- Link ---------- */
+/* Inline links use the base <a> style. Muted: footer and secondary links. */
+.link-muted { color: var(--muted); }
+.link-muted:hover { color: var(--text); }
+
+/* ---------- Nav Link ---------- */
+.nav-link {
+  display: inline-block; padding: var(--space-1) 0;
+  border-bottom: var(--border-medium) solid transparent;
+  color: var(--muted); text-decoration: none;
+  font-family: var(--mono); font-size: var(--font-size-xs); letter-spacing: var(--tracking-label);
+}
+.nav-link:hover { color: var(--text); }
+.nav-link[aria-current='page'], .nav-link[aria-current='true'] { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---------- Tag ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.tag, .tags > li {
+  font-family: var(--mono); font-size: var(--font-size-2xs); line-height: 1.3333; color: var(--muted);
+  border: var(--border-thin) solid var(--line); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2);
+}
+/* Interactive tags. Button tag (add, toggle): the whole tag is a <button>. Removable tag: text and a remove button.
+   Borders of interactive tags are --line-strong (WCAG 1.4.11). */
+.tag-button, .tag-removable { border-color: var(--line-strong); }
+.tag-button { display: inline-flex; align-items: center; gap: var(--space-1); margin: 0; background: transparent; cursor: pointer; }
+.tag-button:hover { color: var(--text); border-color: var(--accent); }
+.tag-button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tag-removable { display: inline-flex; align-items: center; gap: var(--space-1); padding-inline-end: var(--space-1); }
+.tag-remove {
+  position: relative; display: inline-grid; place-items: center; inline-size: var(--space-4); block-size: var(--space-4);
+  margin: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent;
+  color: var(--muted); font: inherit; line-height: 1; cursor: pointer;
+}
+.tag-remove:hover { color: var(--text); background: var(--accent-subtle); }
+/* Target area 24×24 (WCAG 2.5.8): 16 + 2 × 4. The visible × and the tag keep their size; the area stays inside the tag
+   (padding 4 on the right, gap 4 on the left), so neighbours in .tags (gap 8) never overlap. */
+.tag-remove::before { content: ''; position: absolute; inset: calc(-1 * var(--space-1)); }
+
+/* ---------- Field (label, control, hint, error) ---------- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field-label { font-family: var(--mono); font-size: var(--font-size-xs); letter-spacing: var(--tracking-label); color: var(--text); }
+.field-hint, .field-error { margin: 0; font-size: var(--font-size-sm); }
+.field-hint { color: var(--muted); }
+.field-error { color: var(--danger); }
+
+/* ---------- Text Input ---------- */
+.input {
+  inline-size: 100%; margin: 0; padding: var(--space-2) var(--space-3);
+  font-family: var(--font); font-size: var(--font-size-md); line-height: var(--leading-body); color: var(--text);
+  background: var(--surface); border: var(--border-thin) solid var(--line-strong); border-radius: var(--radius-sm);
+  transition: border-color var(--duration-fast);
+}
+.input::placeholder { color: var(--muted); opacity: 1; }
+.input:hover { border-color: var(--accent); }
+/* Invalid: --danger border, doubled inside, so it is thicker than the normal border and not only a color change. */
+.input[aria-invalid='true'] { border-color: var(--danger); box-shadow: inset 0 0 0 var(--border-thin) var(--danger); }
+.input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Range ---------- */
+.range { inline-size: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.range:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Color Field ---------- */
+/* Native color picker in a --line-strong frame and its hex value in mono. The color logic stays in the project. */
+.color-field { display: inline-flex; align-items: center; gap: var(--space-3); }
+.color-field input[type='color'] {
+  inline-size: var(--space-10); block-size: var(--space-10); margin: 0; padding: var(--space-1);
+  background: var(--surface); border: var(--border-thin) solid var(--line-strong); border-radius: var(--radius-sm); cursor: pointer;
+}
+.color-field input[type='color']:hover { border-color: var(--accent); }
+.color-field input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+.color-field input[type='color']::-webkit-color-swatch { border: 0; border-radius: var(--radius-sm); }
+.color-field input[type='color']::-moz-color-swatch { border: 0; border-radius: var(--radius-sm); }
+.color-field-value { font-family: var(--mono); font-size: var(--font-size-sm); color: var(--text); }
+
+/* ---------- Dropzone ---------- */
+/* A <label> around a visually hidden <input type="file">: click, keyboard and drop all reach the same input.
+   File checks (type, size) stay in the project. */
+.dropzone {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--space-8) var(--space-6); text-align: center; cursor: pointer;
+  background: var(--surface); border: var(--border-medium) dashed var(--line-strong); border-radius: var(--radius-sm);
+  transition: border-color var(--duration-fast), background var(--duration-fast);
+}
+.dropzone-title { font-size: var(--font-size-md); font-weight: var(--weight-semibold); color: var(--text); }
+.dropzone-hint { font-family: var(--mono); font-size: var(--font-size-xs); color: var(--muted); }
+.dropzone:hover { border-color: var(--accent); }
+/* Dragging a file over: solid accent border and a tint. */
+.dropzone[data-drag] { border-style: solid; border-color: var(--accent); background: var(--accent-subtle); }
+/* On the tint --muted drops below 7:1, so the hint turns --text. */
+.dropzone[data-drag] .dropzone-hint { color: var(--text); }
+/* The ring goes around the zone, not around the hidden input. */
+.dropzone:focus-within { outline: var(--border-thick) solid var(--focus); outline-offset: var(--focus-offset); }
+.dropzone input:focus-visible { outline: none; }
+.dropzone[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Code Block ---------- */
+/* A panel with a label (HTML, CSS, JS) and a Copy button; the body scrolls sideways and is keyboard focusable. */
+/* min-width: 0 so a grid or flex item does not grow to the longest code line; long lines scroll inside <pre>. */
+.code-block { min-width: 0; max-width: 100%; margin: 0; background: var(--surface); border: var(--border-thin) solid var(--line); border-radius: var(--radius-sm); }
+.code-block-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-bottom: var(--border-thin) solid var(--line);
+}
+.code-block-label { font-family: var(--mono); font-size: var(--font-size-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted); }
+.code-block pre {
+  margin: 0; padding: var(--space-4); overflow-x: auto;
+  font-family: var(--mono); font-size: var(--font-size-sm); line-height: var(--leading-snug); color: var(--text);
+}
+.code-block code { font: inherit; }
+/* Copy button texts (Copy, Copied, Copy failed) share one grid cell, so the button keeps the width of the longest. */
+.code-block-copy { display: inline-grid; justify-items: center; }
+.code-block-copy > * { grid-area: 1 / 1; }
+.code-block-copy > :not([data-active]) { visibility: hidden; }
+
+/* ---------- Carousel ---------- */
+/* WAI-ARIA APG carousel: a labelled region, Previous / Next (wrap from the last position to the first), an optional
+   numbered slide picker and optional autoplay with a Pause / Play button before the slides. Slides sit in one row; the
+   track moves by --carousel-index. Hidden slides get the inert attribute from the script, so they keep their place in
+   the row but are out of the tab order and the accessibility tree. Behaviour needs JS (the React Carousel). */
+.carousel {
+  --carousel-per-view: 1; --carousel-index: 0; --carousel-gap: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-3); min-width: 0;
+}
+.carousel-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+.carousel-label {
+  flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-family: var(--mono); font-size: var(--font-size-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted);
+}
+.carousel-counter { flex: none; font-family: var(--mono); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+.carousel-nav { display: flex; flex: none; gap: var(--space-2); }
+.carousel-icon { display: block; inline-size: 1rem; block-size: 1rem; }
+/* Icon buttons: square, same height as a small button with text. */
+.carousel-nav .btn { padding-inline: var(--space-1); }
+/* Autoplay progress: a decorative line that fills over the interval. Hidden when motion is reduced. */
+.carousel-progress { position: relative; block-size: var(--border-thin); overflow: hidden; background: var(--line); }
+.carousel-progress-fill {
+  position: absolute; inset: 0; background: var(--accent); transform-origin: left center; transform: scaleX(0);
+  animation: carousel-progress var(--carousel-interval, 5000ms) linear forwards;
+}
+
+@keyframes carousel-progress { to { transform: scaleX(1); } }
+/* Padding 8 (with a negative margin, so slides line up with the bar) (negative only at the sides) keeps the 3px + 3px focus ring of a card inside
+   the clipped area. The gap is wider than the padding, so the next slide does not peek in. */
+.carousel-viewport { overflow: hidden; touch-action: pan-y; padding: var(--space-2); margin-inline: calc(-1 * var(--space-2)); }
+.carousel-track {
+  --carousel-slide: calc((100% - (var(--carousel-per-view) - 1) * var(--carousel-gap)) / var(--carousel-per-view));
+  display: flex; align-items: stretch; gap: var(--carousel-gap);
+  transform: translateX(calc(var(--carousel-index) * -1 * (var(--carousel-slide) + var(--carousel-gap))));
+  transition: transform var(--duration-base) var(--ease);
+}
+.carousel-slide { flex: 0 0 var(--carousel-slide); min-width: 0; display: flex; flex-direction: column; }
+/* A Card inside a slide fills its height. */
+.carousel-slide > .card { flex: 1 1 auto; }
+.carousel-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.carousel-picker .btn { min-inline-size: 2rem; font-variant-numeric: tabular-nums; }
+.carousel-picker .btn[aria-current='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .carousel-progress { display: none; }
+}
+
+/* ---------- Grid layouts ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--space-6); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr)); }
+.grid-wide { grid-template-columns: repeat(auto-fill, minmax(min(18.75rem, 100%), 1fr)); }
+
+/* ---------- Card (and Quote, Book Promo share the frame) ---------- */
+.card, .quote {
+  position: relative; background: var(--surface);
+  border: var(--border-thin) solid var(--line); border-radius: var(--radius-sm);
+  transition: border-color var(--duration-fast);
+}
+.card { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
+.card-body { display: flex; flex-direction: column; gap: var(--space-3); }
+.card-title { margin: 0; font-size: var(--font-size-lg); font-weight: var(--weight-semibold); line-height: var(--leading-tight); letter-spacing: var(--tracking-snug); }
+.card-text { margin: 0; color: var(--muted); font-size: var(--font-size-md); }
+/* The title link covers the whole card. */
+.card .stretch { color: inherit; text-decoration: none; }
+.card .stretch::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-sm); }
+
+/* Corner ticks: a blueprint detail. Grow and turn highlight on hover and keyboard focus. */
+.card::before, .quote::before {
+  --tc: var(--accent);
+  content: ''; position: absolute; inset: -1px; pointer-events: none; opacity: 0.5;
+  background:
+    linear-gradient(var(--tc), var(--tc)) top left / var(--tick) 1px no-repeat,
+    linear-gradient(var(--tc), var(--tc)) top left / 1px var(--tick) no-repeat,
+    linear-gradient(var(--tc), var(--tc)) top right / var(--tick) 1px no-repeat,
+    linear-gradient(var(--tc), var(--tc)) top right / 1px var(--tick) no-repeat,
+    linear-gradient(var(--tc), var(--tc)) bottom left / var(--tick) 1px no-repeat,
+    linear-gradient(var(--tc), var(--tc)) bottom left / 1px var(--tick) no-repeat,
+    linear-gradient(var(--tc), var(--tc)) bottom right / var(--tick) 1px no-repeat,
+    linear-gradient(var(--tc), var(--tc)) bottom right / 1px var(--tick) no-repeat;
+  transition: opacity var(--duration-fast), --tick var(--duration-base) var(--ease);
+}
+.card:hover, .card:focus-within { border-color: var(--line-hover); }
+.card:hover::before, .card:focus-within::before { --tick: var(--tick-hover); --tc: var(--highlight); opacity: 1; }
+/* Focus: the ring goes around the whole card, not only around the title link.
+   Only where :has() works; elsewhere the title link keeps its own focus ring (base.css :focus-visible). */
+@supports selector(:has(*)) {
+  .card:has(.stretch:focus-visible) { outline: var(--border-thick) solid var(--focus); outline-offset: var(--focus-offset); }
+  .card .stretch:focus-visible { outline: none; }
+  /* Sticky header: keep anchors and focus clear of it. Without :has(), set scroll-padding-top on <html> in the project. */
+  html:has(.site-header-sticky) { scroll-padding-top: calc(var(--space-16) + var(--space-12) + var(--space-4)); }
+}
+
+/* ---------- Quote ---------- */
+.quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18.75rem, 100%), 1fr)); gap: var(--space-6); }
+.quote { margin: 0; padding: var(--space-6); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); }
+.quote > p { margin: 0; font-size: var(--font-size-md); }
+.quote-author { font-size: var(--font-size-sm); color: var(--muted); }
+.quote-author strong { display: block; color: var(--text); font-size: var(--font-size-md); }
+.quote-author a { color: inherit; }
+
+/* ---------- Book Promo ---------- */
+.book-promo { padding: var(--space-3); gap: var(--space-3); align-items: center; width: max-content; font-family: var(--mono); font-size: var(--font-size-xs); letter-spacing: var(--tracking-note); }
+.book-promo img { width: 7.5rem; height: auto; border: var(--border-thin) solid var(--line); box-shadow: var(--shadow-cover); }
+.book-promo-row { flex-direction: row; gap: var(--space-4); padding-inline-end: var(--space-6); }
+.book-promo-row img { width: 4rem; }
+
+/* ---------- Filter Tab ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-6); padding: 0; list-style: none; }
+.filter-tab {
+  display: inline-block; padding: var(--space-2) var(--space-4);
+  border: var(--border-thin) solid var(--line-strong); border-radius: var(--radius-sm);
+  font-family: var(--mono); font-size: var(--font-size-xs); color: var(--muted); text-decoration: none;
+}
+.filter-tab:hover { color: var(--text); border-color: var(--accent); }
+.filter-tab[aria-current='true'], .filter-tab[aria-current='page'] { background: var(--highlight); color: var(--accent-ink); border-color: var(--highlight); }
+
+/* ---------- Section Head ---------- */
+/* Numbered with a CSS counter (put counter-reset: sec on a parent, .sections does it), with a dimension line that draws itself. */
+.sections { counter-reset: sec; }
+.section + .section { margin-top: var(--space-16); }
+.section-head {
+  position: relative; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: var(--space-4); margin-bottom: var(--space-6); padding-bottom: var(--space-4);
+}
+.section-head::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; transform-origin: left center;
+  background:
+    linear-gradient(var(--line), var(--line)) left bottom / 1px 9px no-repeat,
+    linear-gradient(var(--line), var(--line)) right bottom / 1px 9px no-repeat,
+    linear-gradient(var(--line), var(--line)) center bottom / 100% 1px no-repeat;
+  animation: bds-draw var(--duration-draw) var(--ease) both;
+}
+.section-head h2::before {
+  counter-increment: sec;
+  content: counter(sec, decimal-leading-zero) ' /';
+  content: counter(sec, decimal-leading-zero) ' /' / '';
+  font-family: var(--mono); font-size: var(--font-size-xs); font-weight: var(--weight-regular); letter-spacing: var(--tracking-label);
+  color: var(--highlight); margin-right: 0.9em; vertical-align: 0.35em;
+}
+
+/* ---------- Facts (blueprint title block) ---------- */
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr)); gap: 1px;
+  margin: 0; padding: 0; list-style: none; background: var(--line); border: var(--border-thin) solid var(--line);
+}
+.facts > li { background: var(--surface); padding: var(--space-4) var(--space-6) var(--space-6); }
+.facts strong { display: block; font-size: var(--font-size-4xl); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tighter); line-height: var(--leading-tight); }
+.facts span { display: block; color: var(--muted); font-size: var(--font-size-md); }
+
+/* ---------- Timeline Item ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+.timeline > li { display: grid; grid-template-columns: 10rem 1fr; gap: var(--space-6); border-top: var(--border-thin) solid var(--line); padding-top: var(--space-4); }
+.timeline h3 { font-size: var(--font-size-lg); }
+.timeline p { margin: var(--space-1) 0 0; color: var(--muted); font-size: var(--font-size-md); }
+
+/* ---------- Post Item ---------- */
+.subhead { font-family: var(--mono); font-size: var(--font-size-xs); font-weight: var(--weight-regular); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted); margin: var(--space-8) 0 var(--space-4); }
+.subhead:first-child { margin-top: 0; }
+.section-head + .subhead { margin-top: 0; }
+.posts { list-style: none; margin: 0; padding: 0; }
+.posts > li { border-top: var(--border-thin) solid var(--line); padding: var(--space-4) 0; display: grid; grid-template-columns: 8.125rem 1fr; gap: var(--space-6); }
+.posts h2, .posts h3 { font-size: var(--font-size-xl); }
+.posts h2 a, .posts h3 a { color: var(--text); text-decoration: none; }
+.posts h2 a:hover, .posts h3 a:hover { color: var(--accent); }
+.posts p { margin: var(--space-1) 0 0; color: var(--muted); font-size: var(--font-size-md); }
+
+@media (max-width: 40em) {
+  .timeline > li, .posts > li { grid-template-columns: 1fr; gap: var(--space-1); }
+}
+
+/* ---------- Actions row ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+
+/* ---------- Site Header ---------- */
+.site-header { border-bottom: var(--border-thin) solid var(--line); background: var(--header-bg); }
+/* Sticky header (opt-in): stays on top while the page scrolls. Anchors and focused elements stop below it
+   (scroll-padding-top on <html>, WCAG 2.4.11; see the :has() block above), sized for a header of up to two rows of navigation. */
+.site-header-sticky { position: sticky; top: 0; z-index: 5; }
+.site-header > .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; min-height: 4.5rem; padding-block: var(--space-2); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--text); text-decoration: none; font-weight: var(--weight-bold); font-size: var(--font-size-base); letter-spacing: var(--tracking-tight); }
+.brand:hover { color: var(--text); }
+.brand img { height: 2.5rem; width: auto; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); list-style: none; margin: 0; padding: 0; }
+
+/* ---------- Site Footer ---------- */
+.site-footer { border-top: var(--border-thin) solid var(--line); padding: var(--space-8) 0; color: var(--muted); font-family: var(--mono); font-size: var(--font-size-xs); }
+.site-footer > .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--text); }
+.site-note { flex-basis: 100%; font-size: var(--font-size-2xs); letter-spacing: var(--tracking-note); }
+
+/* ---------- Prose (articles) ---------- */
+.prose { max-width: 68ch; }
+.prose h2 { margin: var(--space-8) 0 var(--space-4); font-size: var(--font-size-2xl); }
+.prose h3 { margin: var(--space-6) 0 var(--space-2); }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 var(--space-4); }
+.prose li { margin-bottom: var(--space-2); }
+.prose img { border-radius: var(--radius-lg); margin: var(--space-4) 0; }
+.prose code { font-family: var(--mono); font-size: 0.9em; background: var(--surface); border: var(--border-thin) solid var(--line); border-radius: var(--radius-sm); padding: 0 var(--space-1); }
+.prose pre { max-width: 100%; background: var(--surface); border: var(--border-thin) solid var(--line); border-radius: var(--radius-sm); padding: var(--space-4); overflow-x: auto; font-size: var(--font-size-sm); line-height: var(--leading-snug); }
+.prose pre code { background: none; border: 0; padding: 0; }
+/* Code Block inside .prose looks the same as outside: no second border, radius or background on its <pre>, code at 14px. */
+.prose .code-block pre { border: 0; border-radius: 0; background: none; }
+.prose .code-block code { font-size: inherit; }
+.prose blockquote { border-left: var(--border-thick) solid var(--accent); margin: var(--space-4) 0; padding: 0 var(--space-4); color: var(--muted); }
+.prose table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+.prose th, .prose td { padding: var(--space-2) var(--space-3); border-bottom: var(--border-thin) solid var(--line); text-align: left; vertical-align: top; }
+.prose th { font-family: var(--mono); font-size: var(--font-size-2xs); font-weight: var(--weight-regular); color: var(--muted); }
+/* Long links and inline code without spaces (URLs, paths, tokens) wrap anywhere instead of overflowing the column.
+   Short ones are not affected. <pre> keeps its own horizontal scroll. */
+.prose a, .prose :not(pre) > code { overflow-wrap: anywhere; }
+
+/* ---------- Motion ---------- */
+@keyframes bds-draw { from { transform: scaleX(0); } }
+@keyframes bds-rise { from { opacity: 0; transform: translateY(14px); } }
+@supports (animation-timeline: view()) {
+  .section-head::after { animation: bds-draw linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+}
+
+@media print {
+  .site-header-sticky { position: static; }
+}
+
+/* ---------- Forced colors (Windows high contrast) ---------- */
+@media (forced-colors: active) {
+  .card::before, .quote::before, .section-head::after { display: none; }
+  .btn-primary, .filter-tab[aria-current='true'], .filter-tab[aria-current='page'] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .carousel-progress { display: none; }
+  .carousel-picker .btn[aria-current='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .btn[aria-pressed='true'], .tag-button[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .input, .color-field input[type='color'], .dropzone, .tag-button, .tag-removable { border-color: ButtonText; }
+  /* box-shadow is dropped in forced colors: mark the invalid field with a dashed border instead. */
+  .input[aria-invalid='true'] { border-style: dashed; }
+  .dropzone[data-drag] { border-color: Highlight; }
+  .dropzone:focus-within { outline-color: Highlight; }
+}
