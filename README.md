@@ -25,6 +25,8 @@ Only the `public/` folder is published. Everything else (tests, README, config) 
 | `public/.well-known/security.txt` | Where to report a security problem. Renew the `Expires` date once a year |
 | `public/favicon.ico`, `public/apple-touch-icon.png`, `public/assets/og.png` | Icons and the 1200×630 sharing image |
 | `wrangler.jsonc` | Cloudflare Workers config: publish `public/`, unknown addresses get `404.html` |
+| `.nvmrc` | The Node.js version for the checks and for Cloudflare Workers Builds |
+| `.github/workflows/test.yml` | Runs `npm test` on every pull request and every push to `main` |
 | `LICENSE` | MIT License of this repository |
 | `tests/` | Checks that keep the site correct (see below) |
 
@@ -68,13 +70,15 @@ npm test
 
 The tests check that every local link and image exists, every in-page anchor has a target, every image has an alternative text and a size, each page has one `h1` and no skipped heading levels, there are no scripts and no inline styles (the Content Security Policy forbids them), the license page contains the same text as `LICENSE`, the Bereg DS copy matches the pinned package and every page links it, the site styles use only DS tokens, the main navigation has five links, the grid is drawn outside the content, the WCAG coverage squares match their lists, every law on the laws page has its own section with a source, the accessibility statement has a result for every page, the fonts come from the site itself with their license, and the project language stays English.
 
+GitHub Actions runs the same checks (`.github/workflows/test.yml`) on every pull request and on every push to `main`. The Node.js version is in `.nvmrc`; the checks and Cloudflare both read it.
+
 ## Deploy to Cloudflare (Workers with static assets, the same way as bereg.dev)
 
 1. In the Cloudflare dashboard open **Workers & Pages**, then **Create**, then import this repository from GitHub (Workers Builds). The project name must be `plain-a11y-site`, the same as `name` in `wrangler.jsonc`.
 2. Build settings: **build command empty**, deploy command `npx wrangler deploy` (the default). There is nothing to build: `wrangler.jsonc` publishes the `public/` folder as it is.
-3. Save and deploy. After that every push to `main` is published automatically (about a minute), and every other branch gets its own preview address. To roll back, open the Worker, then Deployments, and choose a previous version.
-4. Open the Worker, then **Settings**, then **Domains & Routes**, then add a custom domain, for example `a11y-ext.bereg.dev`. The `bereg.dev` zone is on Cloudflare, so the DNS record is created for you.
-5. Turn off the `workers.dev` address of the Worker, so that the site does not exist at two addresses.
+3. Save and deploy. After that every push to `main` is published automatically (about a minute). Other branches get no address of their own: `wrangler.jsonc` turns preview addresses off (`preview_urls: false`), and the checks of a pull request run in GitHub Actions instead. To roll back, open the Worker, then Deployments, and choose a previous version.
+4. The domain is in `wrangler.jsonc`: `routes` sets the custom domain `a11y-ext.bereg.dev`, and the deploy attaches it to the Worker. The `bereg.dev` zone is on Cloudflare, so the DNS record is created for you. To check it, open the Worker, then **Settings**, then **Domains & Routes**.
+5. `wrangler.jsonc` also keeps the `workers.dev` address off (`workers_dev: false`), so that the site does not exist at two addresses.
 
 The names of the buttons in the dashboard change from time to time; the idea stays the same. The `_headers` file inside `public/` is read by Cloudflare when this repository is its own project.
 
