@@ -13,12 +13,15 @@ Only the `public/` folder is published. Everything else (tests, README, config) 
 | `public/index.html` | The landing page |
 | `public/privacy.html` | The privacy policy (the public address the Chrome Web Store and addons.mozilla.org ask for) |
 | `public/license.html` | The MIT License text, the third-party notices and the font license |
+| `public/changelog.html` | What changed in each version of the extension |
+| `public/laws.html` | The main web accessibility laws in the EU, the US, Canada, the UK and Israel, with their sources. Dated: check the sources again when you change it |
+| `public/accessibility.html` | The accessibility statement of this site, with the results of Plain A11y for every page. Dated: run the check again when a page changes |
 | `public/404.html` | The page for unknown addresses |
 | `public/style.css` | All styles. The colors and sizes are tokens at the top, in `:root` |
 | `public/fonts/` | IBM Plex Sans and Mono (the same files as on bereg.dev) and their license `OFL.txt` |
 | `public/assets/` | Screenshots (WebP in two sizes) and the logo |
 | `public/_headers` | Security headers (a strict Content Security Policy) |
-| `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt` | Lets search engines in, lists the three indexable pages, and gives AI assistants a short summary with links |
+| `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt` | Lets search engines in, lists the indexable pages, and gives AI assistants a short summary with links |
 | `public/.well-known/security.txt` | Where to report a security problem. Renew the `Expires` date once a year |
 | `public/favicon.ico`, `public/apple-touch-icon.png`, `public/assets/og.png` | Icons and the 1200×630 sharing image |
 | `wrangler.jsonc` | Cloudflare Workers config: publish `public/`, unknown addresses get `404.html` |
@@ -48,7 +51,7 @@ npm install
 npm test
 ```
 
-The tests check that every local link and image exists, every in-page anchor has a target, every image has an alternative text and a size, each page has one `h1` and no skipped heading levels, there are no scripts and no inline styles (the Content Security Policy forbids them), the license page contains the same text as `LICENSE`, the design tokens of bereg.dev are in place, the fonts come from the site itself with their license, and the project language stays English.
+The tests check that every local link and image exists, every in-page anchor has a target, every image has an alternative text and a size, each page has one `h1` and no skipped heading levels, there are no scripts and no inline styles (the Content Security Policy forbids them), the license page contains the same text as `LICENSE`, the design tokens of bereg.dev are in place, every law on the laws page has its own section with a source, the accessibility statement has a result for every page, the fonts come from the site itself with their license, and the project language stays English.
 
 ## Deploy to Cloudflare (Workers with static assets, the same way as bereg.dev)
 

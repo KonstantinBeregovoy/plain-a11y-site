@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 // The folder that is published: nothing outside it is served.
 const ROOT = join(REPO, 'public');
-const PAGES = ['index.html', 'privacy.html', 'license.html', 'changelog.html', '404.html'];
+const PAGES = ['index.html', 'privacy.html', 'license.html', 'changelog.html', 'laws.html', 'accessibility.html', '404.html'];
 
 function load(page) {
   return new JSDOM(readFileSync(join(ROOT, page), 'utf8')).window.document;
@@ -368,6 +368,8 @@ const INDEXED = {
   'privacy.html': '/privacy',
   'license.html': '/license',
   'changelog.html': '/changelog',
+  'laws.html': '/laws',
+  'accessibility.html': '/accessibility',
 };
 
 describe.each(Object.entries(INDEXED))('search and sharing data of %s', (page, path) => {
@@ -462,5 +464,79 @@ describe('files for crawlers', () => {
     const doc = load('404.html');
     expect(doc.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
     expect(doc.querySelector('link[rel="canonical"]')).toBeNull();
+  });
+});
+
+describe('laws page', () => {
+  const doc = load('laws.html');
+  const text = doc.body.textContent.replace(/\s+/g, ' ');
+
+  it('is dated and says that it is not legal advice', () => {
+    expect(doc.querySelector('article time')?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(text).toContain('not legal advice');
+  });
+
+  it('links every law in the summary table to its own section, and every section to an official source', () => {
+    const rows = [...doc.querySelectorAll('table tbody tr')];
+    expect(rows.length).toBeGreaterThanOrEqual(8);
+    for (const row of rows) {
+      const id = row.querySelector('a')?.getAttribute('href')?.slice(1);
+      const heading = id ? doc.getElementById(id) : null;
+      expect(heading?.tagName, id).toBe('H3');
+      let next = heading.nextElementSibling;
+      const links = [];
+      while (next && !/^H[23]$/.test(next.tagName)) {
+        links.push(...[...next.querySelectorAll('a')].map((a) => a.getAttribute('href')));
+        next = next.nextElementSibling;
+      }
+      expect(links.some((href) => /^https:\/\//.test(href)), id).toBe(true);
+    }
+  });
+
+  it('gives the table a caption and column headers, in a region that can be scrolled with the keyboard', () => {
+    const region = doc.querySelector('.table');
+    expect(region?.getAttribute('role')).toBe('region');
+    expect(region?.getAttribute('tabindex')).toBe('0');
+    expect(doc.getElementById(region.getAttribute('aria-labelledby'))?.tagName).toBe('CAPTION');
+    expect([...doc.querySelectorAll('thead th')].every((th) => th.getAttribute('scope') === 'col')).toBe(true);
+  });
+
+  it('says that no tool can prove that a site meets a law', () => {
+    expect(text).toContain('No tool can say that a website meets a law');
+  });
+});
+
+describe('accessibility statement', () => {
+  const doc = load('accessibility.html');
+  const text = doc.body.textContent.replace(/\s+/g, ' ');
+
+  it('is dated, names the target and does not claim conformance', () => {
+    expect(doc.querySelector('article time')?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(text).toContain('aims to meet WCAG 2.2 at level AA');
+    expect(text).toContain('It does not claim that it does');
+  });
+
+  it('has a result row for every page of the site', () => {
+    const pages = [...doc.querySelectorAll('#results-caption ~ tbody th')].map((th) => th.textContent.trim());
+    expect(pages).toEqual(['Home', 'Privacy', 'License', 'Changelog', 'Laws', 'Accessibility', 'Page not found']);
+  });
+
+  it('says how to report a problem', () => {
+    expect([...doc.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('mailto:contact@bereg.dev');
+  });
+});
+
+describe('links to the new pages', () => {
+  it('links the laws page and the accessibility statement from the footer of every page', () => {
+    for (const page of PAGES) {
+      const names = [...load(page).querySelectorAll('footer a')].map((a) => a.textContent.trim());
+      expect(names, page).toEqual(expect.arrayContaining(['Laws', 'Accessibility']));
+    }
+  });
+
+  it('no longer says on the home page that the extension has no rules of its own, or that comparing checks is planned', () => {
+    const text = load('index.html').body.textContent.replace(/\s+/g, ' ');
+    expect(text).not.toContain('does not invent its own rules');
+    expect(load('index.html').querySelector('#roadmap')?.textContent).not.toContain('Compare two checks');
   });
 });
