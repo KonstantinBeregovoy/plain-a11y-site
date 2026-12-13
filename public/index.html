@@ -234,25 +234,30 @@
         </section>
 
         <section class="block" id="how-it-works" aria-labelledby="how-it-works-title">
-          <div class="block-head"><h2 id="how-it-works-title">How it works</h2></div>
+          <div class="block-head"><h2 id="how-it-works-title">How it works: your first check in four steps</h2></div>
           <ol class="steps">
             <li class="card">
+              <h3>Install it</h3>
+              <p>Add Plain A11y to Chrome or Firefox. It is free and needs no account.</p>
+            </li>
+            <li class="card">
               <h3>Click “Check page”</h3>
-              <p>Open the extension on any page. It asks for access only to the tab you are looking at.</p>
+              <p>Open the page, click the Plain A11y icon and press “Check page”. It gets access only to the tab you are looking at.</p>
             </li>
             <li class="card">
-              <h3>axe-core does the checking</h3>
-              <p>The open-source axe-core engine runs inside the tab. Plain A11y does not invent its own rules.</p>
+              <h3>Read and share</h3>
+              <p>Each problem says what is wrong, who it affects, how to fix it and whose task it is. Show it on the page, or copy the list into a ticket.</p>
             </li>
             <li class="card">
-              <h3>You read the result</h3>
-              <p>Rule names become plain explanations, grouped by severity and role, with a button to see each problem on the page.</p>
+              <h3>Fix it and check again</h3>
+              <p>After the fix, check the same page again: Plain A11y shows what was fixed, what is new and what is still there.</p>
             </li>
           </ol>
           <p class="meta">
-            Under the hood: a Manifest V3 extension for Chrome and Firefox written in TypeScript, with a React popup, built with
-            WXT. The axe-core version is pinned to an exact number, because rules change between versions and the
-            explanations depend on them.
+            Under the hood: the open-source axe-core engine runs inside the tab, with a few review-only checks of our own
+            for what axe does not look at. A Manifest V3 extension for Chrome and Firefox written in TypeScript, with a
+            React popup, built with WXT. The axe-core version is pinned to an exact number, because rules change between
+            versions and the explanations depend on them.
           </p>
         </section>
 
@@ -371,6 +376,20 @@
           </p>
         </section>
 
+        <section class="block" id="laws" aria-labelledby="laws-title">
+          <div class="block-head"><h2 id="laws-title">Laws and standards</h2></div>
+          <p class="lead">
+            The European Accessibility Act applies since 28 June 2025. In the US, state and local governments must meet
+            WCAG 2.1 AA by April 2027 or 2028. Canada, the UK and Israel have their own laws. Almost all of them point to
+            the same rulebook: WCAG, level AA.
+          </p>
+          <p>
+            Plain A11y runs the automated part of WCAG 2.2 A and AA, so it helps you find problems early. It cannot tell
+            you that a site meets a law. Read <a href="laws.html">the main laws in plain words</a>, with who they cover,
+            their dates and a link to each source.
+          </p>
+        </section>
+
         <section class="block" id="privacy" aria-labelledby="privacy-title">
           <div class="block-head"><h2 id="privacy-title">Privacy and permissions</h2></div>
           <p class="lead">
@@ -413,7 +432,8 @@
           </ul>
           <p>
             Testing by a person with NVDA and VoiceOver is part of the release checklist. If you find something
-            that is not accessible, please report it.
+            that is not accessible, please report it. How accessible this website is: see the
+            <a href="accessibility.html">accessibility statement</a>.
           </p>
         </section>
 
@@ -476,8 +496,9 @@ npm run build</code></pre>
           <p class="lead">Planned, without dates:</p>
           <ul class="bullets">
             <li>Check only a selected block of the page.</li>
-            <li>Compare two checks: what was fixed and what appeared.</li>
             <li>A manual checklist for what automation cannot check.</li>
+            <li>More checks of our own: keyboard focus that disappears, sign-in fields that block pasting, error messages that are not linked to their field.</li>
+            <li>Export the result as CSV or JSON.</li>
             <li>Checking the content of iframes.</li>
           </ul>
         </section>
@@ -517,6 +538,8 @@ npm run build</code></pre>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a href="license.html">License</a></li>
           <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="laws.html">Laws</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
         <p class="site-note">Plain A11y is a working title. This site has no cookies. It counts visits with Cloudflare Web Analytics.</p>
       </div>

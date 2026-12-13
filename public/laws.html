@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessibility laws: Plain A11y | Konstantin Beregovoy</title>
+    <meta name="description" content="Which accessibility laws apply to websites in the EU, the US, Canada, the UK and Israel, which WCAG level they name, and what an automated check can do for them." />
+    <meta name="author" content="Konstantin Beregovoy" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a1220" />
+    <link rel="canonical" href="https://a11y-ext.bereg.dev/laws" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plain A11y" />
+    <meta property="og:title" content="Accessibility laws: Plain A11y | Konstantin Beregovoy" />
+    <meta property="og:description" content="Which accessibility laws apply to websites in the EU, the US, Canada, the UK and Israel, which WCAG level they name, and what an automated check can do for them." />
+    <meta property="og:url" content="https://a11y-ext.bereg.dev/laws" />
+    <meta property="og:image" content="https://a11y-ext.bereg.dev/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Plain A11y popup next to a coffee shop web page, listing six accessibility problems grouped by severity and by role." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the main content</a>
+
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Plain A11y, home">
+          <img src="assets/icon.svg" alt="" width="36" height="36" />
+          Plain A11y
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#how-it-works">How it works</a></li>
+            <li><a href="index.html#screenshots">Screenshots</a></li>
+            <li><a href="index.html#limits">Limits</a></li>
+            <li><a href="index.html#install">Install</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="license.html">License</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta">Checked on <time datetime="2026-12-13">13 December 2026</time> · not legal advice</p>
+          <h1>Accessibility laws, in plain words</h1>
+          <p class="lead">
+            Most laws about web accessibility point to the same rulebook: WCAG, level AA. This page lists the main
+            laws in the EU, the US, Canada, the UK and Israel, who they cover and which version they name, with a
+            link to the source of each one. Laws change, so read the source before you decide anything.
+          </p>
+
+          <h2 id="summary">In short</h2>
+          <div class="table" role="region" aria-labelledby="summary-caption" tabindex="0">
+            <table>
+              <caption id="summary-caption">Main accessibility laws for websites, by region</caption>
+              <thead>
+                <tr><th scope="col">Region</th><th scope="col">Law</th><th scope="col">Who it covers</th><th scope="col">Standard</th><th scope="col">Since or by</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>EU</td><td><a href="#eaa">European Accessibility Act</a></td><td>Products and services sold to consumers</td><td>EN 301 549: WCAG 2.1 AA, the new edition WCAG 2.2 AA</td><td>28 June 2025</td></tr>
+                <tr><td>EU</td><td><a href="#wad">Web Accessibility Directive</a></td><td>Public sector</td><td>EN 301 549: WCAG 2.1 AA</td><td>September 2020 (websites)</td></tr>
+                <tr><td>US</td><td><a href="#ada-title-ii">ADA Title II</a></td><td>State and local government</td><td>WCAG 2.1 AA</td><td>26 April 2027 or 2028</td></tr>
+                <tr><td>US</td><td><a href="#section-508">Section 508</a></td><td>Federal agencies</td><td>WCAG 2.0 AA</td><td>18 January 2018</td></tr>
+                <tr><td>US</td><td><a href="#ada-title-iii">ADA Title III</a></td><td>Businesses open to the public</td><td>None named</td><td>In force</td></tr>
+                <tr><td>Canada</td><td><a href="#aca">Accessible Canada Act</a></td><td>Federally regulated organizations</td><td>CAN/ASC-EN 301 549:2024: WCAG 2.1 AA</td><td>Voluntary standard</td></tr>
+                <tr><td>Ontario</td><td><a href="#aoda">AODA</a></td><td>Public sector, organizations with 50 or more employees</td><td>WCAG 2.0 AA</td><td>1 January 2021</td></tr>
+                <tr><td>UK</td><td><a href="#psbar">Public sector accessibility regulations</a></td><td>Public sector</td><td>WCAG 2.2 AA</td><td>Checked against 2.2 since October 2024</td></tr>
+                <tr><td>Israel</td><td><a href="#israel">Service accessibility regulations</a></td><td>Public services, private businesses included</td><td>IS 5568: WCAG 2.0 AA</td><td>In force</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="eu">European Union</h2>
+          <h3 id="eaa">European Accessibility Act</h3>
+          <p>
+            Applies since 28 June 2025 to companies that sell certain products and services to consumers in the EU:
+            online shops, consumer banking, e-books, passenger transport, phones and computers, among others. Very
+            small companies that provide services (fewer than 10 people and at most €2 million a year) do not have to
+            follow it. Each EU country sets its own penalties.
+          </p>
+          <p>
+            Conformance is shown with the European standard EN 301 549. Its edition V3.2.1 points to WCAG 2.1 AA. The
+            new edition V4.1.1, published in September 2026, points to WCAG 2.2 AA. It becomes the reference once the
+            EU cites it in its Official Journal; until then V3.2.1 is. Building to WCAG 2.2 AA now covers both.
+          </p>
+          <p>Source: <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj" rel="noopener" target="_blank">Directive (EU) 2019/882 on EUR-Lex</a>.</p>
+
+          <h3 id="wad">Web Accessibility Directive</h3>
+          <p>
+            Covers the websites and apps of the public sector in every EU country: websites since September 2020,
+            apps since June 2021, with EN 301 549 (WCAG 2.1 AA) as the standard. Each site must publish an
+            accessibility statement and offer a way to report problems.
+          </p>
+          <p>Source: <a href="https://eur-lex.europa.eu/eli/dir/2016/2102/oj" rel="noopener" target="_blank">Directive (EU) 2016/2102 on EUR-Lex</a>.</p>
+
+          <h2 id="us">United States</h2>
+          <h3 id="ada-title-ii">ADA Title II</h3>
+          <p>
+            A rule of the Department of Justice from 2024 requires the websites and apps of state and local
+            governments to meet WCAG 2.1 AA. In April 2026 the dates were moved by a year: 26 April 2027 for
+            governments that serve 50,000 people or more, 26 April 2028 for smaller ones and for special districts.
+            The duty to be accessible applies before those dates too.
+          </p>
+          <p>Source: <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" rel="noopener" target="_blank">the web rule fact sheet on ADA.gov</a>.</p>
+
+          <h3 id="section-508">Section 508</h3>
+          <p>
+            Federal agencies must make the technology they build, buy and use accessible. Since 18 January 2018 the
+            standard for web content is WCAG 2.0 AA.
+          </p>
+          <p>Source: <a href="https://www.section508.gov/develop/applicability-conformance/" rel="noopener" target="_blank">applicability and conformance on Section508.gov</a>.</p>
+
+          <h3 id="ada-title-iii">ADA Title III</h3>
+          <p>
+            Covers businesses that are open to the public. No regulation names a technical standard for their
+            websites. Lawsuits and settlements usually measure a website against WCAG AA.
+          </p>
+          <p>Source: <a href="https://www.ada.gov/resources/web-guidance/" rel="noopener" target="_blank">guidance on web accessibility on ADA.gov</a>.</p>
+
+          <h2 id="canada">Canada</h2>
+          <h3 id="aca">Accessible Canada Act</h3>
+          <p>
+            Covers organizations under federal rules: the federal government, banks, telecommunications and transport
+            between provinces. The national standard CAN/ASC-EN 301 549:2024 is the Canadian edition of EN 301 549
+            and points to WCAG 2.1 AA. It is voluntary until a regulation makes it binding.
+          </p>
+          <p>Source: <a href="https://accessible.canada.ca/creating-accessibility-standards/summary-can-asc-en-301-5492024-accessibility-requirements-ict-products-and-services-en-301-5492021-idt" rel="noopener" target="_blank">the standard on Accessibility Standards Canada</a>.</p>
+
+          <h3 id="aoda">Ontario: AODA</h3>
+          <p>
+            Since 1 January 2021 the public websites of the public sector and of organizations with 50 or more
+            employees in Ontario must meet WCAG 2.0 AA, except live captions and audio description of recorded video.
+          </p>
+          <p>Source: <a href="https://www.ontario.ca/laws/regulation/110191" rel="noopener" target="_blank">Integrated Accessibility Standards, O. Reg. 191/11, section 14</a>.</p>
+
+          <h2 id="uk">United Kingdom</h2>
+          <h3 id="psbar">Public sector accessibility regulations</h3>
+          <p>
+            The websites and apps of the public sector must meet WCAG 2.2 AA and publish an accessibility statement.
+            The government checks them against WCAG 2.2 since October 2024. Everyone else who provides services falls
+            under the Equality Act 2010, which asks for reasonable adjustments but names no technical standard.
+          </p>
+          <p>Source: <a href="https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps" rel="noopener" target="_blank">accessibility requirements for public sector websites and apps on GOV.UK</a>.</p>
+
+          <h2 id="israel-region">Israel</h2>
+          <h3 id="israel">Service accessibility regulations</h3>
+          <p>
+            The regulations of 2013 under the equal rights law for people with disabilities cover anyone who gives a
+            service to the public, private businesses included. A website must meet the Israeli standard IS 5568,
+            which is based on WCAG 2.0 AA.
+          </p>
+          <p>Source: <a href="https://www.w3.org/WAI/policies/israel/" rel="noopener" target="_blank">Israel on the W3C list of accessibility laws</a>, which also lists other countries.</p>
+
+          <h2 id="plain-a11y">What this means for a check with Plain A11y</h2>
+          <ul>
+            <li>
+              Every law here points to WCAG level AA. A page that meets <a href="https://www.w3.org/TR/WCAG22/" rel="noopener" target="_blank">WCAG 2.2</a> AA also
+              meets the older versions, with one note: 2.2 dropped the criterion 4.1.1 Parsing.
+            </li>
+            <li>
+              Plain A11y runs the axe-core rules for WCAG 2.0, 2.1 and 2.2 at levels A and AA, plus a few checks of
+              its own that ask for a manual review. They find part of the problems quickly.
+            </li>
+            <li>
+              No tool can say that a website meets a law. An empty report is not proof. A person with a keyboard and a
+              screen reader still has to check the rest.
+            </li>
+            <li>
+              Several of these laws ask for an accessibility statement. This site has <a href="accessibility.html">one of its own</a>.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p>© 2026 Konstantin Beregovoy · MIT</p>
+        <p>
+          <a href="https://www.linkedin.com/in/konstantin-beregovoy/" rel="me noopener" target="_blank">LinkedIn</a> ·
+          <a href="https://github.com/KonstantinBeregovoy" rel="me noopener" target="_blank">GitHub</a> ·
+          <a href="https://bereg.dev" rel="noopener" target="_blank">bereg.dev</a>
+        </p>
+        <ul>
+          <li><a href="#main">Back to top</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="license.html">License</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="laws.html">Laws</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+        <p class="site-note">Plain A11y is a working title. This site has no cookies. It counts visits with Cloudflare Web Analytics.</p>
+      </div>
+    </footer>
+  </body>
+</html>

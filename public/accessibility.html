@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessibility of this website: Plain A11y | Konstantin Beregovoy</title>
+    <meta name="description" content="How accessible the Plain A11y website is: the target, the automated results for every page, what has been done, what has not, and how to report a problem." />
+    <meta name="author" content="Konstantin Beregovoy" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a1220" />
+    <link rel="canonical" href="https://a11y-ext.bereg.dev/accessibility" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plain A11y" />
+    <meta property="og:title" content="Accessibility of this website: Plain A11y | Konstantin Beregovoy" />
+    <meta property="og:description" content="How accessible the Plain A11y website is: the target, the automated results for every page, what has been done, what has not, and how to report a problem." />
+    <meta property="og:url" content="https://a11y-ext.bereg.dev/accessibility" />
+    <meta property="og:image" content="https://a11y-ext.bereg.dev/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Plain A11y popup next to a coffee shop web page, listing six accessibility problems grouped by severity and by role." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the main content</a>
+
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Plain A11y, home">
+          <img src="assets/icon.svg" alt="" width="36" height="36" />
+          Plain A11y
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#how-it-works">How it works</a></li>
+            <li><a href="index.html#screenshots">Screenshots</a></li>
+            <li><a href="index.html#limits">Limits</a></li>
+            <li><a href="index.html#install">Install</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="license.html">License</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta">Checked on <time datetime="2026-12-13">13 December 2026</time></p>
+          <h1>Accessibility of this website</h1>
+          <p class="lead">
+            A site about an accessibility tool should show its own results, with the unclear parts left unclear. This
+            page covers the website a11y-ext.bereg.dev. The extension itself is described
+            <a href="index.html#a11y">on the home page</a>.
+          </p>
+
+          <h2 id="target">The target</h2>
+          <p>
+            The site aims to meet <a href="https://www.w3.org/TR/WCAG22/" rel="noopener" target="_blank">WCAG 2.2</a> at level AA. It does not claim
+            that it does: that claim covers every success criterion, most of them need a person to judge, and a full
+            manual audit has not been done yet.
+          </p>
+
+          <h2 id="results">What Plain A11y finds here</h2>
+          <p>
+            Each page was checked with Plain A11y 0.2.4 in Chromium, at a desktop width (1280 px) and a phone width
+            (375 px). Both widths give the same result.
+          </p>
+          <div class="table" role="region" aria-labelledby="results-caption" tabindex="0">
+            <table>
+              <caption id="results-caption">Automated results for each page of the site</caption>
+              <thead>
+                <tr><th scope="col">Page</th><th scope="col">Issues</th><th scope="col">Needs manual review</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><a href="index.html">Home</a></th><td>0</td><td>Text contrast: 172 elements</td></tr>
+                <tr><th scope="row"><a href="privacy.html">Privacy</a></th><td>0</td><td>Text contrast: 64 elements</td></tr>
+                <tr><th scope="row"><a href="license.html">License</a></th><td>0</td><td>Text contrast: 39 elements</td></tr>
+                <tr><th scope="row"><a href="changelog.html">Changelog</a></th><td>0</td><td>Text contrast: 88 elements</td></tr>
+                <tr><th scope="row"><a href="laws.html">Laws</a></th><td>0</td><td>Text contrast: 126 elements</td></tr>
+                <tr><th scope="row"><a href="accessibility.html">Accessibility</a></th><td>0</td><td>Text contrast: 95 elements</td></tr>
+                <tr><th scope="row"><a href="404.html">Page not found</a></th><td>0</td><td>Text contrast: 25 elements</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="review">Why the text goes to manual review</h2>
+          <p>
+            The thin grid lines behind the page are drawn with CSS on top of the background. axe-core cannot tell which
+            color is behind a text over such a layer, so it asks a person instead of guessing. That is the right
+            answer, and it is the only item in the review on every page.
+          </p>
+          <p>The colors were measured by hand instead. Every text color against both backgrounds of the site:</p>
+          <div class="table" role="region" aria-labelledby="contrast-caption" tabindex="0">
+            <table>
+              <caption id="contrast-caption">Contrast of the text colors of the site</caption>
+              <thead>
+                <tr><th scope="col">Text</th><th scope="col">On the page (#0a1220)</th><th scope="col">On a card (#0d1829)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Main text #dbe6f5</th><td>14.86:1</td><td>14.11:1</td></tr>
+                <tr><th scope="row">Secondary text #8ea3bf</th><td>7.27:1</td><td>6.90:1</td></tr>
+                <tr><th scope="row">Links #78c2ff</th><td>9.78:1</td><td>9.29:1</td></tr>
+                <tr><th scope="row">Labels #f2b45e</th><td>10.23:1</td><td>9.72:1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Button text #06101d on #78c2ff: 9.97:1. WCAG AA asks for 4.5:1 for text.</p>
+
+          <h2 id="done">What has been done</h2>
+          <ul>
+            <li>One main heading on each page and no skipped heading levels. A link to skip to the main content comes first.</li>
+            <li>Everything works with a keyboard, with a visible focus outline of 3 px.</li>
+            <li>No scripts of our own: the pages work without JavaScript. A strict content policy allows only the visit counter.</li>
+            <li>Every image has a text description, or is marked as decoration.</li>
+            <li>Links that open another site say so, also to screen readers.</li>
+            <li>Animations and smooth scrolling stop when the system asks for reduced motion.</li>
+            <li>In Windows high contrast mode the decoration layers are not drawn.</li>
+            <li>The pages fit a 375 px phone screen and can be zoomed in the browser.</li>
+            <li>Automated tests check the headings, the skip link, the image descriptions and the links of every page on each change.</li>
+          </ul>
+
+          <h2 id="not-done">What has not been done yet</h2>
+          <ul>
+            <li>A full manual audit against every WCAG 2.2 criterion.</li>
+            <li>A complete pass with a screen reader by a person.</li>
+            <li>Font sizes are set in pixels: they grow with browser zoom, but not with a larger default font size in the browser settings.</li>
+            <li>The site has a dark theme only.</li>
+          </ul>
+
+          <h2 id="report">Report a problem</h2>
+          <p>
+            If something on this site is hard or impossible to use, or this page says more than it should, write to
+            <a href="mailto:contact@bereg.dev">contact@bereg.dev</a> or open an issue in the
+            <a href="https://github.com/KonstantinBeregovoy/plain-a11y-site/issues" rel="noopener" target="_blank">website repository</a>.
+            Say which page, what you tried to do, and, if you like, your browser and assistive technology.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p>© 2026 Konstantin Beregovoy · MIT</p>
+        <p>
+          <a href="https://www.linkedin.com/in/konstantin-beregovoy/" rel="me noopener" target="_blank">LinkedIn</a> ·
+          <a href="https://github.com/KonstantinBeregovoy" rel="me noopener" target="_blank">GitHub</a> ·
+          <a href="https://bereg.dev" rel="noopener" target="_blank">bereg.dev</a>
+        </p>
+        <ul>
+          <li><a href="#main">Back to top</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="license.html">License</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="laws.html">Laws</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+        <p class="site-note">Plain A11y is a working title. This site has no cookies. It counts visits with Cloudflare Web Analytics.</p>
+      </div>
+    </footer>
+  </body>
+</html>
