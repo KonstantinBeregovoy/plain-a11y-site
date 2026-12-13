@@ -7,9 +7,11 @@
   "author": "Konstantin Beregovoy",
   "license": "MIT",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "ds": "node scripts/copy-ds.mjs"
   },
   "devDependencies": {
+    "bereg-ds": "1.6.0",
     "jsdom": "^29.1.1",
     "vitest": "^5.0.5"
   }

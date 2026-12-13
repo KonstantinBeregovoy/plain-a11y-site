@@ -15,7 +15,7 @@
 
 # Long cache for the self-hosted fonts and the images.
 # File names are not hashed: when one of these files changes, give it a new name.
-/fonts/*
+/ds/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/*
