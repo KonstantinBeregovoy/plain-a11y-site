@@ -353,6 +353,13 @@ describe('install section', () => {
     expect(readFileSync(join(ROOT, 'llms.txt'), 'utf8')).toContain(FIREFOX_STORE);
   });
 
+  it('says how to install and open the extension in Firefox for Android', () => {
+    const install = doc.querySelector('#install')?.textContent ?? '';
+    expect(install).toContain('Firefox for Android version 142 or newer');
+    expect(install).toContain('In Firefox for Android, open the browser menu, then Extensions, then Plain A11y.');
+    expect(readFileSync(join(ROOT, 'llms.txt'), 'utf8')).toContain('Firefox for Android, version 142 or newer');
+  });
+
   it('no longer says that Firefox is only planned, anywhere on the home page or in the structured data', () => {
     const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
     expect(html).not.toMatch(/Firefox is planned/i);
@@ -363,6 +370,8 @@ describe('install section', () => {
     const faq = data['@graph'].find((item) => item['@type'] === 'FAQPage');
     const answer = faq.mainEntity.find((q) => q.name === 'Which browsers and languages?').acceptedAnswer.text;
     expect(answer).toContain('Firefox for desktop (version 140 or newer)');
+    expect(answer).toContain('Firefox for Android (version 142 or newer)');
+    expect(app.browserRequirements).toContain('Firefox for Android 142 or newer');
     expect(doc.querySelector('details:last-of-type p')?.textContent).toBe(answer);
   });
 
