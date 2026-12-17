@@ -7,7 +7,7 @@ Plain A11y is made for designers, content editors, product managers and QA peopl
 ## Install
 
 - [Chrome Web Store](https://chromewebstore.google.com/detail/plain-a11y/cnldihaficjignkhpgodanceilllbjfb): add Plain A11y to Chrome (free, no account)
-- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/plain-a11y/): add Plain A11y to Firefox for desktop, version 140 or newer (free, no account)
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/plain-a11y/): add Plain A11y to Firefox for desktop, version 140 or newer, or Firefox for Android, version 142 or newer (free, no account)
 
 ## Pages
 
