@@ -61,6 +61,41 @@
             in the repository.
           </p>
 
+          <h2 id="v0-2-5">Version 0.2.5</h2>
+          <p class="meta">Under review</p>
+          <h3>Added</h3>
+          <ul>
+            <li>
+              Firefox for Android 142 or newer. Open the extension from the browser menu, under Extensions; its
+              window takes the width of the phone screen.
+            </li>
+            <li>
+              A check for keyboard focus that the page hides: a focus outline taken away by the page's style
+              sheets with no other sign in its place. Each such element gets an item under “Needs manual review”.
+              The check only reads the style sheets and never moves focus.
+            </li>
+            <li>
+              A check for keyboard focus that gets lost: you delete a row or close a dialog, the element you were
+              on disappears, and focus falls back to the start of the page. From the first check the page is
+              watched until it is reloaded, and the next check lists what was lost under “Needs manual review”.
+            </li>
+          </ul>
+          <h3>Changed</h3>
+          <ul>
+            <li>
+              A text cursor that the page makes blink by animating its color is no longer also reported as an
+              invisible cursor.
+            </li>
+          </ul>
+          <h3>Privacy</h3>
+          <ul>
+            <li>
+              The check for lost focus keeps only the page address and where on the page focus was lost, in the
+              memory of that page, until the page is reloaded. Nothing is sent anywhere, and the permissions are the
+              same three. See the <a href="privacy.html">privacy policy</a>.
+            </li>
+          </ul>
+
           <h2 id="v0-2-4">Version 0.2.4</h2>
           <p class="meta"><time datetime="2026-12-13">13 December 2026</time></p>
           <h3>Changed</h3>

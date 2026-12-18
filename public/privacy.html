@@ -53,7 +53,7 @@
     <main id="main">
       <div class="wrap">
         <article class="prose">
-          <p class="meta">Last updated: 1 December 2026</p>
+          <p class="meta">Last updated: 17 December 2026</p>
           <h1>Plain A11y privacy policy</h1>
 
           <h2>In short</h2>
@@ -69,7 +69,7 @@
             <li>
               <strong>Page content.</strong> When you press “Check page”, the check runs on the current tab
               right in the browser. The page content and the result of the check are not sent anywhere. The
-              result is kept only in the memory of the browser, as described in the next three points.
+              result is kept only in the memory of the browser, as described in the next four points.
             </li>
             <li>
               <strong>Last result of a tab.</strong> After a check, the extension keeps the result for that
@@ -86,6 +86,13 @@
               page, and the next check replaces it. It is kept in the memory of the browser
               (<code>storage.session</code>) and is never sent anywhere. It is removed when the tab is closed
               and when the browser is closed.
+            </li>
+            <li>
+              <strong>Lost focus on a page.</strong> After the first check of a page, the extension watches on
+              that page whether keyboard focus gets lost, until the page is reloaded. It keeps only the page
+              address and where on the page focus was lost, no text of the page, in the memory of that page, so
+              that the next check can show it. It is never sent anywhere. It is gone when the page is reloaded,
+              when the tab loads another page and when the tab is closed.
             </li>
             <li>
               <strong>Number on the icon.</strong> After a check, the extension shows on its icon for that
