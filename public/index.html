@@ -155,7 +155,7 @@
         </section>
 
         <ul class="facts">
-          <li><strong>102</strong><span>rules explained in plain language</span></li>
+          <li><strong>105</strong><span>rules explained in plain language</span></li>
           <li><strong>3</strong><span>roles: Design, Content and Code</span></li>
           <li><strong>3</strong><span>permissions, no access to all sites</span></li>
           <li><strong>0</strong><span>servers, accounts or trackers</span></li>
@@ -224,7 +224,7 @@
           <ul class="grid">
             <li class="card">
               <h3 class="card-title">Plain language</h3>
-              <p class="card-text">Every one of the 102 rules it checks has a short explanation: what is wrong, who is affected and how to fix it. No WCAG or ARIA terms.</p>
+              <p class="card-text">Every one of the 105 rules it checks has a short explanation: what is wrong, who is affected and how to fix it. No WCAG or ARIA terms.</p>
             </li>
             <li class="card">
               <h3 class="card-title">Sorted by severity</h3>
@@ -388,7 +388,7 @@
                 <li>Every rule that axe-core 4.14 runs by default (90 rules).</li>
                 <li>The minimum clickable size rule from WCAG 2.2 AA (<code>target-size</code>).</li>
                 <li>Three stricter AAA rules, shown separately as optional recommendations.</li>
-                <li>Eight checks of our own: three for the text cursor in text fields, one for buttons and links named only by the title inside their icon, two for form fields labelled or explained only by the hint text inside them, and two for password and sign-in fields that password managers cannot fill. They only ask for a manual review.</li>
+                <li>Eleven checks of our own: three for the text cursor in text fields, one for buttons and links named only by the title inside their icon, two for form fields labelled or explained only by the hint text inside them, two for password and sign-in fields that password managers cannot fill, two for keyboard focus that the page hides (a focus outline taken away by the page's style sheets, and style sheets from other addresses that could not be checked), and one for keyboard focus that gets lost when the element you were on disappears (watched from the first check until the page is reloaded). They only ask for a manual review.</li>
                 <li>The open page, including open shadow DOM.</li>
               </ul>
             </div>
@@ -409,13 +409,13 @@
 
           <h3 id="coverage">WCAG 2.2, criterion by criterion</h3>
           <p>
-            WCAG 2.2 has 55 success criteria at levels A and AA. For 22 of them at least one automated check of Plain A11y
-            finds part of the problems. The other 33 need a person: no rule can judge them. Even for the 22, a person
+            WCAG 2.2 has 55 success criteria at levels A and AA. For 23 of them at least one automated check of Plain A11y
+            finds part of the problems. The other 32 need a person: no rule can judge them. Even for the 23, a person
             still decides about the rest.
           </p>
           <ul class="coverage-key">
-            <li class="auto">An automated check helps: 22</li>
-            <li>A person only: 33</li>
+            <li class="auto">An automated check helps: 23</li>
+            <li>A person only: 32</li>
           </ul>
           <ul class="coverage" aria-hidden="true">
             <li class="auto"></li>
@@ -450,7 +450,7 @@
             <li class="auto"></li>
             <li></li>
             <li></li>
-            <li></li>
+            <li class="auto"></li>
             <li></li>
             <li></li>
             <li></li>
@@ -478,7 +478,7 @@
             <summary>Which criteria</summary>
             <div class="columns">
               <div>
-                <h4>An automated check helps (22)</h4>
+                <h4>An automated check helps (23)</h4>
                 <ul>
                 <li>1.1.1 Non-text Content</li>
                 <li>1.2.2 Captions (Prerecorded)</li>
@@ -496,6 +496,7 @@
                 <li>2.4.1 Bypass Blocks</li>
                 <li>2.4.2 Page Titled</li>
                 <li>2.4.4 Link Purpose (In Context)</li>
+                <li>2.4.7 Focus Visible</li>
                 <li>2.5.3 Label in Name</li>
                 <li>2.5.8 Target Size (Minimum)</li>
                 <li>3.1.1 Language of Page</li>
@@ -505,7 +506,7 @@
                 </ul>
               </div>
               <div>
-                <h4>A person only (33)</h4>
+                <h4>A person only (32)</h4>
                 <ul>
                 <li>1.2.1 Audio-only and Video-only (Prerecorded)</li>
                 <li>1.2.3 Audio Description or Media Alternative (Prerecorded)</li>
@@ -523,7 +524,6 @@
                 <li>2.4.3 Focus Order</li>
                 <li>2.4.5 Multiple Ways</li>
                 <li>2.4.6 Headings and Labels</li>
-                <li>2.4.7 Focus Visible</li>
                 <li>2.4.11 Focus Not Obscured (Minimum)</li>
                 <li>2.5.1 Pointer Gestures</li>
                 <li>2.5.2 Pointer Cancellation</li>
@@ -667,7 +667,7 @@ npm run build</code></pre>
           <ul class="bullets">
             <li>Check only a selected block of the page.</li>
             <li>A manual checklist for what automation cannot check.</li>
-            <li>More checks of our own: keyboard focus that disappears, sign-in fields that block pasting, error messages that are not linked to their field.</li>
+            <li>More checks of our own: sign-in fields that block pasting, error messages that are not linked to their field.</li>
             <li>Export the result as CSV or JSON.</li>
             <li>Checking the content of iframes.</li>
           </ul>

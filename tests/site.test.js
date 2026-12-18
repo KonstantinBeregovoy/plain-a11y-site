@@ -146,7 +146,7 @@ describe('license and privacy pages', () => {
     const text = load('privacy.html').body.textContent.replace(/\s+/g, ' ');
     expect(text).toContain('Number on the icon. After a check, the extension shows on its icon for that tab the number of elements with issues');
     expect(text).toContain('The extension does not save it and does not send it anywhere.');
-    expect(text).toContain('Last updated: 1 December 2026');
+    expect(text).toContain('Last updated: 17 December 2026');
   });
 
   it('tells what is kept: the last result of a tab in memory, and the number or mark on the icon', () => {
