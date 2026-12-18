@@ -155,7 +155,7 @@
         </section>
 
         <ul class="facts">
-          <li><strong>105</strong><span>rules explained in plain language</span></li>
+          <li><strong>110</strong><span>rules explained in plain language</span></li>
           <li><strong>3</strong><span>roles: Design, Content and Code</span></li>
           <li><strong>3</strong><span>permissions, no access to all sites</span></li>
           <li><strong>0</strong><span>servers, accounts or trackers</span></li>
@@ -224,7 +224,7 @@
           <ul class="grid">
             <li class="card">
               <h3 class="card-title">Plain language</h3>
-              <p class="card-text">Every one of the 105 rules it checks has a short explanation: what is wrong, who is affected and how to fix it. No WCAG or ARIA terms.</p>
+              <p class="card-text">Every one of the 110 rules it checks has a short explanation: what is wrong, who is affected and how to fix it. No WCAG or ARIA terms.</p>
             </li>
             <li class="card">
               <h3 class="card-title">Sorted by severity</h3>
@@ -240,7 +240,7 @@
             </li>
             <li class="card">
               <h3 class="card-title">A report for your ticket</h3>
-              <p class="card-text">One click copies a Markdown checklist grouped by role, ready to paste into any tracker.</p>
+              <p class="card-text">One click copies a Markdown checklist grouped by role, ready to paste into any tracker. Save the result as CSV or JSON, or copy one finding as a ticket of its own.</p>
             </li>
             <li class="card">
               <h3 class="card-title">See what changed</h3>
@@ -387,8 +387,8 @@
               <ul>
                 <li>Every rule that axe-core 4.14 runs by default (90 rules).</li>
                 <li>The minimum clickable size rule from WCAG 2.2 AA (<code>target-size</code>).</li>
-                <li>Three stricter AAA rules, shown separately as optional recommendations.</li>
-                <li>Eleven checks of our own: three for the text cursor in text fields, one for buttons and links named only by the title inside their icon, two for form fields labelled or explained only by the hint text inside them, two for password and sign-in fields that password managers cannot fill, two for keyboard focus that the page hides (a focus outline taken away by the page's style sheets, and style sheets from other addresses that could not be checked), and one for keyboard focus that gets lost when the element you were on disappears (watched from the first check until the page is reloaded). They only ask for a manual review.</li>
+                <li>Three stricter AAA rules, shown separately as optional recommendations, and one AAA check of our own: endless motion on a page that ignores the reduced motion setting.</li>
+                <li>Fifteen checks of our own that ask for a manual review: three for the text cursor in text fields, one for buttons and links named only by the title inside their icon, two for form fields labelled or explained only by the hint text inside them, two for password and sign-in fields that password managers cannot fill, two for keyboard focus that the page hides (a focus outline taken away by the page's style sheets, and style sheets from other addresses that could not be checked), one for keyboard focus that gets lost when the element you were on disappears (watched from the first check until the page is reloaded), one for password and code fields that do not allow pasting, one for error messages that are not connected to their field, and one for form fields that are hard to tell apart from the page. They only ask for a manual review.</li>
                 <li>The open page, including open shadow DOM.</li>
               </ul>
             </div>
@@ -409,13 +409,13 @@
 
           <h3 id="coverage">WCAG 2.2, criterion by criterion</h3>
           <p>
-            WCAG 2.2 has 55 success criteria at levels A and AA. For 23 of them at least one automated check of Plain A11y
-            finds part of the problems. The other 32 need a person: no rule can judge them. Even for the 23, a person
+            WCAG 2.2 has 55 success criteria at levels A and AA. For 25 of them at least one automated check of Plain A11y
+            finds part of the problems. The other 30 need a person: no rule can judge them. Even for the 25, a person
             still decides about the rest.
           </p>
           <ul class="coverage-key">
-            <li class="auto">An automated check helps: 23</li>
-            <li>A person only: 32</li>
+            <li class="auto">An automated check helps: 25</li>
+            <li>A person only: 30</li>
           </ul>
           <ul class="coverage" aria-hidden="true">
             <li class="auto"></li>
@@ -465,12 +465,12 @@
             <li></li>
             <li></li>
             <li></li>
-            <li></li>
+            <li class="auto"></li>
             <li class="auto"></li>
             <li></li>
             <li></li>
             <li></li>
-            <li></li>
+            <li class="auto"></li>
             <li class="auto"></li>
             <li></li>
           </ul>
@@ -478,7 +478,7 @@
             <summary>Which criteria</summary>
             <div class="columns">
               <div>
-                <h4>An automated check helps (23)</h4>
+                <h4>An automated check helps (25)</h4>
                 <ul>
                 <li>1.1.1 Non-text Content</li>
                 <li>1.2.2 Captions (Prerecorded)</li>
@@ -501,12 +501,14 @@
                 <li>2.5.8 Target Size (Minimum)</li>
                 <li>3.1.1 Language of Page</li>
                 <li>3.1.2 Language of Parts</li>
+                <li>3.3.1 Error Identification</li>
                 <li>3.3.2 Labels or Instructions</li>
+                <li>3.3.8 Accessible Authentication (Minimum)</li>
                 <li>4.1.2 Name, Role, Value</li>
                 </ul>
               </div>
               <div>
-                <h4>A person only (32)</h4>
+                <h4>A person only (30)</h4>
                 <ul>
                 <li>1.2.1 Audio-only and Video-only (Prerecorded)</li>
                 <li>1.2.3 Audio Description or Media Alternative (Prerecorded)</li>
@@ -534,11 +536,9 @@
                 <li>3.2.3 Consistent Navigation</li>
                 <li>3.2.4 Consistent Identification</li>
                 <li>3.2.6 Consistent Help</li>
-                <li>3.3.1 Error Identification</li>
                 <li>3.3.3 Error Suggestion</li>
                 <li>3.3.4 Error Prevention (Legal, Financial, Data)</li>
                 <li>3.3.7 Redundant Entry</li>
-                <li>3.3.8 Accessible Authentication (Minimum)</li>
                 <li>4.1.3 Status Messages</li>
                 </ul>
               </div>
@@ -578,7 +578,7 @@
             </div>
             <div>
               <dt>storage</dt>
-              <dd>Remembers your role filter and your AAA block choice locally, and keeps the last result of a tab in memory until the page changes, and the last check until the tab is closed.</dd>
+              <dd>Remembers your role filter and your AAA block choice locally, and keeps the last result of a tab in memory until the page changes, and the last check and the ticks of your manual checklist until the tab is closed.</dd>
             </div>
           </dl>
           <p>
@@ -666,9 +666,6 @@ npm run build</code></pre>
           <p class="lede">Planned, without dates:</p>
           <ul class="bullets">
             <li>Check only a selected block of the page.</li>
-            <li>A manual checklist for what automation cannot check.</li>
-            <li>More checks of our own: sign-in fields that block pasting, error messages that are not linked to their field.</li>
-            <li>Export the result as CSV or JSON.</li>
             <li>Checking the content of iframes.</li>
           </ul>
         </section>
