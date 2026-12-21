@@ -327,6 +327,33 @@ describe('visit counting is disclosed and the policy allows only that', () => {
   });
 });
 
+describe('Claude Code plugin section', () => {
+  const doc = load('index.html');
+  const section = doc.querySelector('#claude-code');
+
+  it('comes after the Install section, with the two install commands of the plugin', () => {
+    expect(section).not.toBeNull();
+    expect(doc.querySelector('#install ~ #claude-code')).toBe(section);
+    expect(section?.querySelector('pre code')?.textContent).toBe(
+      'claude plugin marketplace add KonstantinBeregovoy/plain-a11y\nclaude plugin install plain-a11y@plain-a11y',
+    );
+  });
+
+  it('says what the plugin needs and that it sends nothing, and links its folder in the repository', () => {
+    const text = section?.textContent?.replace(/\s+/g, ' ') ?? '';
+    expect(text).toContain('npx playwright install chromium');
+    expect(text).toContain('sends the results nowhere');
+    expect(text).toContain('/plain-a11y:check-accessibility');
+    const hrefs = [...(section?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('https://github.com/KonstantinBeregovoy/plain-a11y/tree/main/plugin/plain-a11y');
+  });
+
+  it('is named for AI assistants in llms.txt', () => {
+    const llms = readFileSync(join(ROOT, 'llms.txt'), 'utf8');
+    expect(llms).toContain('claude plugin install plain-a11y@plain-a11y');
+  });
+});
+
 describe('install section', () => {
   const doc = load('index.html');
 

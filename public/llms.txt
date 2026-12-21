@@ -9,6 +9,10 @@ Plain A11y is made for designers, content editors, product managers and QA peopl
 - [Chrome Web Store](https://chromewebstore.google.com/detail/plain-a11y/cnldihaficjignkhpgodanceilllbjfb): add Plain A11y to Chrome (free, no account)
 - [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/plain-a11y/): add Plain A11y to Firefox for desktop, version 140 or newer, or Firefox for Android, version 142 or newer (free, no account)
 
+## For developers
+
+- [Claude Code plugin](https://github.com/KonstantinBeregovoy/plain-a11y/tree/main/plugin/plain-a11y): the same checks for a project under development; Claude checks a page in a local browser from the project's Playwright, fixes the code and checks again. Install: `claude plugin marketplace add KonstantinBeregovoy/plain-a11y`, then `claude plugin install plain-a11y@plain-a11y`
+
 ## Pages
 
 - [Home](https://a11y-ext.bereg.dev/): what the extension does, how it works, what it covers and what it does not, install steps, questions
