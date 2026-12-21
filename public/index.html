@@ -641,6 +641,32 @@ npm run build</code></pre>
           </p>
         </section>
 
+        <section class="section" id="claude-code" aria-labelledby="claude-code-title">
+          <div class="section-head"><h2 id="claude-code-title">For developers: the same checks in Claude Code</h2></div>
+          <p class="lede">
+            If you build the site yourself with <a href="https://code.claude.com" rel="noopener" target="_blank">Claude Code</a>,
+            a free plugin runs the checks of Plain A11y on the pages of your project while you work. Claude checks a page,
+            finds the place in the code, fixes it and checks again.
+          </p>
+          <ul class="bullets">
+            <li>The same checks as the extension: axe-core, Plain A11y’s own checks and the same plain-language explanations, split into issues, items to review by hand and AAA recommendations.</li>
+            <li>Claude fixes the issues, never presents the items to review as errors, and hands you the checks only a person can do, such as the keyboard and the meaning of image descriptions.</li>
+            <li>It opens the pages in a browser on your own computer, from the Playwright of your project. It installs nothing, downloads nothing and sends the results nowhere.</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-block-head"><span class="code-block-label">Terminal</span></div>
+            <pre role="region" aria-label="Commands to install the Claude Code plugin" tabindex="0"><code>claude plugin marketplace add KonstantinBeregovoy/plain-a11y
+claude plugin install plain-a11y@plain-a11y</code></pre>
+          </div>
+          <p>
+            Your project needs Playwright with its Chromium (<code>npm install --save-dev playwright</code>, then
+            <code>npx playwright install chromium</code>). Then ask Claude, for example, “Check the accessibility of
+            http://localhost:5173/ and fix what you find”, or run <code>/plain-a11y:check-accessibility</code>.
+            The plugin and its source are in the
+            <a href="https://github.com/KonstantinBeregovoy/plain-a11y/tree/main/plugin/plain-a11y" rel="noopener" target="_blank">GitHub repository</a>.
+          </p>
+        </section>
+
         <section class="section" id="open-source" aria-labelledby="open-source-title">
           <div class="section-head"><h2 id="open-source-title">Open source</h2></div>
           <p class="lede">
