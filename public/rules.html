@@ -1,0 +1,1386 @@
+<!doctype html>
+<!-- Made by scripts/make-rules.mjs from data/rules.json. Do not edit by hand: run npm run rules. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessibility rules: Plain A11y | Konstantin Beregovoy</title>
+    <meta name="description" content="All 110 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
+    <meta name="author" content="Konstantin Beregovoy" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a1220" />
+    <link rel="canonical" href="https://a11y-ext.bereg.dev/rules" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plain A11y" />
+    <meta property="og:title" content="Accessibility rules: Plain A11y | Konstantin Beregovoy" />
+    <meta property="og:description" content="All 110 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
+    <meta property="og:url" content="https://a11y-ext.bereg.dev/rules" />
+    <meta property="og:image" content="https://a11y-ext.bereg.dev/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Plain A11y popup next to a coffee shop web page, listing six accessibility problems grouped by severity and by role." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="ds/css/fonts.css" />
+    <link rel="stylesheet" href="ds/css/tokens.css" />
+    <link rel="stylesheet" href="ds/css/base.css" />
+    <link rel="stylesheet" href="ds/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page">
+    <a class="skip" href="#main">Skip to the main content</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Plain A11y, home">
+          <img src="assets/icon.svg" alt="" width="36" height="36" />
+          Plain A11y
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            <li><a class="nav-link" href="index.html#features">Features</a></li>
+            <li><a class="nav-link" href="index.html#how-it-works">How it works</a></li>
+            <li><a class="nav-link" href="laws.html">Laws</a></li>
+            <li><a class="nav-link" href="index.html#install">Install</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <article class="prose rules">
+          <p class="meta">Plain A11y 0.2.6 · 110 rules</p>
+          <h1>Every rule, in plain words</h1>
+          <p class="lede">
+            Plain A11y checks a page against 110 rules. For each one, this page says what is wrong, who is affected,
+            how to fix it and whose task it is, in the same words as the extension.
+          </p>
+          <p>
+            Of the 110 rules, 94 come from the open-source axe-core engine and 16 are checks of our own. An automated check finds
+            only part of the problems: an empty result does not mean that a page is accessible.
+          </p>
+          <p>
+            “In the result” names the part of the result where the extension shows what a rule finds. “Issues” are
+            problems the check is sure about. “Needs manual review” is for cases a person has to look at. “AAA
+            recommendations” are optional and stricter than level AA. A rule under “Issues” can also ask for a manual
+            review when the check cannot tell.
+          </p>
+          <p>
+            The rules are grouped by the four principles of <a href="https://www.w3.org/TR/WCAG22/" rel="noopener" target="_blank">WCAG 2.2</a>.
+            A rule that belongs to more than one criterion is listed once, under the first of them. The name of a rule
+            under its heading is a link to it, to use in a ticket or a message.
+          </p>
+
+          <h2 id="contents">Contents</h2>
+          <nav class="contents" aria-labelledby="contents">
+          <ul>
+            <li>
+              <a href="#perceivable">Perceivable</a>
+              <details>
+                <summary>29 rules: Perceivable</summary>
+                <ul>
+                  <li><a href="#image-alt">Image has no text description</a></li>
+                  <li><a href="#aria-meter-name">Gauge has no name</a></li>
+                  <li><a href="#aria-progressbar-name">Progress bar has no name</a></li>
+                  <li><a href="#input-image-alt">Image button has no text description</a></li>
+                  <li><a href="#object-alt">Embedded object has no text alternative</a></li>
+                  <li><a href="#role-img-alt">Custom image has no text description</a></li>
+                  <li><a href="#svg-img-alt">Vector graphic has no text description</a></li>
+                  <li><a href="#video-caption">Video has no captions</a></li>
+                  <li><a href="#aria-hidden-body">The whole page is hidden from screen readers</a></li>
+                  <li><a href="#aria-required-children">Custom list, menu or table is missing required parts</a></li>
+                  <li><a href="#aria-required-parent">Item is not inside the container it belongs to</a></li>
+                  <li><a href="#definition-list">Definition list is built incorrectly</a></li>
+                  <li><a href="#dlitem">Term or description is outside a definition list</a></li>
+                  <li><a href="#list">List is built incorrectly</a></li>
+                  <li><a href="#listitem">List item is outside a list</a></li>
+                  <li><a href="#td-headers-attr">Table cell points to a header that does not exist</a></li>
+                  <li><a href="#th-has-data-cells">Table header has no data to describe</a></li>
+                  <li><a href="#autocomplete-valid">Form field is set to fill in the wrong kind of data</a></li>
+                  <li><a href="#plain-password-autocomplete">Password field does not tell password managers what it is</a></li>
+                  <li><a href="#plain-username-autocomplete">Sign-in name field does not tell password managers what it is</a></li>
+                  <li><a href="#link-in-text-block">Links in text can be told apart only by color</a></li>
+                  <li><a href="#no-autoplay-audio">Audio or video starts playing by itself</a></li>
+                  <li><a href="#color-contrast">Text is hard to read against its background</a></li>
+                  <li><a href="#meta-viewport">Zooming is disabled</a></li>
+                  <li><a href="#color-contrast-enhanced">Text contrast is below the enhanced level</a></li>
+                  <li><a href="#plain-caret-hidden">The text cursor in a field is made invisible</a></li>
+                  <li><a href="#plain-caret-contrast">The text cursor in a field is hard to see</a></li>
+                  <li><a href="#plain-field-border-contrast">Form field is hard to tell apart from the page</a></li>
+                  <li><a href="#avoid-inline-spacing">Text spacing is locked and cannot be adjusted</a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <a href="#operable">Operable</a>
+              <details>
+                <summary>18 rules: Operable</summary>
+                <ul>
+                  <li><a href="#frame-focusable-content">Embedded frame with clickable parts cannot be reached by keyboard</a></li>
+                  <li><a href="#scrollable-region-focusable">Scrollable area cannot be reached with the keyboard</a></li>
+                  <li><a href="#server-side-image-map">Clickable picture works only with a mouse</a></li>
+                  <li><a href="#meta-refresh">Page reloads or redirects by itself</a></li>
+                  <li><a href="#blink">Blinking text is used</a></li>
+                  <li><a href="#marquee">Scrolling text is used</a></li>
+                  <li><a href="#meta-refresh-no-exceptions">Page reloads or redirects by itself after a delay</a></li>
+                  <li><a href="#plain-motion-reduced">Moving parts do not calm down when a person asks for less motion</a></li>
+                  <li><a href="#plain-motion-styles-unreadable">Could not check whether moving parts calm down for less motion</a></li>
+                  <li><a href="#bypass">No way to skip repeated blocks</a></li>
+                  <li><a href="#document-title">Page has no title</a></li>
+                  <li><a href="#link-name">Link has no meaningful text</a></li>
+                  <li><a href="#area-alt">Clickable part of an image has no text description</a></li>
+                  <li><a href="#plain-focus-outline-removed">Keyboard focus is hidden on this element</a></li>
+                  <li><a href="#plain-focus-styles-unreadable">Focus styles from other addresses could not be checked</a></li>
+                  <li><a href="#identical-links-same-purpose">Links with the same text lead to different places</a></li>
+                  <li><a href="#label-content-name-mismatch">Button or link is named differently from what it shows</a></li>
+                  <li><a href="#target-size">Clickable area is too small</a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <a href="#understandable">Understandable</a>
+              <details>
+                <summary>9 rules: Understandable</summary>
+                <ul>
+                  <li><a href="#html-has-lang">Page language is not set</a></li>
+                  <li><a href="#html-lang-valid">Page language code is invalid</a></li>
+                  <li><a href="#html-xml-lang-mismatch">Page declares two different languages</a></li>
+                  <li><a href="#valid-lang">Language of a text part is invalid</a></li>
+                  <li><a href="#plain-error-not-linked">Field is marked as wrong, but its error message is not connected to it</a></li>
+                  <li><a href="#form-field-multiple-labels">Form field has several labels</a></li>
+                  <li><a href="#plain-placeholder-label">Field is labelled only by the hint text inside it</a></li>
+                  <li><a href="#plain-placeholder-hint">Format or rule is written only inside the field</a></li>
+                  <li><a href="#plain-paste-blocked">Password or code field does not allow pasting</a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <a href="#robust">Robust</a>
+              <details>
+                <summary>25 rules: Robust</summary>
+                <ul>
+                  <li><a href="#label">Form field has no label</a></li>
+                  <li><a href="#button-name">Button has no name</a></li>
+                  <li><a href="#frame-title">Embedded frame has no title</a></li>
+                  <li><a href="#aria-allowed-attr">Element uses an accessibility setting it does not support</a></li>
+                  <li><a href="#aria-braille-equivalent">Braille-only label has no plain-text version</a></li>
+                  <li><a href="#aria-command-name">Custom button or link has no name</a></li>
+                  <li><a href="#aria-conditional-attr">Accessibility setting is used in the wrong way for this element</a></li>
+                  <li><a href="#aria-deprecated-role">Element uses an outdated role</a></li>
+                  <li><a href="#aria-input-field-name">Custom input field has no name</a></li>
+                  <li><a href="#aria-prohibited-attr">Element uses an accessibility setting that is not allowed on it</a></li>
+                  <li><a href="#aria-required-attr">Custom control is missing information it needs</a></li>
+                  <li><a href="#aria-roles">Element has an invalid role</a></li>
+                  <li><a href="#aria-tab-name">Tab has no name</a></li>
+                  <li><a href="#aria-toggle-field-name">Custom checkbox or switch has no name</a></li>
+                  <li><a href="#aria-tooltip-name">Tooltip has no text</a></li>
+                  <li><a href="#aria-valid-attr-value">Accessibility setting has an invalid value</a></li>
+                  <li><a href="#aria-valid-attr">Accessibility setting name is misspelled or does not exist</a></li>
+                  <li><a href="#nested-interactive">Clickable element is placed inside another clickable element</a></li>
+                  <li><a href="#frame-title-unique">Two embedded frames have the same title</a></li>
+                  <li><a href="#aria-hidden-focus">Hidden content can still be reached by keyboard</a></li>
+                  <li><a href="#input-button-name">Button created from an input has no text</a></li>
+                  <li><a href="#summary-name">Expandable section has no title</a></li>
+                  <li><a href="#select-name">Dropdown has no label</a></li>
+                  <li><a href="#duplicate-id-aria">Elements share an ID that labels depend on</a></li>
+                  <li><a href="#plain-svg-title-name">Button or link is named only by the title inside its icon</a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <a href="#no-criterion">No single WCAG criterion</a>
+              <details>
+                <summary>29 rules: No single WCAG criterion</summary>
+                <ul>
+                  <li><a href="#heading-order">Headings skip levels</a></li>
+                  <li><a href="#tabindex">Tab order has been changed</a></li>
+                  <li><a href="#aria-allowed-role">Element has a role that does not fit it</a></li>
+                  <li><a href="#aria-dialog-name">Dialog window has no name</a></li>
+                  <li><a href="#aria-text">Text wrapper contains clickable parts</a></li>
+                  <li><a href="#aria-treeitem-name">Tree item has no name</a></li>
+                  <li><a href="#presentation-role-conflict">Element is marked as decoration but is still used</a></li>
+                  <li><a href="#landmark-banner-is-top-level">Page header area is nested inside another area</a></li>
+                  <li><a href="#landmark-contentinfo-is-top-level">Page footer area is nested inside another area</a></li>
+                  <li><a href="#landmark-main-is-top-level">Main content area is nested inside another area</a></li>
+                  <li><a href="#landmark-no-duplicate-banner">Page has more than one header area</a></li>
+                  <li><a href="#landmark-no-duplicate-contentinfo">Page has more than one footer area</a></li>
+                  <li><a href="#landmark-no-duplicate-main">Page has more than one main content area</a></li>
+                  <li><a href="#landmark-one-main">Page has no main content area</a></li>
+                  <li><a href="#landmark-unique">Several page areas of the same kind look identical</a></li>
+                  <li><a href="#page-has-heading-one">Page has no main heading</a></li>
+                  <li><a href="#accesskeys">Two shortcut keys are the same</a></li>
+                  <li><a href="#region">Some content is outside any page area</a></li>
+                  <li><a href="#skip-link">Skip link points to nothing usable</a></li>
+                  <li><a href="#frame-tested">Content of an embedded frame was not checked</a></li>
+                  <li><a href="#image-redundant-alt">Image description repeats the text next to it</a></li>
+                  <li><a href="#empty-heading">Heading has no text</a></li>
+                  <li><a href="#empty-table-header">Table header cell is empty</a></li>
+                  <li><a href="#label-title-only">Form field has no visible label</a></li>
+                  <li><a href="#scope-attr-valid">Table header scope is set incorrectly</a></li>
+                  <li><a href="#table-duplicate-name">Table summary repeats its caption</a></li>
+                  <li><a href="#meta-viewport-large">Zoom is limited to less than 500%</a></li>
+                  <li><a href="#plain-caret-animation">The site animates the text cursor by itself</a></li>
+                  <li><a href="#plain-focus-lost">Keyboard focus was lost when something on the page disappeared</a></li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+          </nav>
+
+          <h2 id="perceivable">Perceivable</h2>
+          <p>People can see, hear or otherwise notice everything on the page.</p>
+
+          <h3 id="image-alt">Image has no text description</h3>
+          <p class="meta"><a href="#image-alt">image-alt</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: a screen reader cannot tell them what the image shows.</dd></div>
+            <div><dt>How to fix</dt><dd>Add a short description that conveys what the image means; in a button or link, say what it does, for example “Delete”. If the image is purely decorative, mark it as decorative, but never when it is the only content of a button or link.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html" rel="noopener" target="_blank">1.1.1 Non-text Content</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-meter-name">Gauge has no name</h3>
+          <p class="meta"><a href="#aria-meter-name">aria-meter-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: they hear a value without knowing what it measures.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the gauge a short text name, such as “Battery level”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html" rel="noopener" target="_blank">1.1.1 Non-text Content</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-progressbar-name">Progress bar has no name</h3>
+          <p class="meta"><a href="#aria-progressbar-name">aria-progressbar-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: they hear a percentage without knowing what is loading.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the progress bar a short text name, such as “Upload progress”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html" rel="noopener" target="_blank">1.1.1 Non-text Content</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="input-image-alt">Image button has no text description</h3>
+          <p class="meta"><a href="#input-image-alt">input-image-alt</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what the button does.</dd></div>
+            <div><dt>How to fix</dt><dd>Add a short description that names the action, for example “Search”, not what the picture looks like.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html" rel="noopener" target="_blank">1.1.1 Non-text Content</a>, level A</dd><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="object-alt">Embedded object has no text alternative</h3>
+          <p class="meta"><a href="#object-alt">object-alt</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: they cannot tell what the embedded content is.</dd></div>
+            <div><dt>How to fix</dt><dd>Add a short text description of the embedded content, or provide the same information as ordinary text.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html" rel="noopener" target="_blank">1.1.1 Non-text Content</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="role-img-alt">Custom image has no text description</h3>
+          <p class="meta"><a href="#role-img-alt">role-img-alt</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: a screen reader cannot tell them what the image shows.</dd></div>
+            <div><dt>How to fix</dt><dd>Add a short description that conveys what the image means. If it is purely decorative, mark it as decorative.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html" rel="noopener" target="_blank">1.1.1 Non-text Content</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="svg-img-alt">Vector graphic has no text description</h3>
+          <p class="meta"><a href="#svg-img-alt">svg-img-alt</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: a screen reader cannot tell them what the graphic shows.</dd></div>
+            <div><dt>How to fix</dt><dd>Add a short title or description to the graphic that conveys its meaning. If it is only decoration, mark it as decorative.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html" rel="noopener" target="_blank">1.1.1 Non-text Content</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="video-caption">Video has no captions</h3>
+          <p class="meta"><a href="#video-caption">video-caption</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Deaf and hard-of-hearing people, and anyone watching without sound.</dd></div>
+            <div><dt>How to fix</dt><dd>Add captions that include speech and important sounds. Most video platforms can add them to the file.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html" rel="noopener" target="_blank">1.2.2 Captions (Prerecorded)</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="aria-hidden-body">The whole page is hidden from screen readers</h3>
+          <p class="meta"><a href="#aria-hidden-body">aria-hidden-body</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: a screen reader finds an empty page.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the setting that hides the page body. It is often left behind by a pop-up or a script.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html" rel="noopener" target="_blank">1.3.1 Info and Relationships</a>, level A</dd><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-required-children">Custom list, menu or table is missing required parts</h3>
+          <p class="meta"><a href="#aria-required-children">aria-required-children</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the structure is announced wrongly or not at all.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to put the required items inside it, for example menu items inside a menu. Standard HTML lists and tables do this automatically.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html" rel="noopener" target="_blank">1.3.1 Info and Relationships</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-required-parent">Item is not inside the container it belongs to</h3>
+          <p class="meta"><a href="#aria-required-parent">aria-required-parent</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the item is announced without its context.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to place the item inside the right container, for example a tab inside a tab list.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html" rel="noopener" target="_blank">1.3.1 Info and Relationships</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="definition-list">Definition list is built incorrectly</h3>
+          <p class="meta"><a href="#definition-list">definition-list</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the list is read as a jumble instead of term and meaning pairs.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to put only term and description pairs directly inside the definition list.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html" rel="noopener" target="_blank">1.3.1 Info and Relationships</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="dlitem">Term or description is outside a definition list</h3>
+          <p class="meta"><a href="#dlitem">dlitem</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the term is read without its list context.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to wrap the term and description in a definition list, or to use another element.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html" rel="noopener" target="_blank">1.3.1 Info and Relationships</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="list">List is built incorrectly</h3>
+          <p class="meta"><a href="#list">list</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the list is announced with wrong or missing item counts.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to put only list items directly inside the list. If a text editor created it, remove the stray elements between the items.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html" rel="noopener" target="_blank">1.3.1 Info and Relationships</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="listitem">List item is outside a list</h3>
+          <p class="meta"><a href="#listitem">listitem</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the item is read without its list context.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to wrap the item in a list, or to use another element.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html" rel="noopener" target="_blank">1.3.1 Info and Relationships</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="td-headers-attr">Table cell points to a header that does not exist</h3>
+          <p class="meta"><a href="#td-headers-attr">td-headers-attr</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the cell is read without its header.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to point each cell only to header cells that are in the same table.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html" rel="noopener" target="_blank">1.3.1 Info and Relationships</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="th-has-data-cells">Table header has no data to describe</h3>
+          <p class="meta"><a href="#th-has-data-cells">th-has-data-cells</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the header is read but nothing follows it.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to check that every header cell has data cells to describe, or to turn the unused header into an ordinary cell.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html" rel="noopener" target="_blank">1.3.1 Info and Relationships</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="autocomplete-valid">Form field is set to fill in the wrong kind of data</h3>
+          <p class="meta"><a href="#autocomplete-valid">autocomplete-valid</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with memory or motor difficulties, who rely on the browser to fill in forms.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to use a valid autofill value that matches the field, for example “email” for an email address.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html" rel="noopener" target="_blank">1.3.5 Identify Input Purpose</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="plain-password-autocomplete">Password field does not tell password managers what it is</h3>
+          <p class="meta"><a href="#plain-password-autocomplete">plain-password-autocomplete</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People who rely on a password manager, for example because of memory difficulties or slow typing: the browser cannot fill in or save the password.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to mark the field as the current password on a sign-in form, as a new password on a sign-up or change form, or as a one-time code.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html" rel="noopener" target="_blank">1.3.5 Identify Input Purpose</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-username-autocomplete">Sign-in name field does not tell password managers what it is</h3>
+          <p class="meta"><a href="#plain-username-autocomplete">plain-username-autocomplete</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People who rely on a password manager: it may not fill in the user name or save it together with the password.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to mark the field before the password as the user name, also when people sign in with their email.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html" rel="noopener" target="_blank">1.3.5 Identify Input Purpose</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="link-in-text-block">Links in text can be told apart only by color</h3>
+          <p class="meta"><a href="#link-in-text-block">link-in-text-block</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with color blindness or low vision: they cannot see which words are links.</dd></div>
+            <div><dt>How to fix</dt><dd>Underline links inside text, or make them clearly different in another way, such as bold.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" rel="noopener" target="_blank">1.4.1 Use of Color</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="no-autoplay-audio">Audio or video starts playing by itself</h3>
+          <p class="meta"><a href="#no-autoplay-audio">no-autoplay-audio</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people, whose screen reader is drowned out, and anyone who needs quiet.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to stop the media from playing automatically, or to add a visible control that pauses it.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html" rel="noopener" target="_blank">1.4.2 Audio Control</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="color-contrast">Text is hard to read against its background</h3>
+          <p class="meta"><a href="#color-contrast">color-contrast</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with low vision, and anyone reading a screen in bright light.</dd></div>
+            <div><dt>How to fix</dt><dd>Make the text darker or the background lighter until the text is easy to read, and keep the same hue so the color stays recognizable. Check the color pair with any contrast checker.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener" target="_blank">1.4.3 Contrast (Minimum)</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="meta-viewport">Zooming is disabled</h3>
+          <p class="meta"><a href="#meta-viewport">meta-viewport</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with low vision, who need to enlarge the page on a phone or tablet.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the settings that block pinch zoom from the page.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html" rel="noopener" target="_blank">1.4.4 Resize Text</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="color-contrast-enhanced">Text contrast is below the enhanced level</h3>
+          <p class="meta"><a href="#color-contrast-enhanced">color-contrast-enhanced</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with low vision, and anyone reading in poor conditions.</dd></div>
+            <div><dt>How to fix</dt><dd>Make the text darker or the background lighter for easier reading. This is an optional recommendation, not a requirement at the standard level.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html" rel="noopener" target="_blank">1.4.6 Contrast (Enhanced)</a>, level AAA</dd></div>
+            <div><dt>In the result</dt><dd>AAA recommendations</dd></div>
+          </dl>
+
+          <h3 id="plain-caret-hidden">The text cursor in a field is made invisible</h3>
+          <p class="meta"><a href="#plain-caret-hidden">plain-caret-hidden</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard users and people with low vision: they cannot see where the text they type will appear.</dd></div>
+            <div><dt>How to fix</dt><dd>Check that the field shows where typing happens in another clear way. If it does not, remove the transparent cursor color.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" rel="noopener" target="_blank">1.4.11 Non-text Contrast</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-caret-contrast">The text cursor in a field is hard to see</h3>
+          <p class="meta"><a href="#plain-caret-contrast">plain-caret-contrast</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with low vision: a pale cursor on a light field, or a dark one on a dark field, is easy to lose.</dd></div>
+            <div><dt>How to fix</dt><dd>Pick a cursor color that stands out clearly from the field background, or keep the text color. Also give the field a clear focus outline.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" rel="noopener" target="_blank">1.4.11 Non-text Contrast</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-field-border-contrast">Form field is hard to tell apart from the page</h3>
+          <p class="meta"><a href="#plain-field-border-contrast">plain-field-border-contrast</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with low vision, and anyone looking at a screen in bright light: they may not notice the field, or see where it starts and ends.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the field a border or a fill color that stands out from the page around it, with a contrast of at least 3:1. A line only under the field is enough when it is that dark.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" rel="noopener" target="_blank">1.4.11 Non-text Contrast</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="avoid-inline-spacing">Text spacing is locked and cannot be adjusted</h3>
+          <p class="meta"><a href="#avoid-inline-spacing">avoid-inline-spacing</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with dyslexia or low vision, who widen text spacing to read comfortably.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the forced spacing from the text, so that the reader’s own style settings can override it.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html" rel="noopener" target="_blank">1.4.12 Text Spacing</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <p><a href="#contents">Back to the contents</a></p>
+
+          <h2 id="operable">Operable</h2>
+          <p>People can use every part of the page, also without a mouse, and have enough time for it.</p>
+
+          <h3 id="frame-focusable-content">Embedded frame with clickable parts cannot be reached by keyboard</h3>
+          <p class="meta"><a href="#frame-focusable-content">frame-focusable-content</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard users: they cannot get into the frame.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the setting that takes the frame out of the keyboard order.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html" rel="noopener" target="_blank">2.1.1 Keyboard</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="scrollable-region-focusable">Scrollable area cannot be reached with the keyboard</h3>
+          <p class="meta"><a href="#scrollable-region-focusable">scrollable-region-focusable</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard users: they cannot scroll to see the hidden content.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to make the scrollable area focusable, or to make sure it contains something that can be focused.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html" rel="noopener" target="_blank">2.1.1 Keyboard</a>, level A</dd><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard-no-exception.html" rel="noopener" target="_blank">2.1.3 Keyboard (No Exception)</a>, level AAA</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="server-side-image-map">Clickable picture works only with a mouse</h3>
+          <p class="meta"><a href="#server-side-image-map">server-side-image-map</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard users, who cannot choose the parts of the picture.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to replace it with ordinary links, or with a picture whose parts can be reached by keyboard.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html" rel="noopener" target="_blank">2.1.1 Keyboard</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="meta-refresh">Page reloads or redirects by itself</h3>
+          <p class="meta"><a href="#meta-refresh">meta-refresh</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader and keyboard users, and anyone who needs more time: the page changes before they finish.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the automatic refresh or redirect, or to let people start it themselves.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html" rel="noopener" target="_blank">2.2.1 Timing Adjustable</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="blink">Blinking text is used</h3>
+          <p class="meta"><a href="#blink">blink</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with attention difficulties or sensitivity to flashing: blinking text is distracting and can be harmful.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the blinking element. Use a static style to draw attention instead.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" rel="noopener" target="_blank">2.2.2 Pause, Stop, Hide</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="marquee">Scrolling text is used</h3>
+          <p class="meta"><a href="#marquee">marquee</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with attention, reading or vision difficulties: moving text is hard to read and cannot be paused.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to replace the scrolling text with static text.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" rel="noopener" target="_blank">2.2.2 Pause, Stop, Hide</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="meta-refresh-no-exceptions">Page reloads or redirects by itself after a delay</h3>
+          <p class="meta"><a href="#meta-refresh-no-exceptions">meta-refresh-no-exceptions</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader and keyboard users, and anyone who needs more time: the page changes before they finish.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the automatic refresh or redirect. Let people go to the new page themselves.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/interruptions.html" rel="noopener" target="_blank">2.2.4 Interruptions</a>, level AAA</dd><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/change-on-request.html" rel="noopener" target="_blank">3.2.5 Change on Request</a>, level AAA</dd></div>
+            <div><dt>In the result</dt><dd>AAA recommendations</dd></div>
+          </dl>
+
+          <h3 id="plain-motion-reduced">Moving parts do not calm down when a person asks for less motion</h3>
+          <p class="meta"><a href="#plain-motion-reduced">plain-motion-reduced</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People who feel dizzy or sick from movement on screen, and people who are easily distracted. They turned on “reduce motion” in their system, but these parts keep spinning or sliding.</dd></div>
+            <div><dt>How to fix</dt><dd>Decide what each moving part shows without motion, for example a still frame, a slow fade or nothing. Ask developers to switch to it when the system setting for reduced motion is on.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html" rel="noopener" target="_blank">2.3.3 Animation from Interactions</a>, level AAA</dd></div>
+            <div><dt>In the result</dt><dd>AAA recommendations</dd></div>
+          </dl>
+
+          <h3 id="plain-motion-styles-unreadable">Could not check whether moving parts calm down for less motion</h3>
+          <p class="meta"><a href="#plain-motion-styles-unreadable">plain-motion-styles-unreadable</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People who feel dizzy or sick from movement on screen: if the page ignores their “reduce motion” setting, these parts keep moving.</dd></div>
+            <div><dt>How to fix</dt><dd>Turn on “reduce motion” in the system settings, reload the page and check that these parts stop or move much less. Plain A11y cannot read style sheets loaded from another address, such as a content delivery network.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html" rel="noopener" target="_blank">2.3.3 Animation from Interactions</a>, level AAA</dd></div>
+            <div><dt>In the result</dt><dd>AAA recommendations</dd></div>
+          </dl>
+
+          <h3 id="bypass">No way to skip repeated blocks</h3>
+          <p class="meta"><a href="#bypass">bypass</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard and screen reader users, who must move through the menu again on every page.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to add a “Skip to main content” link at the top, or to mark the page areas so that users can jump between them.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html" rel="noopener" target="_blank">2.4.1 Bypass Blocks</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="document-title">Page has no title</h3>
+          <p class="meta"><a href="#document-title">document-title</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Anyone with many tabs open, and blind people, whose screen reader reads the title first.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the page a short title that sets it apart from other pages on the site. Put the main topic first and the site name last.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html" rel="noopener" target="_blank">2.4.2 Page Titled</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="link-name">Link has no meaningful text</h3>
+          <p class="meta"><a href="#link-name">link-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: a screen reader will just say “link” with no hint where it goes.</dd></div>
+            <div><dt>How to fix</dt><dd>Write link text that says where the link leads. Avoid bare “click here” or “read more”.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html" rel="noopener" target="_blank">2.4.4 Link Purpose (In Context)</a>, level A</dd><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="area-alt">Clickable part of an image has no text description</h3>
+          <p class="meta"><a href="#area-alt">area-alt</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what the clickable part does.</dd></div>
+            <div><dt>How to fix</dt><dd>Add a short description to each clickable part of the image that says where it leads.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html" rel="noopener" target="_blank">2.4.4 Link Purpose (In Context)</a>, level A</dd><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="plain-focus-outline-removed">Keyboard focus is hidden on this element</h3>
+          <p class="meta"><a href="#plain-focus-outline-removed">plain-focus-outline-removed</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard users, including people who cannot use a mouse: when they press Tab, nothing shows where they are on the page.</dd></div>
+            <div><dt>How to fix</dt><dd>Press Tab to reach the element and look. If nothing changes, design a clear focus sign, such as a thick outline or a ring around it, and ask developers to show it on keyboard focus instead of removing the outline.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html" rel="noopener" target="_blank">2.4.7 Focus Visible</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-focus-styles-unreadable">Focus styles from other addresses could not be checked</h3>
+          <p class="meta"><a href="#plain-focus-styles-unreadable">plain-focus-styles-unreadable</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard users: if those styles hide the focus outline, they cannot see where they are on the page.</dd></div>
+            <div><dt>How to fix</dt><dd>Press Tab through the page and check that every link, button and field shows clearly where focus is. Plain A11y cannot read style sheets loaded from another address, such as a content delivery network.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html" rel="noopener" target="_blank">2.4.7 Focus Visible</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="identical-links-same-purpose">Links with the same text lead to different places</h3>
+          <p class="meta"><a href="#identical-links-same-purpose">identical-links-same-purpose</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who hear a list of links out of context and cannot tell them apart.</dd></div>
+            <div><dt>How to fix</dt><dd>Give links that go to different places different text, for example “Read the pricing page” and “Read the careers page”.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html" rel="noopener" target="_blank">2.4.9 Link Purpose (Link Only)</a>, level AAA</dd></div>
+            <div><dt>In the result</dt><dd>AAA recommendations</dd></div>
+          </dl>
+
+          <h3 id="label-content-name-mismatch">Button or link is named differently from what it shows</h3>
+          <p class="meta"><a href="#label-content-name-mismatch">label-content-name-mismatch</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Voice-control users, who say the words they see on the screen and get no response.</dd></div>
+            <div><dt>How to fix</dt><dd>Make the hidden name include the exact visible text. For example, a button that shows “Search” should not be named “Find”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html" rel="noopener" target="_blank">2.5.3 Label in Name</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="target-size">Clickable area is too small</h3>
+          <p class="meta"><a href="#target-size">target-size</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with hand tremors or limited dexterity, and anyone tapping on a small screen.</dd></div>
+            <div><dt>How to fix</dt><dd>Make buttons and links at least 24 by 24 pixels, or leave enough space around the small ones. Bigger targets are easier to hit.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" rel="noopener" target="_blank">2.5.8 Target Size (Minimum)</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <p><a href="#contents">Back to the contents</a></p>
+
+          <h2 id="understandable">Understandable</h2>
+          <p>People can understand the text and know what to enter in a form.</p>
+
+          <h3 id="html-has-lang">Page language is not set</h3>
+          <p class="meta"><a href="#html-has-lang">html-has-lang</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: a screen reader may read the text with the wrong pronunciation.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to set the page language, for example English. It is done once for the whole site.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html" rel="noopener" target="_blank">3.1.1 Language of Page</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="html-lang-valid">Page language code is invalid</h3>
+          <p class="meta"><a href="#html-lang-valid">html-lang-valid</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: a screen reader may read the page with the wrong voice and pronunciation.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to use a valid language code, such as “en” for English.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html" rel="noopener" target="_blank">3.1.1 Language of Page</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="html-xml-lang-mismatch">Page declares two different languages</h3>
+          <p class="meta"><a href="#html-xml-lang-mismatch">html-xml-lang-mismatch</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: software may pick the wrong language and mispronounce the text.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to make the two language settings on the page match, or to remove the older one.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html" rel="noopener" target="_blank">3.1.1 Language of Page</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="valid-lang">Language of a text part is invalid</h3>
+          <p class="meta"><a href="#valid-lang">valid-lang</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: a screen reader may read that part with the wrong pronunciation.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to use a valid language code, such as “fr” for French, on that part of the page.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html" rel="noopener" target="_blank">3.1.2 Language of Parts</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="plain-error-not-linked">Field is marked as wrong, but its error message is not connected to it</h3>
+          <p class="meta"><a href="#plain-error-not-linked">plain-error-not-linked</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users hear only that the entry is invalid, not what is wrong or how to correct it. People who see the page may not know which message belongs to which field.</dd></div>
+            <div><dt>How to fix</dt><dd>Show a short visible message next to the field that says what is wrong and how to correct it. Ask developers to connect that message to the field in the code, so that it is read out when the field is reached.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" rel="noopener" target="_blank">3.3.1 Error Identification</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="form-field-multiple-labels">Form field has several labels</h3>
+          <p class="meta"><a href="#form-field-multiple-labels">form-field-multiple-labels</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who may hear only one of the labels or a confusing mix.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to keep one label per field.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html" rel="noopener" target="_blank">3.3.2 Labels or Instructions</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-placeholder-label">Field is labelled only by the hint text inside it</h3>
+          <p class="meta"><a href="#plain-placeholder-label">plain-placeholder-label</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with memory or attention difficulties and people with low vision: the hint disappears as soon as they type, and it is often too pale to read.</dd></div>
+            <div><dt>How to fix</dt><dd>Put a visible label next to the field that stays there while people type. Use the text inside the field only for an example, if at all.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html" rel="noopener" target="_blank">3.3.2 Labels or Instructions</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-placeholder-hint">Format or rule is written only inside the field</h3>
+          <p class="meta"><a href="#plain-placeholder-hint">plain-placeholder-hint</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with memory or attention difficulties: the format, such as a date pattern or a password rule, disappears as soon as they start typing.</dd></div>
+            <div><dt>How to fix</dt><dd>Write the format or the rule as visible text next to the field, for example under the label. Ask developers to connect that text to the field so that screen readers read it too.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html" rel="noopener" target="_blank">3.3.2 Labels or Instructions</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-paste-blocked">Password or code field does not allow pasting</h3>
+          <p class="meta"><a href="#plain-paste-blocked">plain-paste-blocked</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People who use a password manager or copy a code from a message, often because of memory difficulties, dyslexia or slow typing: they have to type it by hand, and some cannot sign in at all.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the code that stops pasting into the field. Pasting a password or a code is safe and helps people sign in.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html" rel="noopener" target="_blank">3.3.8 Accessible Authentication (Minimum)</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <p><a href="#contents">Back to the contents</a></p>
+
+          <h2 id="robust">Robust</h2>
+          <p>Browsers and assistive technology, such as screen readers, can tell what each part is and what it does.</p>
+
+          <h3 id="label">Form field has no label</h3>
+          <p class="meta"><a href="#label">label</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and people who use voice control or a keyboard: they cannot tell what to enter.</dd></div>
+            <div><dt>How to fix</dt><dd>Attach a visible label to the field instead of relying on placeholder text alone. The label should stay in place while someone types.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="button-name">Button has no name</h3>
+          <p class="meta"><a href="#button-name">button-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what the button does.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the button a name that says what it does, for example “Close”. If it shows only an icon, give the icon image a text description, or give the button a hidden text name and hide the icon from screen readers.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="frame-title">Embedded frame has no title</h3>
+          <p class="meta"><a href="#frame-title">frame-title</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: they cannot tell what an embedded frame, such as a map or a video, contains.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the frame a short title that describes its content, for example “Directions map”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-allowed-attr">Element uses an accessibility setting it does not support</h3>
+          <p class="meta"><a href="#aria-allowed-attr">aria-allowed-attr</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and other screen reader users: the page may announce wrong or confusing information.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the unsupported accessibility attributes from this element, or to use an element that supports them.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-braille-equivalent">Braille-only label has no plain-text version</h3>
+          <p class="meta"><a href="#aria-braille-equivalent">aria-braille-equivalent</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people whose software ignores the braille label, and anyone who needs the regular text.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to add the regular text label next to the braille-specific one.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="aria-command-name">Custom button or link has no name</h3>
+          <p class="meta"><a href="#aria-command-name">aria-command-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what the control does.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the control a text label that describes the action, for example “Open menu”. If it only shows an icon, add a hidden text name.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-conditional-attr">Accessibility setting is used in the wrong way for this element</h3>
+          <p class="meta"><a href="#aria-conditional-attr">aria-conditional-attr</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who may get misleading information about the state of the element.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to review this element: the attribute is allowed on it, but not in the way it is used here.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-deprecated-role">Element uses an outdated role</h3>
+          <p class="meta"><a href="#aria-deprecated-role">aria-deprecated-role</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: newer software may ignore the role and describe the element wrongly.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to replace the outdated role with a current one, or with the matching plain HTML element.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-input-field-name">Custom input field has no name</h3>
+          <p class="meta"><a href="#aria-input-field-name">aria-input-field-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what to enter.</dd></div>
+            <div><dt>How to fix</dt><dd>Attach a visible label to the field, or give it a text name. The label should say what is expected, for example “Search”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-prohibited-attr">Element uses an accessibility setting that is not allowed on it</h3>
+          <p class="meta"><a href="#aria-prohibited-attr">aria-prohibited-attr</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the setting is ignored or announced in a confusing way.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the attribute from this element, or to move it to an element where it is allowed.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-required-attr">Custom control is missing information it needs</h3>
+          <p class="meta"><a href="#aria-required-attr">aria-required-attr</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: they cannot tell the state of the control, such as whether it is checked or expanded.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to add the missing attributes the control needs, or to switch to a standard HTML control that includes them.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-roles">Element has an invalid role</h3>
+          <p class="meta"><a href="#aria-roles">aria-roles</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the element may be ignored or described wrongly.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to correct the role name, or to remove it and use the matching plain HTML element.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-tab-name">Tab has no name</h3>
+          <p class="meta"><a href="#aria-tab-name">aria-tab-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what the tab opens.</dd></div>
+            <div><dt>How to fix</dt><dd>Give each tab a short text label that says what it shows, such as “Reviews”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-toggle-field-name">Custom checkbox or switch has no name</h3>
+          <p class="meta"><a href="#aria-toggle-field-name">aria-toggle-field-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what the switch turns on or off.</dd></div>
+            <div><dt>How to fix</dt><dd>Attach a visible label that says what the option does, for example “Receive emails”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-tooltip-name">Tooltip has no text</h3>
+          <p class="meta"><a href="#aria-tooltip-name">aria-tooltip-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: the tooltip is announced without any content.</dd></div>
+            <div><dt>How to fix</dt><dd>Make sure the tooltip contains its message as real text, and that it is linked to the element it describes.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-valid-attr-value">Accessibility setting has an invalid value</h3>
+          <p class="meta"><a href="#aria-valid-attr-value">aria-valid-attr-value</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the setting is ignored, so the element may be described wrongly.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to correct the value, for example a reference to an element that does not exist on the page.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-valid-attr">Accessibility setting name is misspelled or does not exist</h3>
+          <p class="meta"><a href="#aria-valid-attr">aria-valid-attr</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the setting is ignored.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to fix the attribute name, which is often a typo, or to remove it.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="nested-interactive">Clickable element is placed inside another clickable element</h3>
+          <p class="meta"><a href="#nested-interactive">nested-interactive</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader and voice-control users: the inner control may be ignored or announced wrongly.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to separate them, for example a button inside a link should become two side-by-side controls.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="frame-title-unique">Two embedded frames have the same title</h3>
+          <p class="meta"><a href="#frame-title-unique">frame-title-unique</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: they cannot tell the frames apart.</dd></div>
+            <div><dt>How to fix</dt><dd>Give each embedded frame its own short title that describes its content.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="aria-hidden-focus">Hidden content can still be reached by keyboard</h3>
+          <p class="meta"><a href="#aria-hidden-focus">aria-hidden-focus</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard and screen reader users: focus lands on something they cannot see or hear.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to either show the content to everyone, or to make it unreachable by keyboard while it is hidden.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="input-button-name">Button created from an input has no text</h3>
+          <p class="meta"><a href="#input-button-name">input-button-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what the button does.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the button a text value that describes the action, for example “Send”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="summary-name">Expandable section has no title</h3>
+          <p class="meta"><a href="#summary-name">summary-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what the section contains.</dd></div>
+            <div><dt>How to fix</dt><dd>Add a short title to the expandable section that says what it opens.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="select-name">Dropdown has no label</h3>
+          <p class="meta"><a href="#select-name">select-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and voice-control users: they cannot tell what to choose.</dd></div>
+            <div><dt>How to fix</dt><dd>Attach a visible label to the dropdown that says what the choice is for, for example “Country”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="duplicate-id-aria">Elements share an ID that labels depend on</h3>
+          <p class="meta"><a href="#duplicate-id-aria">duplicate-id-aria</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: a label or description may be attached to the wrong element.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to give every element on the page its own unique ID.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-svg-title-name">Button or link is named only by the title inside its icon</h3>
+          <p class="meta"><a href="#plain-svg-title-name">plain-svg-title-name</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: some screen readers skip the title of an icon and announce just “button” or “link”.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the button or link its own hidden text name and hide the icon from screen readers. Or mark the icon as an image and connect it to its title, so that every screen reader reads it.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <p><a href="#contents">Back to the contents</a></p>
+
+          <h2 id="no-criterion">No single WCAG criterion</h2>
+          <p>The check does not tie these rules to one success criterion of WCAG. Most of them are best practices of axe-core.</p>
+
+          <h3 id="heading-order">Headings skip levels</h3>
+          <p class="meta"><a href="#heading-order">heading-order</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people and anyone who jumps around a page using its headings.</dd></div>
+            <div><dt>How to fix</dt><dd>Arrange headings in levels without gaps: a second level follows the first, a third follows the second. Choose the level by meaning, not by font size.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="tabindex">Tab order has been changed</h3>
+          <p class="meta"><a href="#tabindex">tabindex</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People who work without a mouse: focus jumps around the page in an unexpected order.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the extra tab-order settings and keep the natural order of elements. Focus then moves top to bottom, the way the page reads.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-allowed-role">Element has a role that does not fit it</h3>
+          <p class="meta"><a href="#aria-allowed-role">aria-allowed-role</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who may hear the element described as something it is not.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to use the plain HTML element for the job, such as a real button or list, instead of overriding its role.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-dialog-name">Dialog window has no name</h3>
+          <p class="meta"><a href="#aria-dialog-name">aria-dialog-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: when the dialog opens, the screen reader cannot say what it is about.</dd></div>
+            <div><dt>How to fix</dt><dd>Give the dialog a short title, ideally the same text as its visible heading.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-text">Text wrapper contains clickable parts</h3>
+          <p class="meta"><a href="#aria-text">aria-text</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the links and buttons inside may be unreachable.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the text role from this element, or to take the links and buttons out of it.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="aria-treeitem-name">Tree item has no name</h3>
+          <p class="meta"><a href="#aria-treeitem-name">aria-treeitem-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Blind people: they cannot tell which item of the tree they are on.</dd></div>
+            <div><dt>How to fix</dt><dd>Give every item in the tree a short text label.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="presentation-role-conflict">Element is marked as decoration but is still used</h3>
+          <p class="meta"><a href="#presentation-role-conflict">presentation-role-conflict</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: the element is hidden in some cases and read in others.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the decorative role from elements that can be focused or have a label, or to remove the focus or label.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="landmark-banner-is-top-level">Page header area is nested inside another area</h3>
+          <p class="meta"><a href="#landmark-banner-is-top-level">landmark-banner-is-top-level</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who jump between page areas and may not find the header.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to move the page header out of other page areas, so that it sits directly in the page.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="landmark-contentinfo-is-top-level">Page footer area is nested inside another area</h3>
+          <p class="meta"><a href="#landmark-contentinfo-is-top-level">landmark-contentinfo-is-top-level</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who jump between page areas and may not find the footer.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to move the page footer out of other page areas, so that it sits directly in the page.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="landmark-main-is-top-level">Main content area is nested inside another area</h3>
+          <p class="meta"><a href="#landmark-main-is-top-level">landmark-main-is-top-level</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who jump straight to the main content and may miss it.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to move the main content area out of other page areas, so that it sits directly in the page.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="landmark-no-duplicate-banner">Page has more than one header area</h3>
+          <p class="meta"><a href="#landmark-no-duplicate-banner">landmark-no-duplicate-banner</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who cannot tell which header belongs to the whole page.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to keep one page header and to mark any other headers as ordinary sections.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="landmark-no-duplicate-contentinfo">Page has more than one footer area</h3>
+          <p class="meta"><a href="#landmark-no-duplicate-contentinfo">landmark-no-duplicate-contentinfo</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who cannot tell which footer belongs to the whole page.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to keep one page footer and to mark any other footers as ordinary sections.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="landmark-no-duplicate-main">Page has more than one main content area</h3>
+          <p class="meta"><a href="#landmark-no-duplicate-main">landmark-no-duplicate-main</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who cannot tell where the real main content is.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to keep exactly one main content area on the page.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="landmark-one-main">Page has no main content area</h3>
+          <p class="meta"><a href="#landmark-one-main">landmark-one-main</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who cannot jump straight to the main content.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to wrap the main content of the page in one main content area.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="landmark-unique">Several page areas of the same kind look identical</h3>
+          <p class="meta"><a href="#landmark-unique">landmark-unique</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who hear the same name for different areas.</dd></div>
+            <div><dt>How to fix</dt><dd>Give each of them a short, different name, for example “Main menu” and “Footer menu”.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="page-has-heading-one">Page has no main heading</h3>
+          <p class="meta"><a href="#page-has-heading-one">page-has-heading-one</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users and anyone scanning the page: the main heading says what the page is about.</dd></div>
+            <div><dt>How to fix</dt><dd>Add one top-level heading that names the page, and place it at the start of the main content.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="accesskeys">Two shortcut keys are the same</h3>
+          <p class="meta"><a href="#accesskeys">accesskeys</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard users: one shortcut key opens the wrong thing or does nothing.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to give every shortcut key a different letter, or to remove the duplicates.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="region">Some content is outside any page area</h3>
+          <p class="meta"><a href="#region">region</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who jump between areas and skip content that belongs to none.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to place all content inside page areas such as header, main, navigation and footer.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="skip-link">Skip link points to nothing usable</h3>
+          <p class="meta"><a href="#skip-link">skip-link</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard users: the link meant to jump past the menu does not work.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to make the skip link lead to an element that exists and can receive focus, such as the main content.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="frame-tested">Content of an embedded frame was not checked</h3>
+          <p class="meta"><a href="#frame-tested">frame-tested</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Everyone who relies on that content: problems inside the frame stay unseen.</dd></div>
+            <div><dt>How to fix</dt><dd>Check the framed page separately, or ask developers to let the check run inside the frame.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="image-redundant-alt">Image description repeats the text next to it</h3>
+          <p class="meta"><a href="#image-redundant-alt">image-redundant-alt</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who hear the same words twice.</dd></div>
+            <div><dt>How to fix</dt><dd>Shorten or remove the image description if it only repeats the text beside it. Keep it only when it adds something new.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="empty-heading">Heading has no text</h3>
+          <p class="meta"><a href="#empty-heading">empty-heading</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who hear an empty heading and cannot tell what follows.</dd></div>
+            <div><dt>How to fix</dt><dd>Add text to the heading, or remove it if it is only used for spacing.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="empty-table-header">Table header cell is empty</h3>
+          <p class="meta"><a href="#empty-table-header">empty-table-header</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: they cannot tell what the column or row contains.</dd></div>
+            <div><dt>How to fix</dt><dd>Write a short label in each header cell, or turn the cell into an ordinary one if it needs no label.</dd></div>
+            <div><dt>Whose task</dt><dd>Content</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="label-title-only">Form field has no visible label</h3>
+          <p class="meta"><a href="#label-title-only">label-title-only</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Everyone, especially people with memory or attention difficulties: a hint that disappears is easy to lose.</dd></div>
+            <div><dt>How to fix</dt><dd>Add a visible label next to the field. Do not rely on a tooltip or a placeholder alone.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="scope-attr-valid">Table header scope is set incorrectly</h3>
+          <p class="meta"><a href="#scope-attr-valid">scope-attr-valid</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users: cells may be linked to the wrong headers.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to fix the scope setting on the header cells, or to remove it if the table is simple.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="table-duplicate-name">Table summary repeats its caption</h3>
+          <p class="meta"><a href="#table-duplicate-name">table-duplicate-name</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Screen reader users, who hear the same text twice.</dd></div>
+            <div><dt>How to fix</dt><dd>Keep the caption and give the summary different information, or remove the summary.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="meta-viewport-large">Zoom is limited to less than 500%</h3>
+          <p class="meta"><a href="#meta-viewport-large">meta-viewport-large</a></p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with low vision, who need to enlarge the page a lot on a phone.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the zoom limit from the page settings, or to raise it to at least 500%.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Issues</dd></div>
+          </dl>
+
+          <h3 id="plain-caret-animation">The site animates the text cursor by itself</h3>
+          <p class="meta"><a href="#plain-caret-animation">plain-caret-animation</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People who turned off cursor blinking in their system settings, and people who are distracted by movement: an animation made by the site ignores that setting.</dd></div>
+            <div><dt>How to fix</dt><dd>Leave the blinking to the browser, which follows the system settings. If the site must animate the cursor, stop the animation when reduced motion is on.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-focus-lost">Keyboard focus was lost when something on the page disappeared</h3>
+          <p class="meta"><a href="#plain-focus-lost">plain-focus-lost</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard and screen reader users: the element they were on was removed or closed, and focus fell back to the start of the page. They have to find their place again, and a screen reader may say nothing.</dd></div>
+            <div><dt>How to fix</dt><dd>When something is deleted or closed, move focus on purpose: to the next row, to the previous one if the last row was deleted, to the list heading if the list is now empty, or back to the button that opened a dialog. “Show on page” shows the part of the page where it happened, when that part is still there.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <p><a href="#contents">Back to the contents</a></p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Konstantin Beregovoy · MIT</p>
+        <p>
+          <a href="https://www.linkedin.com/in/konstantin-beregovoy/" rel="me noopener" target="_blank">LinkedIn</a> ·
+          <a href="https://github.com/KonstantinBeregovoy" rel="me noopener" target="_blank">GitHub</a> ·
+          <a href="https://bereg.dev" rel="noopener" target="_blank">bereg.dev</a>
+        </p>
+        <ul class="footer-links">
+          <li><a href="#main">Back to top</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="license.html">License</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="laws.html">Laws</a></li>
+          <li><a href="rules.html">Rules</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+        <p class="site-note">Plain A11y is a working title. This site has no cookies. It counts visits with Cloudflare Web Analytics.</p>
+      </div>
+    </footer>
+    <div class="margin-grid margin-grid-left" aria-hidden="true"></div>
+    <div class="margin-grid margin-grid-right" aria-hidden="true"></div>
+  </body>
+</html>

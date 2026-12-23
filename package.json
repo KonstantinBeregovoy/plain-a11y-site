@@ -8,7 +8,8 @@
   "license": "MIT",
   "scripts": {
     "test": "vitest run",
-    "ds": "node scripts/copy-ds.mjs"
+    "ds": "node scripts/copy-ds.mjs",
+    "rules": "node scripts/make-rules.mjs"
   },
   "devDependencies": {
     "bereg-ds": "1.6.0",

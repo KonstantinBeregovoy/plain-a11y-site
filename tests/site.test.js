@@ -3,11 +3,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
+import { renderRules } from '../scripts/make-rules.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 // The folder that is published: nothing outside it is served.
 const ROOT = join(REPO, 'public');
-const PAGES = ['index.html', 'privacy.html', 'license.html', 'changelog.html', 'laws.html', 'accessibility.html', '404.html'];
+const PAGES = ['index.html', 'privacy.html', 'license.html', 'changelog.html', 'laws.html', 'rules.html', 'accessibility.html', '404.html'];
 
 function load(page) {
   return new JSDOM(readFileSync(join(ROOT, page), 'utf8')).window.document;
@@ -426,6 +427,7 @@ const INDEXED = {
   'license.html': '/license',
   'changelog.html': '/changelog',
   'laws.html': '/laws',
+  'rules.html': '/rules',
   'accessibility.html': '/accessibility',
 };
 
@@ -563,6 +565,112 @@ describe('laws page', () => {
   });
 });
 
+describe('rules page', () => {
+  const html = readFileSync(join(ROOT, 'rules.html'), 'utf8');
+  const data = JSON.parse(readFileSync(join(REPO, 'data', 'rules.json'), 'utf8'));
+  const doc = load('rules.html');
+  const clean = (el) => el?.textContent.replace(/\s+/g, ' ').trim();
+  const headings = [...doc.querySelectorAll('article h3')];
+  /** The facts of a rule as the page shows them: the name of a fact and its values. */
+  const facts = (heading) =>
+    Object.fromEntries(
+      [...heading.nextElementSibling.nextElementSibling.querySelectorAll('div')].map((row) => [
+        clean(row.querySelector('dt')),
+        [...row.querySelectorAll('dd')].map(clean),
+      ]),
+    );
+
+  it('is what the script makes from data/rules.json (after a change: npm run rules)', () => {
+    expect(html === renderRules(data), 'public/rules.html is older than data/rules.json or the script; run npm run rules').toBe(true);
+  });
+
+  it('has the same header and footer as the other pages', () => {
+    const other = load('privacy.html');
+    for (const selector of ['header.site-header', 'footer.site-footer']) {
+      expect(clean(doc.querySelector(selector))).toBe(clean(other.querySelector(selector)));
+      const hrefs = (page) => [...page.querySelectorAll(`${selector} a`)].map((a) => a.getAttribute('href'));
+      expect(hrefs(doc)).toEqual(hrefs(other));
+    }
+  });
+
+  it('has all 110 rules once, each with its id as the anchor, and no id twice on the page', () => {
+    expect(data.rules).toHaveLength(110);
+    expect(headings.map((h) => h.id).sort()).toEqual(data.rules.map((rule) => rule.id).sort());
+    const ids = [...doc.querySelectorAll('[id]')].map((el) => el.id);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
+  it('shows the words of the data, the role and the part of the result for every rule', () => {
+    const roles = { design: 'Design', content: 'Content', code: 'Code' };
+    const results = { issue: 'Issues', review: 'Needs manual review', aaa: 'AAA recommendations' };
+    for (const rule of data.rules) {
+      const heading = doc.getElementById(rule.id);
+      expect(clean(heading), rule.id).toBe(rule.title);
+      const shown = facts(heading);
+      expect(shown['Who is affected'], rule.id).toEqual([rule.whoIsAffected]);
+      expect(shown['How to fix'], rule.id).toEqual([rule.howToFix]);
+      expect(shown['Whose task'], rule.id).toEqual([roles[rule.role]]);
+      expect(shown['In the result'], rule.id).toEqual([results[rule.group]]);
+      expect(shown['WCAG 2.2'].map((text) => text.split(' ')[0]), rule.id).toEqual(rule.wcag.length === 0 ? ['No'] : rule.wcag);
+      const name = heading.nextElementSibling;
+      expect(name.querySelector('a').getAttribute('href'), rule.id).toBe(`#${rule.id}`);
+      expect(name.textContent.includes('our own check'), rule.id).toBe(rule.own);
+    }
+  });
+
+  it('puts every rule under the principle of its first criterion, or in the group without one', () => {
+    const digits = { perceivable: '1', operable: '2', understandable: '3', robust: '4', 'no-criterion': undefined };
+    let group = null;
+    const seen = [];
+    for (const el of doc.querySelectorAll('article h2, article h3')) {
+      if (el.tagName === 'H2') {
+        group = el.id;
+        if (group !== 'contents') seen.push(group);
+      } else {
+        expect(data.rules.find((rule) => rule.id === el.id).wcag[0]?.[0], el.id).toBe(digits[group]);
+      }
+    }
+    expect(seen).toEqual(Object.keys(digits));
+  });
+
+  it('lists every group and every rule in the contents, in the order of the page, with the right numbers', () => {
+    const contents = doc.querySelector('nav[aria-labelledby="contents"]');
+    const targets = [...contents.querySelectorAll('a')].map((a) => a.getAttribute('href').slice(1));
+    const order = [...doc.querySelectorAll('article h2, article h3')].map((h) => h.id).filter((id) => id !== 'contents');
+    expect(targets).toEqual(order);
+    for (const details of contents.querySelectorAll('details')) {
+      expect(clean(details.querySelector('summary'))).toMatch(new RegExp(`^${details.querySelectorAll('a').length} rules: `));
+    }
+  });
+
+  it('names the same A and AA criteria as the coverage on the home page', () => {
+    const onHome = [...load('index.html').querySelectorAll('#coverage ~ details .columns ul')[0].children].map(clean);
+    const onPage = new Set(
+      [...doc.querySelectorAll('dl.rule dd a')].filter((a) => /level AA?$/.test(clean(a.parentElement))).map(clean),
+    );
+    expect(onHome).toHaveLength(25);
+    expect([...onPage].sort()).toEqual([...onHome].sort());
+  });
+
+  it('says that an empty result does not mean that a page is accessible, and which version it describes', () => {
+    expect(clean(doc.querySelector('article'))).toContain('an empty result does not mean that a page is accessible');
+    expect(data.version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(clean(doc.querySelector('article .meta'))).toBe(`Plain A11y ${data.version} · 110 rules`);
+  });
+
+  it('is linked from the home page next to the number of rules', () => {
+    const fact = [...load('index.html').querySelectorAll('.facts li')].find((li) => li.querySelector('a[href="rules.html"]'));
+    expect(fact?.querySelector('strong')?.textContent).toBe(String(data.rules.length));
+  });
+
+  it('stops on a role, a criterion or a part of the result it does not know', () => {
+    const [rule] = data.rules;
+    for (const wrong of [{ role: 'legal' }, { wcag: ['1.2.9'] }, { group: 'other' }]) {
+      expect(() => renderRules({ ...data, rules: [{ ...rule, ...wrong }] }), JSON.stringify(wrong)).toThrow(/Unknown/);
+    }
+  });
+});
+
 describe('accessibility statement', () => {
   const doc = load('accessibility.html');
   const text = doc.body.textContent.replace(/\s+/g, ' ');
@@ -575,7 +683,7 @@ describe('accessibility statement', () => {
 
   it('has a result row for every page of the site', () => {
     const pages = [...doc.querySelectorAll('#results-caption ~ tbody th')].map((th) => th.textContent.trim());
-    expect(pages).toEqual(['Home', 'Privacy', 'License', 'Changelog', 'Laws', 'Accessibility', 'Page not found']);
+    expect(pages).toEqual(['Home', 'Privacy', 'License', 'Changelog', 'Laws', 'Rules', 'Accessibility', 'Page not found']);
   });
 
   it('says how to report a problem', () => {
@@ -584,10 +692,10 @@ describe('accessibility statement', () => {
 });
 
 describe('links to the new pages', () => {
-  it('links the laws page and the accessibility statement from the footer of every page', () => {
+  it('links the laws page, the rules page and the accessibility statement from the footer of every page', () => {
     for (const page of PAGES) {
       const names = [...load(page).querySelectorAll('footer a')].map((a) => a.textContent.trim());
-      expect(names, page).toEqual(expect.arrayContaining(['Laws', 'Accessibility']));
+      expect(names, page).toEqual(expect.arrayContaining(['Laws', 'Rules', 'Accessibility']));
     }
   });
 

@@ -1,0 +1,1273 @@
+{
+  "version": "0.2.6",
+  "rules": [
+    {
+      "id": "color-contrast",
+      "title": "Text is hard to read against its background",
+      "whoIsAffected": "People with low vision, and anyone reading a screen in bright light.",
+      "howToFix": "Make the text darker or the background lighter until the text is easy to read, and keep the same hue so the color stays recognizable. Check the color pair with any contrast checker.",
+      "role": "design",
+      "wcag": [
+        "1.4.3"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "image-alt",
+      "title": "Image has no text description",
+      "whoIsAffected": "Blind people: a screen reader cannot tell them what the image shows.",
+      "howToFix": "Add a short description that conveys what the image means; in a button or link, say what it does, for example “Delete”. If the image is purely decorative, mark it as decorative, but never when it is the only content of a button or link.",
+      "role": "content",
+      "wcag": [
+        "1.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "label",
+      "title": "Form field has no label",
+      "whoIsAffected": "Blind people and people who use voice control or a keyboard: they cannot tell what to enter.",
+      "howToFix": "Attach a visible label to the field instead of relying on placeholder text alone. The label should stay in place while someone types.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "link-name",
+      "title": "Link has no meaningful text",
+      "whoIsAffected": "Blind people: a screen reader will just say “link” with no hint where it goes.",
+      "howToFix": "Write link text that says where the link leads. Avoid bare “click here” or “read more”.",
+      "role": "content",
+      "wcag": [
+        "2.4.4",
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "button-name",
+      "title": "Button has no name",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what the button does.",
+      "howToFix": "Give the button a name that says what it does, for example “Close”. If it shows only an icon, give the icon image a text description, or give the button a hidden text name and hide the icon from screen readers.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "heading-order",
+      "title": "Headings skip levels",
+      "whoIsAffected": "Blind people and anyone who jumps around a page using its headings.",
+      "howToFix": "Arrange headings in levels without gaps: a second level follows the first, a third follows the second. Choose the level by meaning, not by font size.",
+      "role": "content",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "document-title",
+      "title": "Page has no title",
+      "whoIsAffected": "Anyone with many tabs open, and blind people, whose screen reader reads the title first.",
+      "howToFix": "Give the page a short title that sets it apart from other pages on the site. Put the main topic first and the site name last.",
+      "role": "content",
+      "wcag": [
+        "2.4.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "html-has-lang",
+      "title": "Page language is not set",
+      "whoIsAffected": "Blind people: a screen reader may read the text with the wrong pronunciation.",
+      "howToFix": "Ask developers to set the page language, for example English. It is done once for the whole site.",
+      "role": "code",
+      "wcag": [
+        "3.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "frame-title",
+      "title": "Embedded frame has no title",
+      "whoIsAffected": "Blind people: they cannot tell what an embedded frame, such as a map or a video, contains.",
+      "howToFix": "Give the frame a short title that describes its content, for example “Directions map”.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "target-size",
+      "title": "Clickable area is too small",
+      "whoIsAffected": "People with hand tremors or limited dexterity, and anyone tapping on a small screen.",
+      "howToFix": "Make buttons and links at least 24 by 24 pixels, or leave enough space around the small ones. Bigger targets are easier to hit.",
+      "role": "design",
+      "wcag": [
+        "2.5.8"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "tabindex",
+      "title": "Tab order has been changed",
+      "whoIsAffected": "People who work without a mouse: focus jumps around the page in an unexpected order.",
+      "howToFix": "Ask developers to remove the extra tab-order settings and keep the natural order of elements. Focus then moves top to bottom, the way the page reads.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-allowed-attr",
+      "title": "Element uses an accessibility setting it does not support",
+      "whoIsAffected": "Blind people and other screen reader users: the page may announce wrong or confusing information.",
+      "howToFix": "Ask developers to remove the unsupported accessibility attributes from this element, or to use an element that supports them.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-allowed-role",
+      "title": "Element has a role that does not fit it",
+      "whoIsAffected": "Screen reader users, who may hear the element described as something it is not.",
+      "howToFix": "Ask developers to use the plain HTML element for the job, such as a real button or list, instead of overriding its role.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-braille-equivalent",
+      "title": "Braille-only label has no plain-text version",
+      "whoIsAffected": "Blind people whose software ignores the braille label, and anyone who needs the regular text.",
+      "howToFix": "Ask developers to add the regular text label next to the braille-specific one.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "aria-command-name",
+      "title": "Custom button or link has no name",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what the control does.",
+      "howToFix": "Give the control a text label that describes the action, for example “Open menu”. If it only shows an icon, add a hidden text name.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-conditional-attr",
+      "title": "Accessibility setting is used in the wrong way for this element",
+      "whoIsAffected": "Screen reader users, who may get misleading information about the state of the element.",
+      "howToFix": "Ask developers to review this element: the attribute is allowed on it, but not in the way it is used here.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-deprecated-role",
+      "title": "Element uses an outdated role",
+      "whoIsAffected": "Screen reader users: newer software may ignore the role and describe the element wrongly.",
+      "howToFix": "Ask developers to replace the outdated role with a current one, or with the matching plain HTML element.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-dialog-name",
+      "title": "Dialog window has no name",
+      "whoIsAffected": "Blind people: when the dialog opens, the screen reader cannot say what it is about.",
+      "howToFix": "Give the dialog a short title, ideally the same text as its visible heading.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-hidden-body",
+      "title": "The whole page is hidden from screen readers",
+      "whoIsAffected": "Blind people: a screen reader finds an empty page.",
+      "howToFix": "Ask developers to remove the setting that hides the page body. It is often left behind by a pop-up or a script.",
+      "role": "code",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-input-field-name",
+      "title": "Custom input field has no name",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what to enter.",
+      "howToFix": "Attach a visible label to the field, or give it a text name. The label should say what is expected, for example “Search”.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-meter-name",
+      "title": "Gauge has no name",
+      "whoIsAffected": "Blind people: they hear a value without knowing what it measures.",
+      "howToFix": "Give the gauge a short text name, such as “Battery level”.",
+      "role": "code",
+      "wcag": [
+        "1.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-progressbar-name",
+      "title": "Progress bar has no name",
+      "whoIsAffected": "Blind people: they hear a percentage without knowing what is loading.",
+      "howToFix": "Give the progress bar a short text name, such as “Upload progress”.",
+      "role": "code",
+      "wcag": [
+        "1.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-prohibited-attr",
+      "title": "Element uses an accessibility setting that is not allowed on it",
+      "whoIsAffected": "Screen reader users: the setting is ignored or announced in a confusing way.",
+      "howToFix": "Ask developers to remove the attribute from this element, or to move it to an element where it is allowed.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-required-attr",
+      "title": "Custom control is missing information it needs",
+      "whoIsAffected": "Screen reader users: they cannot tell the state of the control, such as whether it is checked or expanded.",
+      "howToFix": "Ask developers to add the missing attributes the control needs, or to switch to a standard HTML control that includes them.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-required-children",
+      "title": "Custom list, menu or table is missing required parts",
+      "whoIsAffected": "Screen reader users: the structure is announced wrongly or not at all.",
+      "howToFix": "Ask developers to put the required items inside it, for example menu items inside a menu. Standard HTML lists and tables do this automatically.",
+      "role": "code",
+      "wcag": [
+        "1.3.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-required-parent",
+      "title": "Item is not inside the container it belongs to",
+      "whoIsAffected": "Screen reader users: the item is announced without its context.",
+      "howToFix": "Ask developers to place the item inside the right container, for example a tab inside a tab list.",
+      "role": "code",
+      "wcag": [
+        "1.3.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-roles",
+      "title": "Element has an invalid role",
+      "whoIsAffected": "Screen reader users: the element may be ignored or described wrongly.",
+      "howToFix": "Ask developers to correct the role name, or to remove it and use the matching plain HTML element.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-tab-name",
+      "title": "Tab has no name",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what the tab opens.",
+      "howToFix": "Give each tab a short text label that says what it shows, such as “Reviews”.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-text",
+      "title": "Text wrapper contains clickable parts",
+      "whoIsAffected": "Screen reader users: the links and buttons inside may be unreachable.",
+      "howToFix": "Ask developers to remove the text role from this element, or to take the links and buttons out of it.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-toggle-field-name",
+      "title": "Custom checkbox or switch has no name",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what the switch turns on or off.",
+      "howToFix": "Attach a visible label that says what the option does, for example “Receive emails”.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-tooltip-name",
+      "title": "Tooltip has no text",
+      "whoIsAffected": "Blind people: the tooltip is announced without any content.",
+      "howToFix": "Make sure the tooltip contains its message as real text, and that it is linked to the element it describes.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-treeitem-name",
+      "title": "Tree item has no name",
+      "whoIsAffected": "Blind people: they cannot tell which item of the tree they are on.",
+      "howToFix": "Give every item in the tree a short text label.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-valid-attr-value",
+      "title": "Accessibility setting has an invalid value",
+      "whoIsAffected": "Screen reader users: the setting is ignored, so the element may be described wrongly.",
+      "howToFix": "Ask developers to correct the value, for example a reference to an element that does not exist on the page.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "aria-valid-attr",
+      "title": "Accessibility setting name is misspelled or does not exist",
+      "whoIsAffected": "Screen reader users: the setting is ignored.",
+      "howToFix": "Ask developers to fix the attribute name, which is often a typo, or to remove it.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "presentation-role-conflict",
+      "title": "Element is marked as decoration but is still used",
+      "whoIsAffected": "Screen reader users: the element is hidden in some cases and read in others.",
+      "howToFix": "Ask developers to remove the decorative role from elements that can be focused or have a label, or to remove the focus or label.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "title": "Button or link is named differently from what it shows",
+      "whoIsAffected": "Voice-control users, who say the words they see on the screen and get no response.",
+      "howToFix": "Make the hidden name include the exact visible text. For example, a button that shows “Search” should not be named “Find”.",
+      "role": "code",
+      "wcag": [
+        "2.5.3"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "landmark-banner-is-top-level",
+      "title": "Page header area is nested inside another area",
+      "whoIsAffected": "Screen reader users, who jump between page areas and may not find the header.",
+      "howToFix": "Ask developers to move the page header out of other page areas, so that it sits directly in the page.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "landmark-contentinfo-is-top-level",
+      "title": "Page footer area is nested inside another area",
+      "whoIsAffected": "Screen reader users, who jump between page areas and may not find the footer.",
+      "howToFix": "Ask developers to move the page footer out of other page areas, so that it sits directly in the page.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "landmark-main-is-top-level",
+      "title": "Main content area is nested inside another area",
+      "whoIsAffected": "Screen reader users, who jump straight to the main content and may miss it.",
+      "howToFix": "Ask developers to move the main content area out of other page areas, so that it sits directly in the page.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "landmark-no-duplicate-banner",
+      "title": "Page has more than one header area",
+      "whoIsAffected": "Screen reader users, who cannot tell which header belongs to the whole page.",
+      "howToFix": "Ask developers to keep one page header and to mark any other headers as ordinary sections.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "landmark-no-duplicate-contentinfo",
+      "title": "Page has more than one footer area",
+      "whoIsAffected": "Screen reader users, who cannot tell which footer belongs to the whole page.",
+      "howToFix": "Ask developers to keep one page footer and to mark any other footers as ordinary sections.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "landmark-no-duplicate-main",
+      "title": "Page has more than one main content area",
+      "whoIsAffected": "Screen reader users, who cannot tell where the real main content is.",
+      "howToFix": "Ask developers to keep exactly one main content area on the page.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "landmark-one-main",
+      "title": "Page has no main content area",
+      "whoIsAffected": "Screen reader users, who cannot jump straight to the main content.",
+      "howToFix": "Ask developers to wrap the main content of the page in one main content area.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "landmark-unique",
+      "title": "Several page areas of the same kind look identical",
+      "whoIsAffected": "Screen reader users, who hear the same name for different areas.",
+      "howToFix": "Give each of them a short, different name, for example “Main menu” and “Footer menu”.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "page-has-heading-one",
+      "title": "Page has no main heading",
+      "whoIsAffected": "Screen reader users and anyone scanning the page: the main heading says what the page is about.",
+      "howToFix": "Add one top-level heading that names the page, and place it at the start of the main content.",
+      "role": "content",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "accesskeys",
+      "title": "Two shortcut keys are the same",
+      "whoIsAffected": "Keyboard users: one shortcut key opens the wrong thing or does nothing.",
+      "howToFix": "Ask developers to give every shortcut key a different letter, or to remove the duplicates.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "bypass",
+      "title": "No way to skip repeated blocks",
+      "whoIsAffected": "Keyboard and screen reader users, who must move through the menu again on every page.",
+      "howToFix": "Ask developers to add a “Skip to main content” link at the top, or to mark the page areas so that users can jump between them.",
+      "role": "code",
+      "wcag": [
+        "2.4.1"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "frame-focusable-content",
+      "title": "Embedded frame with clickable parts cannot be reached by keyboard",
+      "whoIsAffected": "Keyboard users: they cannot get into the frame.",
+      "howToFix": "Ask developers to remove the setting that takes the frame out of the keyboard order.",
+      "role": "code",
+      "wcag": [
+        "2.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "nested-interactive",
+      "title": "Clickable element is placed inside another clickable element",
+      "whoIsAffected": "Screen reader and voice-control users: the inner control may be ignored or announced wrongly.",
+      "howToFix": "Ask developers to separate them, for example a button inside a link should become two side-by-side controls.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "region",
+      "title": "Some content is outside any page area",
+      "whoIsAffected": "Screen reader users, who jump between areas and skip content that belongs to none.",
+      "howToFix": "Ask developers to place all content inside page areas such as header, main, navigation and footer.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "scrollable-region-focusable",
+      "title": "Scrollable area cannot be reached with the keyboard",
+      "whoIsAffected": "Keyboard users: they cannot scroll to see the hidden content.",
+      "howToFix": "Ask developers to make the scrollable area focusable, or to make sure it contains something that can be focused.",
+      "role": "code",
+      "wcag": [
+        "2.1.1",
+        "2.1.3"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "skip-link",
+      "title": "Skip link points to nothing usable",
+      "whoIsAffected": "Keyboard users: the link meant to jump past the menu does not work.",
+      "howToFix": "Ask developers to make the skip link lead to an element that exists and can receive focus, such as the main content.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "avoid-inline-spacing",
+      "title": "Text spacing is locked and cannot be adjusted",
+      "whoIsAffected": "People with dyslexia or low vision, who widen text spacing to read comfortably.",
+      "howToFix": "Ask developers to remove the forced spacing from the text, so that the reader’s own style settings can override it.",
+      "role": "code",
+      "wcag": [
+        "1.4.12"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "definition-list",
+      "title": "Definition list is built incorrectly",
+      "whoIsAffected": "Screen reader users: the list is read as a jumble instead of term and meaning pairs.",
+      "howToFix": "Ask developers to put only term and description pairs directly inside the definition list.",
+      "role": "code",
+      "wcag": [
+        "1.3.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "dlitem",
+      "title": "Term or description is outside a definition list",
+      "whoIsAffected": "Screen reader users: the term is read without its list context.",
+      "howToFix": "Ask developers to wrap the term and description in a definition list, or to use another element.",
+      "role": "code",
+      "wcag": [
+        "1.3.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "frame-tested",
+      "title": "Content of an embedded frame was not checked",
+      "whoIsAffected": "Everyone who relies on that content: problems inside the frame stay unseen.",
+      "howToFix": "Check the framed page separately, or ask developers to let the check run inside the frame.",
+      "role": "code",
+      "wcag": [],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "list",
+      "title": "List is built incorrectly",
+      "whoIsAffected": "Screen reader users: the list is announced with wrong or missing item counts.",
+      "howToFix": "Ask developers to put only list items directly inside the list. If a text editor created it, remove the stray elements between the items.",
+      "role": "code",
+      "wcag": [
+        "1.3.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "listitem",
+      "title": "List item is outside a list",
+      "whoIsAffected": "Screen reader users: the item is read without its list context.",
+      "howToFix": "Ask developers to wrap the item in a list, or to use another element.",
+      "role": "code",
+      "wcag": [
+        "1.3.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "area-alt",
+      "title": "Clickable part of an image has no text description",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what the clickable part does.",
+      "howToFix": "Add a short description to each clickable part of the image that says where it leads.",
+      "role": "content",
+      "wcag": [
+        "2.4.4",
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "frame-title-unique",
+      "title": "Two embedded frames have the same title",
+      "whoIsAffected": "Blind people: they cannot tell the frames apart.",
+      "howToFix": "Give each embedded frame its own short title that describes its content.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "image-redundant-alt",
+      "title": "Image description repeats the text next to it",
+      "whoIsAffected": "Screen reader users, who hear the same words twice.",
+      "howToFix": "Shorten or remove the image description if it only repeats the text beside it. Keep it only when it adds something new.",
+      "role": "content",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "input-image-alt",
+      "title": "Image button has no text description",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what the button does.",
+      "howToFix": "Add a short description that names the action, for example “Search”, not what the picture looks like.",
+      "role": "content",
+      "wcag": [
+        "1.1.1",
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "object-alt",
+      "title": "Embedded object has no text alternative",
+      "whoIsAffected": "Blind people: they cannot tell what the embedded content is.",
+      "howToFix": "Add a short text description of the embedded content, or provide the same information as ordinary text.",
+      "role": "content",
+      "wcag": [
+        "1.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "role-img-alt",
+      "title": "Custom image has no text description",
+      "whoIsAffected": "Blind people: a screen reader cannot tell them what the image shows.",
+      "howToFix": "Add a short description that conveys what the image means. If it is purely decorative, mark it as decorative.",
+      "role": "content",
+      "wcag": [
+        "1.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "server-side-image-map",
+      "title": "Clickable picture works only with a mouse",
+      "whoIsAffected": "Keyboard users, who cannot choose the parts of the picture.",
+      "howToFix": "Ask developers to replace it with ordinary links, or with a picture whose parts can be reached by keyboard.",
+      "role": "code",
+      "wcag": [
+        "2.1.1"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "svg-img-alt",
+      "title": "Vector graphic has no text description",
+      "whoIsAffected": "Blind people: a screen reader cannot tell them what the graphic shows.",
+      "howToFix": "Add a short title or description to the graphic that conveys its meaning. If it is only decoration, mark it as decorative.",
+      "role": "content",
+      "wcag": [
+        "1.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "video-caption",
+      "title": "Video has no captions",
+      "whoIsAffected": "Deaf and hard-of-hearing people, and anyone watching without sound.",
+      "howToFix": "Add captions that include speech and important sounds. Most video platforms can add them to the file.",
+      "role": "content",
+      "wcag": [
+        "1.2.2"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "aria-hidden-focus",
+      "title": "Hidden content can still be reached by keyboard",
+      "whoIsAffected": "Keyboard and screen reader users: focus lands on something they cannot see or hear.",
+      "howToFix": "Ask developers to either show the content to everyone, or to make it unreachable by keyboard while it is hidden.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "empty-heading",
+      "title": "Heading has no text",
+      "whoIsAffected": "Screen reader users, who hear an empty heading and cannot tell what follows.",
+      "howToFix": "Add text to the heading, or remove it if it is only used for spacing.",
+      "role": "content",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "empty-table-header",
+      "title": "Table header cell is empty",
+      "whoIsAffected": "Screen reader users: they cannot tell what the column or row contains.",
+      "howToFix": "Write a short label in each header cell, or turn the cell into an ordinary one if it needs no label.",
+      "role": "content",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "input-button-name",
+      "title": "Button created from an input has no text",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what the button does.",
+      "howToFix": "Give the button a text value that describes the action, for example “Send”.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "summary-name",
+      "title": "Expandable section has no title",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what the section contains.",
+      "howToFix": "Add a short title to the expandable section that says what it opens.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "autocomplete-valid",
+      "title": "Form field is set to fill in the wrong kind of data",
+      "whoIsAffected": "People with memory or motor difficulties, who rely on the browser to fill in forms.",
+      "howToFix": "Ask developers to use a valid autofill value that matches the field, for example “email” for an email address.",
+      "role": "code",
+      "wcag": [
+        "1.3.5"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "form-field-multiple-labels",
+      "title": "Form field has several labels",
+      "whoIsAffected": "Screen reader users, who may hear only one of the labels or a confusing mix.",
+      "howToFix": "Ask developers to keep one label per field.",
+      "role": "code",
+      "wcag": [
+        "3.3.2"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "label-title-only",
+      "title": "Form field has no visible label",
+      "whoIsAffected": "Everyone, especially people with memory or attention difficulties: a hint that disappears is easy to lose.",
+      "howToFix": "Add a visible label next to the field. Do not rely on a tooltip or a placeholder alone.",
+      "role": "design",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "select-name",
+      "title": "Dropdown has no label",
+      "whoIsAffected": "Blind people and voice-control users: they cannot tell what to choose.",
+      "howToFix": "Attach a visible label to the dropdown that says what the choice is for, for example “Country”.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "scope-attr-valid",
+      "title": "Table header scope is set incorrectly",
+      "whoIsAffected": "Screen reader users: cells may be linked to the wrong headers.",
+      "howToFix": "Ask developers to fix the scope setting on the header cells, or to remove it if the table is simple.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "table-duplicate-name",
+      "title": "Table summary repeats its caption",
+      "whoIsAffected": "Screen reader users, who hear the same text twice.",
+      "howToFix": "Keep the caption and give the summary different information, or remove the summary.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "td-headers-attr",
+      "title": "Table cell points to a header that does not exist",
+      "whoIsAffected": "Screen reader users: the cell is read without its header.",
+      "howToFix": "Ask developers to point each cell only to header cells that are in the same table.",
+      "role": "code",
+      "wcag": [
+        "1.3.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "th-has-data-cells",
+      "title": "Table header has no data to describe",
+      "whoIsAffected": "Screen reader users: the header is read but nothing follows it.",
+      "howToFix": "Ask developers to check that every header cell has data cells to describe, or to turn the unused header into an ordinary cell.",
+      "role": "code",
+      "wcag": [
+        "1.3.1"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "html-lang-valid",
+      "title": "Page language code is invalid",
+      "whoIsAffected": "Blind people: a screen reader may read the page with the wrong voice and pronunciation.",
+      "howToFix": "Ask developers to use a valid language code, such as “en” for English.",
+      "role": "code",
+      "wcag": [
+        "3.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "html-xml-lang-mismatch",
+      "title": "Page declares two different languages",
+      "whoIsAffected": "Blind people: software may pick the wrong language and mispronounce the text.",
+      "howToFix": "Ask developers to make the two language settings on the page match, or to remove the older one.",
+      "role": "code",
+      "wcag": [
+        "3.1.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "valid-lang",
+      "title": "Language of a text part is invalid",
+      "whoIsAffected": "Blind people: a screen reader may read that part with the wrong pronunciation.",
+      "howToFix": "Ask developers to use a valid language code, such as “fr” for French, on that part of the page.",
+      "role": "code",
+      "wcag": [
+        "3.1.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "blink",
+      "title": "Blinking text is used",
+      "whoIsAffected": "People with attention difficulties or sensitivity to flashing: blinking text is distracting and can be harmful.",
+      "howToFix": "Ask developers to remove the blinking element. Use a static style to draw attention instead.",
+      "role": "code",
+      "wcag": [
+        "2.2.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "meta-refresh",
+      "title": "Page reloads or redirects by itself",
+      "whoIsAffected": "Screen reader and keyboard users, and anyone who needs more time: the page changes before they finish.",
+      "howToFix": "Ask developers to remove the automatic refresh or redirect, or to let people start it themselves.",
+      "role": "code",
+      "wcag": [
+        "2.2.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "no-autoplay-audio",
+      "title": "Audio or video starts playing by itself",
+      "whoIsAffected": "Blind people, whose screen reader is drowned out, and anyone who needs quiet.",
+      "howToFix": "Ask developers to stop the media from playing automatically, or to add a visible control that pauses it.",
+      "role": "code",
+      "wcag": [
+        "1.4.2"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "duplicate-id-aria",
+      "title": "Elements share an ID that labels depend on",
+      "whoIsAffected": "Screen reader users: a label or description may be attached to the wrong element.",
+      "howToFix": "Ask developers to give every element on the page its own unique ID.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "review",
+      "own": false
+    },
+    {
+      "id": "marquee",
+      "title": "Scrolling text is used",
+      "whoIsAffected": "People with attention, reading or vision difficulties: moving text is hard to read and cannot be paused.",
+      "howToFix": "Ask developers to replace the scrolling text with static text.",
+      "role": "code",
+      "wcag": [
+        "2.2.2"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "meta-viewport",
+      "title": "Zooming is disabled",
+      "whoIsAffected": "People with low vision, who need to enlarge the page on a phone or tablet.",
+      "howToFix": "Ask developers to remove the settings that block pinch zoom from the page.",
+      "role": "code",
+      "wcag": [
+        "1.4.4"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "meta-viewport-large",
+      "title": "Zoom is limited to less than 500%",
+      "whoIsAffected": "People with low vision, who need to enlarge the page a lot on a phone.",
+      "howToFix": "Ask developers to remove the zoom limit from the page settings, or to raise it to at least 500%.",
+      "role": "code",
+      "wcag": [],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "link-in-text-block",
+      "title": "Links in text can be told apart only by color",
+      "whoIsAffected": "People with color blindness or low vision: they cannot see which words are links.",
+      "howToFix": "Underline links inside text, or make them clearly different in another way, such as bold.",
+      "role": "design",
+      "wcag": [
+        "1.4.1"
+      ],
+      "group": "issue",
+      "own": false
+    },
+    {
+      "id": "color-contrast-enhanced",
+      "title": "Text contrast is below the enhanced level",
+      "whoIsAffected": "People with low vision, and anyone reading in poor conditions.",
+      "howToFix": "Make the text darker or the background lighter for easier reading. This is an optional recommendation, not a requirement at the standard level.",
+      "role": "design",
+      "wcag": [
+        "1.4.6"
+      ],
+      "group": "aaa",
+      "own": false
+    },
+    {
+      "id": "identical-links-same-purpose",
+      "title": "Links with the same text lead to different places",
+      "whoIsAffected": "Screen reader users, who hear a list of links out of context and cannot tell them apart.",
+      "howToFix": "Give links that go to different places different text, for example “Read the pricing page” and “Read the careers page”.",
+      "role": "content",
+      "wcag": [
+        "2.4.9"
+      ],
+      "group": "aaa",
+      "own": false
+    },
+    {
+      "id": "meta-refresh-no-exceptions",
+      "title": "Page reloads or redirects by itself after a delay",
+      "whoIsAffected": "Screen reader and keyboard users, and anyone who needs more time: the page changes before they finish.",
+      "howToFix": "Ask developers to remove the automatic refresh or redirect. Let people go to the new page themselves.",
+      "role": "code",
+      "wcag": [
+        "2.2.4",
+        "3.2.5"
+      ],
+      "group": "aaa",
+      "own": false
+    },
+    {
+      "id": "plain-caret-hidden",
+      "title": "The text cursor in a field is made invisible",
+      "whoIsAffected": "Keyboard users and people with low vision: they cannot see where the text they type will appear.",
+      "howToFix": "Check that the field shows where typing happens in another clear way. If it does not, remove the transparent cursor color.",
+      "role": "design",
+      "wcag": [
+        "1.4.11"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-caret-contrast",
+      "title": "The text cursor in a field is hard to see",
+      "whoIsAffected": "People with low vision: a pale cursor on a light field, or a dark one on a dark field, is easy to lose.",
+      "howToFix": "Pick a cursor color that stands out clearly from the field background, or keep the text color. Also give the field a clear focus outline.",
+      "role": "design",
+      "wcag": [
+        "1.4.11"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-caret-animation",
+      "title": "The site animates the text cursor by itself",
+      "whoIsAffected": "People who turned off cursor blinking in their system settings, and people who are distracted by movement: an animation made by the site ignores that setting.",
+      "howToFix": "Leave the blinking to the browser, which follows the system settings. If the site must animate the cursor, stop the animation when reduced motion is on.",
+      "role": "design",
+      "wcag": [],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-svg-title-name",
+      "title": "Button or link is named only by the title inside its icon",
+      "whoIsAffected": "Screen reader users: some screen readers skip the title of an icon and announce just “button” or “link”.",
+      "howToFix": "Give the button or link its own hidden text name and hide the icon from screen readers. Or mark the icon as an image and connect it to its title, so that every screen reader reads it.",
+      "role": "code",
+      "wcag": [
+        "4.1.2"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-placeholder-label",
+      "title": "Field is labelled only by the hint text inside it",
+      "whoIsAffected": "People with memory or attention difficulties and people with low vision: the hint disappears as soon as they type, and it is often too pale to read.",
+      "howToFix": "Put a visible label next to the field that stays there while people type. Use the text inside the field only for an example, if at all.",
+      "role": "design",
+      "wcag": [
+        "3.3.2"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-placeholder-hint",
+      "title": "Format or rule is written only inside the field",
+      "whoIsAffected": "People with memory or attention difficulties: the format, such as a date pattern or a password rule, disappears as soon as they start typing.",
+      "howToFix": "Write the format or the rule as visible text next to the field, for example under the label. Ask developers to connect that text to the field so that screen readers read it too.",
+      "role": "content",
+      "wcag": [
+        "3.3.2"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-password-autocomplete",
+      "title": "Password field does not tell password managers what it is",
+      "whoIsAffected": "People who rely on a password manager, for example because of memory difficulties or slow typing: the browser cannot fill in or save the password.",
+      "howToFix": "Ask developers to mark the field as the current password on a sign-in form, as a new password on a sign-up or change form, or as a one-time code.",
+      "role": "code",
+      "wcag": [
+        "1.3.5"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-username-autocomplete",
+      "title": "Sign-in name field does not tell password managers what it is",
+      "whoIsAffected": "People who rely on a password manager: it may not fill in the user name or save it together with the password.",
+      "howToFix": "Ask developers to mark the field before the password as the user name, also when people sign in with their email.",
+      "role": "code",
+      "wcag": [
+        "1.3.5"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-focus-outline-removed",
+      "title": "Keyboard focus is hidden on this element",
+      "whoIsAffected": "Keyboard users, including people who cannot use a mouse: when they press Tab, nothing shows where they are on the page.",
+      "howToFix": "Press Tab to reach the element and look. If nothing changes, design a clear focus sign, such as a thick outline or a ring around it, and ask developers to show it on keyboard focus instead of removing the outline.",
+      "role": "design",
+      "wcag": [
+        "2.4.7"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-focus-styles-unreadable",
+      "title": "Focus styles from other addresses could not be checked",
+      "whoIsAffected": "Keyboard users: if those styles hide the focus outline, they cannot see where they are on the page.",
+      "howToFix": "Press Tab through the page and check that every link, button and field shows clearly where focus is. Plain A11y cannot read style sheets loaded from another address, such as a content delivery network.",
+      "role": "design",
+      "wcag": [
+        "2.4.7"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-focus-lost",
+      "title": "Keyboard focus was lost when something on the page disappeared",
+      "whoIsAffected": "Keyboard and screen reader users: the element they were on was removed or closed, and focus fell back to the start of the page. They have to find their place again, and a screen reader may say nothing.",
+      "howToFix": "When something is deleted or closed, move focus on purpose: to the next row, to the previous one if the last row was deleted, to the list heading if the list is now empty, or back to the button that opened a dialog. “Show on page” shows the part of the page where it happened, when that part is still there.",
+      "role": "code",
+      "wcag": [],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-paste-blocked",
+      "title": "Password or code field does not allow pasting",
+      "whoIsAffected": "People who use a password manager or copy a code from a message, often because of memory difficulties, dyslexia or slow typing: they have to type it by hand, and some cannot sign in at all.",
+      "howToFix": "Ask developers to remove the code that stops pasting into the field. Pasting a password or a code is safe and helps people sign in.",
+      "role": "code",
+      "wcag": [
+        "3.3.8"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-error-not-linked",
+      "title": "Field is marked as wrong, but its error message is not connected to it",
+      "whoIsAffected": "Screen reader users hear only that the entry is invalid, not what is wrong or how to correct it. People who see the page may not know which message belongs to which field.",
+      "howToFix": "Show a short visible message next to the field that says what is wrong and how to correct it. Ask developers to connect that message to the field in the code, so that it is read out when the field is reached.",
+      "role": "code",
+      "wcag": [
+        "3.3.1"
+      ],
+      "group": "review",
+      "own": true
+    },
+    {
+      "id": "plain-motion-reduced",
+      "title": "Moving parts do not calm down when a person asks for less motion",
+      "whoIsAffected": "People who feel dizzy or sick from movement on screen, and people who are easily distracted. They turned on “reduce motion” in their system, but these parts keep spinning or sliding.",
+      "howToFix": "Decide what each moving part shows without motion, for example a still frame, a slow fade or nothing. Ask developers to switch to it when the system setting for reduced motion is on.",
+      "role": "design",
+      "wcag": [
+        "2.3.3"
+      ],
+      "group": "aaa",
+      "own": true
+    },
+    {
+      "id": "plain-motion-styles-unreadable",
+      "title": "Could not check whether moving parts calm down for less motion",
+      "whoIsAffected": "People who feel dizzy or sick from movement on screen: if the page ignores their “reduce motion” setting, these parts keep moving.",
+      "howToFix": "Turn on “reduce motion” in the system settings, reload the page and check that these parts stop or move much less. Plain A11y cannot read style sheets loaded from another address, such as a content delivery network.",
+      "role": "design",
+      "wcag": [
+        "2.3.3"
+      ],
+      "group": "aaa",
+      "own": true
+    },
+    {
+      "id": "plain-field-border-contrast",
+      "title": "Form field is hard to tell apart from the page",
+      "whoIsAffected": "People with low vision, and anyone looking at a screen in bright light: they may not notice the field, or see where it starts and ends.",
+      "howToFix": "Give the field a border or a fill color that stands out from the page around it, with a contrast of at least 3:1. A line only under the field is enough when it is that dark.",
+      "role": "design",
+      "wcag": [
+        "1.4.11"
+      ],
+      "group": "review",
+      "own": true
+    }
+  ]
+}
