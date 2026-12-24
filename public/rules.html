@@ -54,7 +54,7 @@
     <main id="main">
       <div class="wrap">
         <article class="prose rules">
-          <p class="meta">Plain A11y 0.2.6 · 110 rules</p>
+          <p class="meta">Plain A11y 0.2.7 · 110 rules</p>
           <h1>Every rule, in plain words</h1>
           <p class="lede">
             Plain A11y checks a page against 110 rules. For each one, this page says what is wrong, who is affected,
@@ -99,7 +99,7 @@
                   <li><a href="#dlitem">Term or description is outside a definition list</a></li>
                   <li><a href="#list">List is built incorrectly</a></li>
                   <li><a href="#listitem">List item is outside a list</a></li>
-                  <li><a href="#td-headers-attr">Table cell points to a header that does not exist</a></li>
+                  <li><a href="#td-headers-attr">Table cell points to something that is not a header of its table</a></li>
                   <li><a href="#th-has-data-cells">Table header has no data to describe</a></li>
                   <li><a href="#autocomplete-valid">Form field is set to fill in the wrong kind of data</a></li>
                   <li><a href="#plain-password-autocomplete">Password field does not tell password managers what it is</a></li>
@@ -107,7 +107,7 @@
                   <li><a href="#link-in-text-block">Links in text can be told apart only by color</a></li>
                   <li><a href="#no-autoplay-audio">Audio or video starts playing by itself</a></li>
                   <li><a href="#color-contrast">Text is hard to read against its background</a></li>
-                  <li><a href="#meta-viewport">Zooming is disabled</a></li>
+                  <li><a href="#meta-viewport">Zooming is disabled or limited</a></li>
                   <li><a href="#color-contrast-enhanced">Text contrast is below the enhanced level</a></li>
                   <li><a href="#plain-caret-hidden">The text cursor in a field is made invisible</a></li>
                   <li><a href="#plain-caret-contrast">The text cursor in a field is hard to see</a></li>
@@ -136,7 +136,7 @@
                   <li><a href="#area-alt">Clickable part of an image has no text description</a></li>
                   <li><a href="#plain-focus-outline-removed">Keyboard focus is hidden on this element</a></li>
                   <li><a href="#plain-focus-styles-unreadable">Focus styles from other addresses could not be checked</a></li>
-                  <li><a href="#identical-links-same-purpose">Links with the same text lead to different places</a></li>
+                  <li><a href="#identical-links-same-purpose">Links with the same text go to different addresses</a></li>
                   <li><a href="#label-content-name-mismatch">Button or link is named differently from what it shows</a></li>
                   <li><a href="#target-size">Clickable area is too small</a></li>
                 </ul>
@@ -150,10 +150,10 @@
                   <li><a href="#html-has-lang">Page language is not set</a></li>
                   <li><a href="#html-lang-valid">Page language code is invalid</a></li>
                   <li><a href="#html-xml-lang-mismatch">Page declares two different languages</a></li>
-                  <li><a href="#valid-lang">Language of a text part is invalid</a></li>
+                  <li><a href="#valid-lang">Language code of a part of the text is invalid</a></li>
                   <li><a href="#plain-error-not-linked">Field is marked as wrong, but its error message is not connected to it</a></li>
                   <li><a href="#form-field-multiple-labels">Form field has several labels</a></li>
-                  <li><a href="#plain-placeholder-label">Field is labelled only by the hint text inside it</a></li>
+                  <li><a href="#plain-placeholder-label">Field is labeled only by the hint text inside it</a></li>
                   <li><a href="#plain-placeholder-hint">Format or rule is written only inside the field</a></li>
                   <li><a href="#plain-paste-blocked">Password or code field does not allow pasting</a></li>
                 </ul>
@@ -309,7 +309,7 @@
           <p class="meta"><a href="#video-caption">video-caption</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>Deaf and hard-of-hearing people, and anyone watching without sound.</dd></div>
-            <div><dt>How to fix</dt><dd>Add captions that include speech and important sounds. Most video platforms can add them to the file.</dd></div>
+            <div><dt>How to fix</dt><dd>Add captions that include speech and important sounds. If a video platform makes them automatically, read them through and correct the mistakes.</dd></div>
             <div><dt>Whose task</dt><dd>Content</dd></div>
             <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html" rel="noopener" target="_blank">1.2.2 Captions (Prerecorded)</a>, level A</dd></div>
             <div><dt>In the result</dt><dd>Needs manual review</dd></div>
@@ -385,7 +385,7 @@
             <div><dt>In the result</dt><dd>Issues</dd></div>
           </dl>
 
-          <h3 id="td-headers-attr">Table cell points to a header that does not exist</h3>
+          <h3 id="td-headers-attr">Table cell points to something that is not a header of its table</h3>
           <p class="meta"><a href="#td-headers-attr">td-headers-attr</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>Screen reader users: the cell is read without its header.</dd></div>
@@ -459,17 +459,17 @@
           <p class="meta"><a href="#color-contrast">color-contrast</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>People with low vision, and anyone reading a screen in bright light.</dd></div>
-            <div><dt>How to fix</dt><dd>Make the text darker or the background lighter until the text is easy to read, and keep the same hue so the color stays recognizable. Check the color pair with any contrast checker.</dd></div>
+            <div><dt>How to fix</dt><dd>Make the text and its background differ more in lightness, until any contrast checker shows at least 4.5:1, or 3:1 for large text. Keep the same hue so that the color stays recognizable.</dd></div>
             <div><dt>Whose task</dt><dd>Design</dd></div>
             <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener" target="_blank">1.4.3 Contrast (Minimum)</a>, level AA</dd></div>
             <div><dt>In the result</dt><dd>Issues</dd></div>
           </dl>
 
-          <h3 id="meta-viewport">Zooming is disabled</h3>
+          <h3 id="meta-viewport">Zooming is disabled or limited</h3>
           <p class="meta"><a href="#meta-viewport">meta-viewport</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>People with low vision, who need to enlarge the page on a phone or tablet.</dd></div>
-            <div><dt>How to fix</dt><dd>Ask developers to remove the settings that block pinch zoom from the page.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to remove the settings that block or limit zooming from the page.</dd></div>
             <div><dt>Whose task</dt><dd>Code</dd></div>
             <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html" rel="noopener" target="_blank">1.4.4 Resize Text</a>, level AA</dd></div>
             <div><dt>In the result</dt><dd>Issues</dd></div>
@@ -479,7 +479,7 @@
           <p class="meta"><a href="#color-contrast-enhanced">color-contrast-enhanced</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>People with low vision, and anyone reading in poor conditions.</dd></div>
-            <div><dt>How to fix</dt><dd>Make the text darker or the background lighter for easier reading. This is an optional recommendation, not a requirement at the standard level.</dd></div>
+            <div><dt>How to fix</dt><dd>Make the text and its background differ more in lightness, until any contrast checker shows at least 7:1, or 4.5:1 for large text. This is an optional recommendation, not a requirement at the standard level.</dd></div>
             <div><dt>Whose task</dt><dd>Design</dd></div>
             <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html" rel="noopener" target="_blank">1.4.6 Contrast (Enhanced)</a>, level AAA</dd></div>
             <div><dt>In the result</dt><dd>AAA recommendations</dd></div>
@@ -680,11 +680,11 @@
             <div><dt>In the result</dt><dd>Needs manual review</dd></div>
           </dl>
 
-          <h3 id="identical-links-same-purpose">Links with the same text lead to different places</h3>
+          <h3 id="identical-links-same-purpose">Links with the same text go to different addresses</h3>
           <p class="meta"><a href="#identical-links-same-purpose">identical-links-same-purpose</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>Screen reader users, who hear a list of links out of context and cannot tell them apart.</dd></div>
-            <div><dt>How to fix</dt><dd>Give links that go to different places different text, for example “Read the pricing page” and “Read the careers page”.</dd></div>
+            <div><dt>How to fix</dt><dd>Check whether these pages serve the same purpose. If they do not, give each link its own text, for example “Read about pricing” and “Read about careers” instead of “Read more” twice.</dd></div>
             <div><dt>Whose task</dt><dd>Content</dd></div>
             <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html" rel="noopener" target="_blank">2.4.9 Link Purpose (Link Only)</a>, level AAA</dd></div>
             <div><dt>In the result</dt><dd>AAA recommendations</dd></div>
@@ -745,7 +745,7 @@
             <div><dt>In the result</dt><dd>Issues</dd></div>
           </dl>
 
-          <h3 id="valid-lang">Language of a text part is invalid</h3>
+          <h3 id="valid-lang">Language code of a part of the text is invalid</h3>
           <p class="meta"><a href="#valid-lang">valid-lang</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>Blind people: a screen reader may read that part with the wrong pronunciation.</dd></div>
@@ -775,7 +775,7 @@
             <div><dt>In the result</dt><dd>Needs manual review</dd></div>
           </dl>
 
-          <h3 id="plain-placeholder-label">Field is labelled only by the hint text inside it</h3>
+          <h3 id="plain-placeholder-label">Field is labeled only by the hint text inside it</h3>
           <p class="meta"><a href="#plain-placeholder-label">plain-placeholder-label</a> · our own check</p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>People with memory or attention difficulties and people with low vision: the hint disappears as soon as they type, and it is often too pale to read.</dd></div>
@@ -813,7 +813,7 @@
           <h3 id="label">Form field has no label</h3>
           <p class="meta"><a href="#label">label</a></p>
           <dl class="rule">
-            <div><dt>Who is affected</dt><dd>Blind people and people who use voice control or a keyboard: they cannot tell what to enter.</dd></div>
+            <div><dt>Who is affected</dt><dd>Blind people and people who use voice control: they cannot tell what to enter.</dd></div>
             <div><dt>How to fix</dt><dd>Attach a visible label to the field instead of relying on placeholder text alone. The label should stay in place while someone types.</dd></div>
             <div><dt>Whose task</dt><dd>Code</dd></div>
             <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
@@ -964,7 +964,7 @@
           <p class="meta"><a href="#aria-valid-attr-value">aria-valid-attr-value</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>Screen reader users: the setting is ignored, so the element may be described wrongly.</dd></div>
-            <div><dt>How to fix</dt><dd>Ask developers to correct the value, for example a reference to an element that does not exist on the page.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to correct the value. It may be misspelled, or point to an element that does not exist on the page.</dd></div>
             <div><dt>Whose task</dt><dd>Code</dd></div>
             <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
             <div><dt>In the result</dt><dd>Issues</dd></div>
@@ -1259,7 +1259,7 @@
           <p class="meta"><a href="#frame-tested">frame-tested</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>Everyone who relies on that content: problems inside the frame stay unseen.</dd></div>
-            <div><dt>How to fix</dt><dd>Check the framed page separately, or ask developers to let the check run inside the frame.</dd></div>
+            <div><dt>How to fix</dt><dd>Open the framed page in its own tab and check it there. Plain A11y does not look inside embedded frames.</dd></div>
             <div><dt>Whose task</dt><dd>Code</dd></div>
             <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
             <div><dt>In the result</dt><dd>Needs manual review</dd></div>
@@ -1269,7 +1269,7 @@
           <p class="meta"><a href="#image-redundant-alt">image-redundant-alt</a></p>
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>Screen reader users, who hear the same words twice.</dd></div>
-            <div><dt>How to fix</dt><dd>Shorten or remove the image description if it only repeats the text beside it. Keep it only when it adds something new.</dd></div>
+            <div><dt>How to fix</dt><dd>Leave the image description empty (an empty “alt”) if it only repeats the text beside it, but do not delete the attribute. Write a description only when it adds something new.</dd></div>
             <div><dt>Whose task</dt><dd>Content</dd></div>
             <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
             <div><dt>In the result</dt><dd>Issues</dd></div>
