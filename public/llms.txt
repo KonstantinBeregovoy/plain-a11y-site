@@ -20,6 +20,7 @@ Plain A11y is made for designers, content editors, product managers and QA peopl
 - [License](https://a11y-ext.bereg.dev/license): MIT License and third-party notices (axe-core is MPL-2.0)
 - [Changelog](https://a11y-ext.bereg.dev/changelog): what was added and changed in each version, with dates
 - [Accessibility laws](https://a11y-ext.bereg.dev/laws): the main web accessibility laws in the EU, the US, Canada, the UK and Israel, who they cover, the WCAG level they name, their dates and sources; an automated check cannot prove that a site meets a law
+- [Rules](https://a11y-ext.bereg.dev/rules): all 110 rules the extension checks, grouped by WCAG principle: what is wrong, who is affected, how to fix it, the role and the WCAG criterion; each rule has its own link, for example https://a11y-ext.bereg.dev/rules#image-alt
 - [Accessibility statement](https://a11y-ext.bereg.dev/accessibility): how accessible this website is, with the automated results for every page and what is still open
 
 ## Source

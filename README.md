@@ -15,6 +15,8 @@ Only the `public/` folder is published. Everything else (tests, README, config) 
 | `public/license.html` | The MIT License text, the third-party notices and the font license |
 | `public/changelog.html` | What changed in each version of the extension |
 | `public/laws.html` | The main web accessibility laws in the EU, the US, Canada, the UK and Israel, with their sources. Dated: check the sources again when you change it |
+| `public/rules.html` | Every rule of the extension in plain words, each with its own link (`/rules#image-alt`). Made by `npm run rules`. Do not edit by hand |
+| `data/rules.json` | The rules and their texts, written by the extension repository (`npm run site-rules`). Not published |
 | `public/accessibility.html` | The accessibility statement of this site, with the results of Plain A11y for every page. Dated: run the check again when a page changes |
 | `public/404.html` | The page for unknown addresses |
 | `public/style.css` | The styles of this site on top of Bereg DS, every value a DS token |
@@ -68,7 +70,7 @@ npm install
 npm test
 ```
 
-The tests check that every local link and image exists, every in-page anchor has a target, every image has an alternative text and a size, each page has one `h1` and no skipped heading levels, there are no scripts and no inline styles (the Content Security Policy forbids them), the license page contains the same text as `LICENSE`, the Bereg DS copy matches the pinned package and every page links it, the site styles use only DS tokens, the main navigation has five links, the grid is drawn outside the content, the WCAG coverage squares match their lists, every law on the laws page has its own section with a source, the accessibility statement has a result for every page, the fonts come from the site itself with their license, and the project language stays English.
+The tests check that every local link and image exists, every in-page anchor has a target, every image has an alternative text and a size, each page has one `h1` and no skipped heading levels, there are no scripts and no inline styles (the Content Security Policy forbids them), the license page contains the same text as `LICENSE`, the Bereg DS copy matches the pinned package and every page links it, the site styles use only DS tokens, the main navigation has five links, the grid is drawn outside the content, the WCAG coverage squares match their lists, every law on the laws page has its own section with a source, the rules page is what the script makes from the data and has every rule once, the accessibility statement has a result for every page, the fonts come from the site itself with their license, and the project language stays English.
 
 GitHub Actions runs the same checks (`.github/workflows/test.yml`) on every pull request and on every push to `main`. The Node.js version is in `.nvmrc`; the checks and Cloudflare both read it.
 
@@ -86,6 +88,7 @@ The names of the buttons in the dashboard change from time to time; the idea sta
 
 - `public/privacy.html` repeats `PRIVACY.md` from the extension repository. Change both together.
 - `public/license.html` repeats the `LICENSE` of the extension. They are the same MIT text, and a test fails if `LICENSE` and `license.html` differ.
+- `public/rules.html` repeats the dictionary of the extension. When the rules or their texts change, run `npm run site-rules -- <path to this repository>/data/rules.json` in the extension repository, then `npm run rules` here, and commit both files. The names of the WCAG criteria are in `scripts/make-rules.mjs`; the script stops when a rule has a criterion that is not there.
 - The screenshots in `public/assets/` come from the extension repository (`store/screenshots`). The extension repository has a script that makes the WebP files: `npm run site-assets -- <path to this repository>/public/assets`.
 - Before publishing, replace the two marked places: the Chrome Web Store link (the text “coming soon” on the home page) and the GitHub link (the comment in the “Open source” section).
 
