@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Accessibility rules: Plain A11y | Konstantin Beregovoy</title>
-    <meta name="description" content="All 110 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
+    <meta name="description" content="All 112 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
     <meta name="author" content="Konstantin Beregovoy" />
     <meta name="robots" content="index, follow" />
     <meta name="color-scheme" content="dark" />
@@ -17,7 +17,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Plain A11y" />
     <meta property="og:title" content="Accessibility rules: Plain A11y | Konstantin Beregovoy" />
-    <meta property="og:description" content="All 110 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
+    <meta property="og:description" content="All 112 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
     <meta property="og:url" content="https://a11y-ext.bereg.dev/rules" />
     <meta property="og:image" content="https://a11y-ext.bereg.dev/assets/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -54,14 +54,14 @@
     <main id="main">
       <div class="wrap">
         <article class="prose rules">
-          <p class="meta">Plain A11y 0.2.7 · 110 rules</p>
+          <p class="meta">Plain A11y 0.2.8 · 112 rules</p>
           <h1>Every rule, in plain words</h1>
           <p class="lede">
-            Plain A11y checks a page against 110 rules. For each one, this page says what is wrong, who is affected,
+            Plain A11y checks a page against 112 rules. For each one, this page says what is wrong, who is affected,
             how to fix it and whose task it is, in the same words as the extension.
           </p>
           <p>
-            Of the 110 rules, 94 come from the open-source axe-core engine and 16 are checks of our own. An automated check finds
+            Of the 112 rules, 94 come from the open-source axe-core engine and 18 are checks of our own. An automated check finds
             only part of the problems: an empty result does not mean that a page is accessible.
           </p>
           <p>
@@ -195,7 +195,7 @@
             <li>
               <a href="#no-criterion">No single WCAG criterion</a>
               <details>
-                <summary>29 rules: No single WCAG criterion</summary>
+                <summary>31 rules: No single WCAG criterion</summary>
                 <ul>
                   <li><a href="#heading-order">Headings skip levels</a></li>
                   <li><a href="#tabindex">Tab order has been changed</a></li>
@@ -226,6 +226,8 @@
                   <li><a href="#meta-viewport-large">Zoom is limited to less than 500%</a></li>
                   <li><a href="#plain-caret-animation">The site animates the text cursor by itself</a></li>
                   <li><a href="#plain-focus-lost">Keyboard focus was lost when something on the page disappeared</a></li>
+                  <li><a href="#plain-focus-forced-colors">Keyboard focus may disappear in a contrast theme</a></li>
+                  <li><a href="#plain-field-forced-colors">Form field may lose its edge in a contrast theme</a></li>
                 </ul>
               </details>
             </li>
@@ -1351,6 +1353,26 @@
             <div><dt>Who is affected</dt><dd>Keyboard and screen reader users: the element they were on was removed or closed, and focus fell back to the start of the page. They have to find their place again, and a screen reader may say nothing.</dd></div>
             <div><dt>How to fix</dt><dd>When something is deleted or closed, move focus on purpose: to the next row, to the previous one if the last row was deleted, to the list heading if the list is now empty, or back to the button that opened a dialog. “Show on page” shows the part of the page where it happened, when that part is still there.</dd></div>
             <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-focus-forced-colors">Keyboard focus may disappear in a contrast theme</h3>
+          <p class="meta"><a href="#plain-focus-forced-colors">plain-focus-forced-colors</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>Keyboard users who turn on a contrast theme in Windows or their own colors in Firefox: the browser then removes shadows and background colors, so nothing shows where they are on the page.</dd></div>
+            <div><dt>How to fix</dt><dd>Keep the shadow or color and add “outline: 2px solid transparent” to the same focus style: it is invisible normally and appears in a contrast theme. To check, turn on “forced-colors: active” in the Rendering tab of Chrome DevTools and press Tab to reach the element.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
+            <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-field-forced-colors">Form field may lose its edge in a contrast theme</h3>
+          <p class="meta"><a href="#plain-field-forced-colors">plain-field-forced-colors</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People who turn on a contrast theme in Windows or their own colors in Firefox: the browser then removes shadows and background colors, so they may not see where the field is.</dd></div>
+            <div><dt>How to fix</dt><dd>Keep the look of the field and add “border: 1px solid transparent”: it is invisible normally and appears in a contrast theme. To check, turn on “forced-colors: active” in the Rendering tab of Chrome DevTools and look at the field.</dd></div>
+            <div><dt>Whose task</dt><dd>Design</dd></div>
             <div><dt>WCAG 2.2</dt><dd>No single criterion</dd></div>
             <div><dt>In the result</dt><dd>Needs manual review</dd></div>
           </dl>
