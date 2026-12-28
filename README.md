@@ -78,7 +78,7 @@ GitHub Actions runs the same checks (`.github/workflows/test.yml`) on every pull
 
 1. In the Cloudflare dashboard open **Workers & Pages**, then **Create**, then import this repository from GitHub (Workers Builds). The project name must be `plain-a11y-site`, the same as `name` in `wrangler.jsonc`.
 2. Build settings: **build command empty**, deploy command `npx wrangler deploy` (the default). There is nothing to build: `wrangler.jsonc` publishes the `public/` folder as it is.
-3. Save and deploy. After that every push to `main` is published automatically (about a minute). Other branches get no address of their own: `wrangler.jsonc` turns preview addresses off (`preview_urls: false`), and the checks of a pull request run in GitHub Actions instead. To roll back, open the Worker, then Deployments, and choose a previous version.
+3. Save and deploy. After that every push to `main` is published automatically (about a minute). For other branches Cloudflare runs `npx wrangler preview`, which needs the `previews` block in `wrangler.jsonc` (it can be empty); without it the Cloudflare check of every pull request fails. Preview addresses stay off (`preview_urls: false`), and the tests of a pull request run in GitHub Actions. To roll back, open the Worker, then Deployments, and choose a previous version.
 4. The domain is in `wrangler.jsonc`: `routes` sets the custom domain `a11y-ext.bereg.dev`, and the deploy attaches it to the Worker. The `bereg.dev` zone is on Cloudflare, so the DNS record is created for you. To check it, open the Worker, then **Settings**, then **Domains & Routes**.
 5. `wrangler.jsonc` also keeps the `workers.dev` address off (`workers_dev: false`), so that the site does not exist at two addresses.
 
