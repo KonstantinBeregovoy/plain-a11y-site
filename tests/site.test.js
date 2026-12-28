@@ -593,8 +593,8 @@ describe('rules page', () => {
     }
   });
 
-  it('has all 110 rules once, each with its id as the anchor, and no id twice on the page', () => {
-    expect(data.rules).toHaveLength(110);
+  it('has all 112 rules once, each with its id as the anchor, and no id twice on the page', () => {
+    expect(data.rules).toHaveLength(112);
     expect(headings.map((h) => h.id).sort()).toEqual(data.rules.map((rule) => rule.id).sort());
     const ids = [...doc.querySelectorAll('[id]')].map((el) => el.id);
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
@@ -655,7 +655,7 @@ describe('rules page', () => {
   it('says that an empty result does not mean that a page is accessible, and which version it describes', () => {
     expect(clean(doc.querySelector('article'))).toContain('an empty result does not mean that a page is accessible');
     expect(data.version).toMatch(/^\d+\.\d+\.\d+$/);
-    expect(clean(doc.querySelector('article .meta'))).toBe(`Plain A11y ${data.version} · 110 rules`);
+    expect(clean(doc.querySelector('article .meta'))).toBe(`Plain A11y ${data.version} · 112 rules`);
   });
 
   it('is linked from the home page next to the number of rules', () => {

@@ -12,5 +12,8 @@
     "directory": "./public",
     // Unknown URLs get public/404.html with a 404 status.
     "not_found_handling": "404-page"
-  }
+  },
+  // Workers Builds runs `npx wrangler preview` for every branch that is not main, and that command
+  // stops with an error when this block is missing. It can stay empty.
+  "previews": {}
 }
