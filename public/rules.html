@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Accessibility rules: Plain A11y | Konstantin Beregovoy</title>
-    <meta name="description" content="All 112 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
+    <meta name="description" content="All 114 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
     <meta name="author" content="Konstantin Beregovoy" />
     <meta name="robots" content="index, follow" />
     <meta name="color-scheme" content="dark" />
@@ -17,7 +17,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Plain A11y" />
     <meta property="og:title" content="Accessibility rules: Plain A11y | Konstantin Beregovoy" />
-    <meta property="og:description" content="All 112 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
+    <meta property="og:description" content="All 114 accessibility rules that Plain A11y checks, in plain words: what is wrong, who is affected, how to fix it, whose task it is and which WCAG criterion it belongs to." />
     <meta property="og:url" content="https://a11y-ext.bereg.dev/rules" />
     <meta property="og:image" content="https://a11y-ext.bereg.dev/assets/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -54,14 +54,14 @@
     <main id="main">
       <div class="wrap">
         <article class="prose rules">
-          <p class="meta">Plain A11y 0.2.8 · 112 rules</p>
+          <p class="meta">Plain A11y 0.2.9 · 114 rules</p>
           <h1>Every rule, in plain words</h1>
           <p class="lede">
-            Plain A11y checks a page against 112 rules. For each one, this page says what is wrong, who is affected,
+            Plain A11y checks a page against 114 rules. For each one, this page says what is wrong, who is affected,
             how to fix it and whose task it is, in the same words as the extension.
           </p>
           <p>
-            Of the 112 rules, 94 come from the open-source axe-core engine and 18 are checks of our own. An automated check finds
+            Of the 114 rules, 94 come from the open-source axe-core engine and 20 are checks of our own. An automated check finds
             only part of the problems: an empty result does not mean that a page is accessible.
           </p>
           <p>
@@ -82,7 +82,7 @@
             <li>
               <a href="#perceivable">Perceivable</a>
               <details>
-                <summary>29 rules: Perceivable</summary>
+                <summary>30 rules: Perceivable</summary>
                 <ul>
                   <li><a href="#image-alt">Image has no text description</a></li>
                   <li><a href="#aria-meter-name">Gauge has no name</a></li>
@@ -104,6 +104,7 @@
                   <li><a href="#autocomplete-valid">Form field is set to fill in the wrong kind of data</a></li>
                   <li><a href="#plain-password-autocomplete">Password field does not tell password managers what it is</a></li>
                   <li><a href="#plain-username-autocomplete">Sign-in name field does not tell password managers what it is</a></li>
+                  <li><a href="#plain-contact-autocomplete">Email or phone field does not say what it asks for</a></li>
                   <li><a href="#link-in-text-block">Links in text can be told apart only by color</a></li>
                   <li><a href="#no-autoplay-audio">Audio or video starts playing by itself</a></li>
                   <li><a href="#color-contrast">Text is hard to read against its background</a></li>
@@ -162,7 +163,7 @@
             <li>
               <a href="#robust">Robust</a>
               <details>
-                <summary>25 rules: Robust</summary>
+                <summary>26 rules: Robust</summary>
                 <ul>
                   <li><a href="#label">Form field has no label</a></li>
                   <li><a href="#button-name">Button has no name</a></li>
@@ -189,6 +190,7 @@
                   <li><a href="#select-name">Dropdown has no label</a></li>
                   <li><a href="#duplicate-id-aria">Elements share an ID that labels depend on</a></li>
                   <li><a href="#plain-svg-title-name">Button or link is named only by the title inside its icon</a></li>
+                  <li><a href="#plain-shared-label">Field shares a label and has no name of its own</a></li>
                 </ul>
               </details>
             </li>
@@ -432,6 +434,16 @@
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>People who rely on a password manager: it may not fill in the user name or save it together with the password.</dd></div>
             <div><dt>How to fix</dt><dd>Ask developers to mark the field before the password as the user name, also when people sign in with their email.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html" rel="noopener" target="_blank">1.3.5 Identify Input Purpose</a>, level AA</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-contact-autocomplete">Email or phone field does not say what it asks for</h3>
+          <p class="meta"><a href="#plain-contact-autocomplete">plain-contact-autocomplete</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People with memory, attention or movement difficulties: the browser may not fill in the field, so they have to type it themselves.</dd></div>
+            <div><dt>How to fix</dt><dd>If the field asks for the person’s own email or phone number, ask developers to mark it so that the browser can fill it in. A field for someone else’s details needs no change.</dd></div>
             <div><dt>Whose task</dt><dd>Code</dd></div>
             <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html" rel="noopener" target="_blank">1.3.5 Identify Input Purpose</a>, level AA</dd></div>
             <div><dt>In the result</dt><dd>Needs manual review</dd></div>
@@ -1057,6 +1069,16 @@
           <dl class="rule">
             <div><dt>Who is affected</dt><dd>Screen reader users: some screen readers skip the title of an icon and announce just “button” or “link”.</dd></div>
             <div><dt>How to fix</dt><dd>Give the button or link its own hidden text name and hide the icon from screen readers. Or mark the icon as an image and connect it to its title, so that every screen reader reads it.</dd></div>
+            <div><dt>Whose task</dt><dd>Code</dd></div>
+            <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
+            <div><dt>In the result</dt><dd>Needs manual review</dd></div>
+          </dl>
+
+          <h3 id="plain-shared-label">Field shares a label and has no name of its own</h3>
+          <p class="meta"><a href="#plain-shared-label">plain-shared-label</a> · our own check</p>
+          <dl class="rule">
+            <div><dt>Who is affected</dt><dd>People who use a screen reader or voice control: the label belongs only to another control inside it, so this field has no name for them.</dd></div>
+            <div><dt>How to fix</dt><dd>Ask developers to give each field a label of its own.</dd></div>
             <div><dt>Whose task</dt><dd>Code</dd></div>
             <div><dt>WCAG 2.2</dt><dd><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html" rel="noopener" target="_blank">4.1.2 Name, Role, Value</a>, level A</dd></div>
             <div><dt>In the result</dt><dd>Needs manual review</dd></div>
